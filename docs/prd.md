@@ -4,11 +4,12 @@
 
 | 项目 | 内容 |
 | --- | --- |
-| 文档版本 | 0.1 |
+| 文档版本 | 0.2 |
 | 日期 | 2026-12-17 |
 | 产品版本 | GeoPilot 0.1.0（功能基线） |
 | 文档状态 | 设计输入；与 [UI/UX 设计文档](ui-ux.md) 配套使用 |
 | 代码基线 | 本仓库 `main`；核心状态与流程见 [LocationEngine.swift](../GeoPilot/Core/LocationEngine.swift) |
+| 修订 | 0.2 — 将 iOS 27 Liquid Glass（液态玻璃）纳入必选设计需求 |
 
 ## 1. 产品概述
 
@@ -41,6 +42,7 @@ GeoPilot 是一个面向 iOS 27+ 的本机定位模拟工具：在自己拥有�
 4. 连接健康检查和诊断导出已经存在，但入口在配对列表底部，用户不容易意识到它是排障中心。
 5. GPX 导入导出位于地图图标菜单中，和 Apple Maps 路线预览的业务关系不明显。
 6. 错误、恢复、后台保活等高级状态需要可见，但不能压过地图和当前的模拟模式。
+7. iOS 27 原生 Liquid Glass（液态玻璃）是平台控制层与导航层的材质语言。当前设计只体现了常规半透明材质，缺少 Liquid Glass 的折射/镜面高光、自适应色调和交互响应；本轮必须把这一平台能力作为 iOS 原生体验的一部分明确呈现，而不是把所有卡片都泛化为玻璃。
 
 本次目标是：保留所有功能，以**地图为主画布、以状态为中心、以安全停止为底线**重新组织界面与交互，形成一套可交给 SwiftUI 实现的 UI/UX 规范，并由 OpenDesign 产出可预览的设计源文件。
 
@@ -53,7 +55,7 @@ GeoPilot 是一个面向 iOS 27+ 的本机定位模拟工具：在自己拥有�
 - **G3 · 安全停止不可丢失**：任何模拟模式（固定位置、路线、摇杆）以及模拟中的错误状态，都必须保留明显的 **Stop & Restore** 入口。
 - **G4 · 首次设置流程化**：配对 → 隧道 → 设备发现 → 就绪，形成可理解的三步设置；高级选项和原始诊断不阻塞主流程。
 - **G5 · 工具与人分开**：高频操作（搜索、开始、停止、模式控制）放在主界面；低频但重要的工具（GPX、收藏、设置、健康检查、日志导出）归入清晰的次级入口。
-- **G6 · 原生 iOS 品质**：使用 SF Pro、SF Symbols、系统材质、系统弹层和安全区；兼顾浅色/深色、Dynamic Type、VoiceOver 与 Reduce Motion。
+- **G6 · 原生 iOS 27 品质与 Liquid Glass**：使用 SF Pro、SF Symbols、系统弹层和安全区；在控制/导航功能层使用 iOS 27 Liquid Glass，内容层保持清晰可读；兼顾浅色/深色、Dynamic Type、VoiceOver、Reduce Transparency、Increase Contrast 与 Reduce Motion。
 
 ### 3.2 非目标
 
@@ -207,6 +209,18 @@ Map（根界面，地图即画布）
 - `ONB-01`（P1）提供简洁的首次使用引导，说明配对、隧道、定位权限和「仅用于自己控制的设备」。
 - `ONB-02`（P1）在开始模拟前用简短文案说明位置模拟会影响系统所有应用，测试结束必须恢复真实位置。
 
+### 6.9 iOS 27 Liquid Glass（液态玻璃，UI 修正）
+
+- `GLASS-01`（P0）Liquid Glass 只用于**功能/控制层**：搜索、就绪状态入口、工具菜单、地图快捷控制、Context Deck 控件、Sheet 的导航/分段/工具栏控件、确认弹层等；地图、列表、表单、日志、设置行等内容层使用标准材质或不透明背景。不做玻璃叠玻璃。
+- `GLASS-02`（P0）设计必须呈现 Liquid Glass 的光学特征，而不只是普通模糊：半透明填充、背景模糊与饱和度增强、镜面高光/边缘折射、柔和阴影，以及随底层内容与浅/深色环境变化的色调。
+- `GLASS-03`（P0）区分 **regular** 与 **clear**：文字较多的搜索、状态、控制卡使用 regular；只有覆盖在地图/媒体上的小控件才使用 clear，并在明亮背景上提供足够的对比或暗化。玻璃材质上的颜色要克制；主操作可对玻璃背景着色，不把一排控件都染成强调色。
+- `GLASS-04`（P0）Liquid Glass 必须在交互原型与屏幕画廊中**可见**，至少包含浅色、深色和材质示例；不能只在文档里描述。
+- `GLASS-05`（P1）无障碍降级：Reduce Transparency 时使用不透明回退；Increase Contrast 时增强填充/描边；Reduce Motion 时关闭形变与折射动画；保留 44pt 触控区与可读文字。
+- `GLASS-06`（P1）Liquid Glass 可以有轻微的按压/交互高光和相邻控件分组形变，但不得在 5 Hz 地图更新中持续折射或抖动。
+- `GLASS-07`（P1）SwiftUI 实现应优先使用 iOS 27 原生的 Liquid Glass API（如 `glassEffect(_:in:)`、`GlassEffectContainer`、`.buttonStyle(.glass)` / `.glassProminent` 等）；系统条形栏、Sheet 和 Alert 采用系统材质，不用自绘 CSS/渐变替代原生材质。
+
+参考：[Apple Human Interface Guidelines — Materials](https://developer.apple.com/design/human-interface-guidelines/materials) · [Apple Developer — Adopting Liquid Glass](https://developer.apple.com/documentation/TechnologyOverviews/adopting-liquid-glass)
+
 ## 7. 非功能需求
 
 - `NFR-SAFE-01` 安全第一：任何 UI 方案都不能让 Stop & Restore 被遮挡、误触关闭或只在某个模式下可见。
@@ -215,7 +229,7 @@ Map（根界面，地图即画布）
 - `NFR-A11Y-01` 支持 Dynamic Type；关键内容不依赖颜色单独表达；可点击区域至少 44pt；VoiceOver 有清晰标签和状态。
 - `NFR-A11Y-02` 尊重 Reduce Motion；状态变化有可感知反馈但不依赖动画。
 - `NFR-PRIV-01` 不上传模拟数据或诊断内容到网络服务；诊断导出仅由用户主动触发，且排除配对密钥。
-- `NFR-IOS-01` 面向 iPhone、iOS 27+、竖屏；使用系统组件和系统材质，支持系统浅色/深色。
+- `NFR-IOS-01` 面向 iPhone、iOS 27+、竖屏；使用系统组件和系统 Liquid Glass 材质，支持系统浅色/深色，并对 Reduce Transparency / Increase Contrast / Reduce Motion 做正确降级。
 - `NFR-COPY-01` App 内 UI 文案保持英文（与当前代码一致）；设计文档与注释使用中文；文案应可本地化，不用硬编码宽度。
 - `NFR-DESIGN-01` 不呈现不存在的功能、假数据或无法实现的状态。
 
@@ -230,6 +244,7 @@ Map（根界面，地图即画布）
 5. 不包含配对 XML、恢复出的密钥或其他敏感内容；诊断导出的隐私说明正确。
 6. 设计源文件可以直接在浏览器中打开预览，无外部 CDN 依赖，无 Lorem ipsum、占位图片或假功能入口。
 7. 交付一个可评审的设计说明页 + 设计源文件，放在 GeoPilot 仓库的 `design/` 目录，并在 README 中可发现。
+8. 至少一个明确的功能层使用了可见的 Liquid Glass（不是只用 `blur`/半透明填充），并覆盖浅色、深色和 Reduce Transparency 的降级说明；详见 6.9。
 
 ## 9. 风险与待确认项
 
@@ -238,4 +253,5 @@ Map（根界面，地图即画布）
 - **路线模式来源**：当前路线模式由 Apple Maps 预览或默认值决定；本次设计不引入新的路线来源。
 - **GPX 持久化**：导入路线只替换当前预览，不进入路线库；UI 不应暗示已长期保存。
 - **设计方向确认**：视觉方向见 [UI/UX 设计文档](ui-ux.md)；如果方向变化，应先更新该文档再进入实现。
+- **Liquid Glass 原生验证**：浏览器设计稿只能近似展示折射/高光；最终材质应在 iOS 27 真机与 SwiftUI 原生控件上验收，并检查 Reduce Transparency / Increase Contrast / Reduce Motion 下的表现。
 - **真机验收**：UI/UX 改版不替代 [真机验收记录](device-acceptance.md) 中的配对、隧道、后台、GPX 与健康检查项。
