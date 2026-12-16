@@ -44,42 +44,48 @@ struct JoystickOverlayView: View {
                     .foregroundStyle(.secondary)
                     .offset(y: -outerRadius + 12)
 
-                Circle()
-                    .fill(Color.accentColor)
-                    .frame(width: knobRadius * 2, height: knobRadius * 2)
-                    .shadow(radius: 4)
-                    .offset(knobOffset)
-                    .gesture(
-                        DragGesture(minimumDistance: 0)
-                            .onChanged { value in
-                                let dx = value.translation.width
-                                let dy = value.translation.height
-                                let dist = hypot(dx, dy)
-                                let maxDrag = outerRadius - knobRadius
-                                if dist > maxDrag {
-                                    let scale = maxDrag / dist
-                                    knobOffset = CGSize(width: dx * scale, height: dy * scale)
-                                } else {
-                                    knobOffset = value.translation
-                                }
-                                engine.updateJoystickVector(
-                                    CGVector(
-                                        dx: knobOffset.width / maxDrag,
-                                        dy: knobOffset.height / maxDrag
-                                    )
+                ZStack {
+                    Color.clear
+                        .frame(width: knobRadius * 2, height: knobRadius * 2)
+                        .glassEffect(.regular.interactive(), in: Circle())
+                    Circle()
+                        .fill(Color.accentColor)
+                        .frame(width: knobRadius * 0.75, height: knobRadius * 0.75)
+                }
+                .frame(width: knobRadius * 2, height: knobRadius * 2)
+                .shadow(radius: 4)
+                .offset(knobOffset)
+                .gesture(
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { value in
+                            let dx = value.translation.width
+                            let dy = value.translation.height
+                            let dist = hypot(dx, dy)
+                            let maxDrag = outerRadius - knobRadius
+                            if dist > maxDrag {
+                                let scale = maxDrag / dist
+                                knobOffset = CGSize(width: dx * scale, height: dy * scale)
+                            } else {
+                                knobOffset = value.translation
+                            }
+                            engine.updateJoystickVector(
+                                CGVector(
+                                    dx: knobOffset.width / maxDrag,
+                                    dy: knobOffset.height / maxDrag
                                 )
+                            )
+                        }
+                        .onEnded { _ in
+                            withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
+                                knobOffset = .zero
                             }
-                            .onEnded { _ in
-                                withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
-                                    knobOffset = .zero
-                                }
-                                engine.updateJoystickVector(.zero)
-                            }
-                    )
+                            engine.updateJoystickVector(.zero)
+                        }
+                )
             }
             .padding(.vertical, 4)
         }
         .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 }

@@ -97,6 +97,7 @@
 | UI-01 | P2 | 首次权限文案 | 首次启动时检查定位、本地网络权限提示 | 文案与实际用途一致；拒绝后不会崩溃，重新授权后可用 | 待测 | |
 | DATA-01 | P2 | 收藏与历史 | 添加收藏、产生历史后重启 App | 数据仍在；删除后同步移除 | 待测 | |
 | UI-02 | P2 | 设置页信息 | 打开 Settings → About GeoPilot | Version 显示当前 Bundle 版本与 Build，不是写死的值 | 待测 | |
+| UI-03 | P1 | Liquid Glass 功能层与系统偏好 | 在 iOS 27 真机分别用浅色/深色、Reduce Transparency、Increase Contrast 打开主地图，检查搜索、状态、工具按钮、Context Deck、摇杆和 Stop & Restore | 功能层使用原生液态玻璃且有清晰的边缘与层次；内容列表/表单不使用玻璃；Reduce Transparency 回退为不透明；Increase Contrast 增强填充/描边；Stop 始终可见 | 待测 | |
 
 ### G. 连接健康与诊断导出
 

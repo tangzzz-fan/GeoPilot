@@ -149,118 +149,129 @@ struct MainMapView: View {
     // MARK: - Top Bar
     private var topBar: some View {
         VStack(spacing: 8) {
-            HStack(spacing: 8) {
-                HStack(spacing: 6) {
-                    Image(systemName: "magnifyingglass")
-                        .foregroundStyle(.secondary)
-                    TextField("Search place or lat, lon", text: $searchText)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                        .submitLabel(.search)
-                        .onSubmit {
-                            Task { await performSearch() }
-                        }
-                    if !searchText.isEmpty {
-                        Button {
-                            searchText = ""
-                            searchResults = []
-                        } label: {
-                            Image(systemName: "xmark.circle.fill")
-                                .foregroundStyle(.secondary)
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    HStack(spacing: 6) {
+                        Image(systemName: "magnifyingglass")
+                            .foregroundStyle(.secondary)
+                        TextField("Search place or lat, lon", text: $searchText)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                            .submitLabel(.search)
+                            .onSubmit {
+                                Task { await performSearch() }
+                            }
+                        if !searchText.isEmpty {
+                            Button {
+                                searchText = ""
+                                searchResults = []
+                            } label: {
+                                Image(systemName: "xmark.circle.fill")
+                                    .foregroundStyle(.secondary)
+                            }
                         }
                     }
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 10)
+                    .glassEffect(
+                        .regular.interactive(),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    )
 
-                Button {
-                    showPairingSheet = true
-                } label: {
-                    Image(systemName: statusIconName)
-                        .font(.headline)
-                        .foregroundStyle(statusColor)
-                        .frame(width: 42, height: 42)
-                        .background(.ultraThinMaterial, in: Circle())
+                    Button {
+                        showPairingSheet = true
+                    } label: {
+                        Image(systemName: statusIconName)
+                            .font(.headline)
+                            .foregroundStyle(statusColor)
+                            .frame(width: 42, height: 42)
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: Circle())
                 }
             }
 
-            HStack(spacing: 8) {
-                Button {
-                    showPairingSheet = true
-                } label: {
-                    HStack(spacing: 6) {
-                        Circle()
-                            .fill(statusColor)
-                            .frame(width: 8, height: 8)
-                        Text(engine.sessionStatus.shortLabel)
-                            .font(.caption.weight(.semibold))
-                            .lineLimit(1)
-                    }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 6)
-                    .background(.ultraThinMaterial, in: Capsule())
-                }
-                .buttonStyle(.plain)
-
-                Spacer()
-
-                Button {
-                    Task {
-                        if engine.isJoystickPresented {
-                            engine.isJoystickPresented = false
-                        } else {
-                            await engine.startJoystickSession()
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    Button {
+                        showPairingSheet = true
+                    } label: {
+                        HStack(spacing: 6) {
+                            Circle()
+                                .fill(statusColor)
+                                .frame(width: 8, height: 8)
+                            Text(engine.sessionStatus.shortLabel)
+                                .font(.caption.weight(.semibold))
+                                .lineLimit(1)
                         }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 6)
                     }
-                } label: {
-                    Image(systemName: "gamecontroller.fill")
-                        .font(.subheadline)
-                        .foregroundStyle(engine.isJoystickPresented ? .white : .primary)
-                        .frame(width: 36, height: 36)
-                        .background(
-                            engine.isJoystickPresented ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.ultraThinMaterial),
-                            in: Circle()
-                        )
-                }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: Capsule())
 
-                Button {
-                    showSavedPlaces = true
-                } label: {
-                    Image(systemName: "heart.fill")
-                        .font(.subheadline)
-                        .frame(width: 36, height: 36)
-                        .background(.ultraThinMaterial, in: Circle())
-                }
-
-                Menu {
-                    Button {
-                        showGPXImporter = true
-                    } label: {
-                        Label("Import GPX Route", systemImage: "square.and.arrow.down")
-                    }
+                    Spacer()
 
                     Button {
-                        exportCurrentGPX()
+                        Task {
+                            if engine.isJoystickPresented {
+                                engine.isJoystickPresented = false
+                            } else {
+                                await engine.startJoystickSession()
+                            }
+                        }
                     } label: {
-                        Label("Export Current Route", systemImage: "square.and.arrow.up")
+                        Image(systemName: "gamecontroller.fill")
+                            .font(.subheadline)
+                            .foregroundStyle(engine.isJoystickPresented ? Color.accentColor : Color.primary)
+                            .frame(width: 36, height: 36)
                     }
-                    .disabled(engine.previewedRouteCoordinates.count < 2)
-                } label: {
-                    Image(systemName: "map")
-                        .font(.subheadline)
-                        .frame(width: 36, height: 36)
-                        .background(.ultraThinMaterial, in: Circle())
-                }
-                .accessibilityLabel("GPX route import and export")
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: Circle())
+                    .accessibilityLabel("Joystick")
 
-                Button {
-                    showSettings = true
-                } label: {
-                    Image(systemName: "gearshape.fill")
-                        .font(.subheadline)
-                        .frame(width: 36, height: 36)
-                        .background(.ultraThinMaterial, in: Circle())
+                    Button {
+                        showSavedPlaces = true
+                    } label: {
+                        Image(systemName: "heart.fill")
+                            .font(.subheadline)
+                            .frame(width: 36, height: 36)
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: Circle())
+                    .accessibilityLabel("Saved Places")
+
+                    Menu {
+                        Button {
+                            showGPXImporter = true
+                        } label: {
+                            Label("Import GPX Route", systemImage: "square.and.arrow.down")
+                        }
+
+                        Button {
+                            exportCurrentGPX()
+                        } label: {
+                            Label("Export Current Route", systemImage: "square.and.arrow.up")
+                        }
+                        .disabled(engine.previewedRouteCoordinates.count < 2)
+                    } label: {
+                        Image(systemName: "map")
+                            .font(.subheadline)
+                            .frame(width: 36, height: 36)
+                    }
+                    .glassEffect(.regular.interactive(), in: Circle())
+                    .accessibilityLabel("GPX route import and export")
+
+                    Button {
+                        showSettings = true
+                    } label: {
+                        Image(systemName: "gearshape.fill")
+                            .font(.subheadline)
+                            .frame(width: 36, height: 36)
+                    }
+                    .buttonStyle(.plain)
+                    .glassEffect(.regular.interactive(), in: Circle())
+                    .accessibilityLabel("Settings")
                 }
             }
         }
@@ -323,7 +334,8 @@ struct MainMapView: View {
             }
         }
         .frame(maxHeight: 220)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 14))
+        // Search results are content, not a Liquid Glass surface.
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 14))
     }
 
     private func errorBanner(_ message: String) -> some View {
@@ -342,33 +354,35 @@ struct MainMapView: View {
             }
         }
         .padding(10)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 12))
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
     // MARK: - Bottom Overlay
     @ViewBuilder
     private var bottomOverlay: some View {
-        VStack(spacing: 10) {
-            if engine.isJoystickPresented {
-                JoystickOverlayView()
-                    .environment(engine)
-            } else if !engine.previewedRouteCoordinates.isEmpty {
-                routeControlCard
-            } else if let place = engine.selectedPlace {
-                selectedPlaceCard(place)
-            }
-
-            if engine.isSimulationActive {
-                Button(role: .destructive) {
-                    showStopConfirm = true
-                } label: {
-                    Label("Stop & Restore Real Location", systemImage: "stop.circle.fill")
-                        .font(.subheadline.weight(.semibold))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+        GlassEffectContainer(spacing: 12) {
+            VStack(spacing: 10) {
+                if engine.isJoystickPresented {
+                    JoystickOverlayView()
+                        .environment(engine)
+                } else if !engine.previewedRouteCoordinates.isEmpty {
+                    routeControlCard
+                } else if let place = engine.selectedPlace {
+                    selectedPlaceCard(place)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(.red)
+
+                if engine.isSimulationActive {
+                    Button(role: .destructive) {
+                        showStopConfirm = true
+                    } label: {
+                        Label("Stop & Restore Real Location", systemImage: "stop.circle.fill")
+                            .font(.subheadline.weight(.semibold))
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 12)
+                    }
+                    .buttonStyle(.glassProminent)
+                    .tint(.red)
+                }
             }
         }
     }
@@ -431,7 +445,7 @@ struct MainMapView: View {
             }
         }
         .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private var routeControlCard: some View {
@@ -508,7 +522,7 @@ struct MainMapView: View {
             }
         }
         .padding(14)
-        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 18))
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     // MARK: - Search & Helpers

@@ -26,15 +26,17 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 连接健康检查与诊断导出：查看配对、定位权限、隧道、设备发现、DVT 会话、模拟状态和后台保活；导出文本报告（不包含配对密钥或配对 XML）
 - GPX 路线导入导出：支持 `rte`、`trk`（含多个 `trkseg`）和 `wpt` 回退；导入后成为当前路线预览，可导出当前路线
 - 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、健康报告与诊断导出
+- iOS 27 Liquid Glass 主界面功能层：搜索、状态、地图工具按钮、Context Deck、摇杆与 Stop & Restore 使用原生 `glassEffect`、`GlassEffectContainer` 和 `glassProminent`；系统 Reduce Transparency / Increase Contrast 自动生效
 
 尚未实现（后续计划）：
 
 - CI（例如用 GitHub Actions 自动运行测试）
+- UI/UX 剩余结构改造：Device Setup / Health / Diagnostics 分页、首次使用引导、工具菜单与 Context Deck 的完整设计实现
 - 手动路线绘制与持久化路线库
 - 主题、多语言、无障碍与 RTL 完善
 - App Icon、Shortcuts、备份与恢复
 
-**UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；当前 SwiftUI 代码仍是原有界面，尚未按设计稿改造。
+**UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**主界面 Liquid Glass 第一阶段已实装**，其余结构改造继续按节点推进。
 
 ## 环境要求
 
