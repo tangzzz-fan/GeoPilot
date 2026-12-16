@@ -23,14 +23,14 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 诊断日志
 - Stop & Restore，恢复真实位置
 - 后台定位保活与会话自动恢复：模拟期间启用后台定位更新，会话丢失后自动重连并重新应用最后位置
-- 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机
+- 连接健康检查与诊断导出：查看配对、定位权限、隧道、设备发现、DVT 会话、模拟状态和后台保活；导出文本报告（不包含配对密钥或配对 XML）
+- GPX 路线导入导出：支持 `rte`、`trk`（含多个 `trkseg`）和 `wpt` 回退；导入后成为当前路线预览，可导出当前路线
+- 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、健康报告与诊断导出
 
 尚未实现（后续计划）：
 
 - CI（例如用 GitHub Actions 自动运行测试）
-- GPX 路线导入导出
-- 手动路线绘制
-- 连接健康检查与诊断导出
+- 手动路线绘制与持久化路线库
 - 主题、多语言、无障碍与 RTL 完善
 - App Icon、Shortcuts、备份与恢复
 
@@ -65,7 +65,7 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 
 ## 测试
 
-纯逻辑回归位于 `GeoPilotTests/`，覆盖坐标转换、路线进度推进和位置模拟状态机。测试不需要连接真机，但会在模拟器上启动 App 宿主：
+纯逻辑回归位于 `GeoPilotTests/`，覆盖坐标转换、路线进度推进、位置模拟状态机、GPX 编解码以及健康/诊断报告。测试不需要连接真机，但会在模拟器上启动 App 宿主：
 
 ```sh
 xcodebuild test \
@@ -86,6 +86,8 @@ xcodebuild test \
 5. 可以用 **Route** 预览并模拟路线，也可以打开摇杆自由移动。
 6. 结束测试时务必点 **Stop & Restore Real Location**，确认真实定位已恢复后再离开 App。
 
+**Connection Health & Diagnostics**（在 Device & Pairing 内）可以查看各组件状态并导出诊断报告；**GPX 路线**可通过地图右上角的地图菜单导入，或把当前路线导出为 `.gpx` 文件。GPX 导入的路线会替换当前路线预览，但不会跨 App 启动持久化。
+
 首次使用需要允许定位权限；否则前台位置显示仍可使用，但后台保活不可用。模拟激活后切到后台时，iOS 可能显示定位指示，App 会尝试保持 DVT 会话存活。
 
 配对、隧道或连接失败时，先查看 **Device & Pairing → Diagnostics Log**。隧道首次连接会弹出系统 VPN 授权，必须等待用户完成授权，GeoPilot 会等到状态真正变为 `.connected` 后才继续发现设备。
@@ -100,7 +102,9 @@ xcodebuild test \
 | 路径 | 作用 |
 | --- | --- |
 | `GeoPilot/` | SwiftUI App：地图、配对、摇杆、路线、设置、`LocationEngine` 状态机 |
-| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机 |
+| `GeoPilot/Core/GPXRoute.swift` | GPX 路线解析、导出与临时文件生成 |
+| `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |
+| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、健康与诊断 |
 | `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
 | `Frameworks/` | 构建生成的 `GeoPilotCore.xcframework`（已忽略） |
@@ -133,7 +137,9 @@ NETunnelProviderManager ──► GeoPilotTunnel (10.7.0.1/24 回环)
 - 模拟激活时会启用后台定位更新，并显示系统定位指示；App 进入后台或锁屏后会尝试保持会话。会话丢失时，watchdog 会在前台/后台可运行时自动重连并重新应用最后位置，回到前台时也会再做一次校验。
 - 连接建立会合并并发请求，摇杆、路线和恢复流程不会同时创建多个 DVT 会话。
 - 后台保活依赖系统定位权限和 `UIBackgroundModes: location`。如果用户强制结束 App、重启设备，或系统限制后台定位，无法保证会话持续；重新打开 App 后会根据当前状态尝试恢复。
-- 自动化测试目前覆盖纯逻辑（坐标转换、路线推进、模拟状态机）；连接与真机流程仍需按 [真机验收记录](docs/device-acceptance.md) 人工验证。
+- 连接健康检查基于当前运行时状态，不会主动重建会话；诊断导出包含设备信息、健康项和诊断日志（日志可能包含坐标与设备名），但明确排除配对密钥与配对 XML。
+- GPX 文件只保留在当前路线预览中，没有持久化路线库；导入时会拒绝覆盖正在进行的路线模拟。
+- 自动化测试目前覆盖纯逻辑（坐标转换、路线推进、模拟状态机、GPX 编解码、健康/诊断报告）；连接与真机流程仍需按 [真机验收记录](docs/device-acceptance.md) 人工验证。
 - 项目当前只针对 iPhone（非 iPad）和 iOS 27+。
 
 ## 责任使用

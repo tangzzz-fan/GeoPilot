@@ -1,6 +1,7 @@
 import CoreLocation
 import MapKit
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct MainMapView: View {
     @Environment(LocationEngine.self) private var engine
@@ -15,6 +16,9 @@ struct MainMapView: View {
     @State private var showSavedPlaces = false
     @State private var showSettings = false
     @State private var showStopConfirm = false
+    @State private var showGPXImporter = false
+    @State private var gpxExportURL: URL?
+    @State private var showGPXExportShare = false
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -48,6 +52,18 @@ struct MainMapView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
                 .environment(engine)
+        }
+        .sheet(isPresented: $showGPXExportShare) {
+            if let gpxExportURL {
+                ActivityShareSheet(activityItems: [gpxExportURL])
+            }
+        }
+        .fileImporter(
+            isPresented: $showGPXImporter,
+            allowedContentTypes: [.gpx],
+            allowsMultipleSelection: false
+        ) { result in
+            handleGPXImportResult(result)
         }
         .confirmationDialog(
             "Stop Location Simulation?",
@@ -216,6 +232,27 @@ struct MainMapView: View {
                         .frame(width: 36, height: 36)
                         .background(.ultraThinMaterial, in: Circle())
                 }
+
+                Menu {
+                    Button {
+                        showGPXImporter = true
+                    } label: {
+                        Label("Import GPX Route", systemImage: "square.and.arrow.down")
+                    }
+
+                    Button {
+                        exportCurrentGPX()
+                    } label: {
+                        Label("Export Current Route", systemImage: "square.and.arrow.up")
+                    }
+                    .disabled(engine.previewedRouteCoordinates.count < 2)
+                } label: {
+                    Image(systemName: "map")
+                        .font(.subheadline)
+                        .frame(width: 36, height: 36)
+                        .background(.ultraThinMaterial, in: Circle())
+                }
+                .accessibilityLabel("GPX route import and export")
 
                 Button {
                     showSettings = true
@@ -401,8 +438,14 @@ struct MainMapView: View {
         @Bindable var bindableEngine = engine
         return VStack(alignment: .leading, spacing: 10) {
             HStack {
-                Label("\(engine.routeMode.title) Route", systemImage: engine.routeMode.systemImage)
-                    .font(.headline)
+                VStack(alignment: .leading, spacing: 2) {
+                    Label(engine.previewedRouteName, systemImage: engine.routeMode.systemImage)
+                        .font(.headline)
+                        .lineLimit(1)
+                    Text("\(engine.routeMode.title) Route")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
                 Spacer()
                 Text(engine.unitSystem.formatDistance(meters: engine.routeRemainingDistanceMeters))
                     .font(.subheadline.monospacedDigit())
@@ -514,6 +557,91 @@ struct MainMapView: View {
             searchResults = Array(resp.mapItems.prefix(6))
         } catch {
             engine.lastError = "Search failed: \(error.localizedDescription)"
+        }
+    }
+
+    // MARK: - GPX Import & Export
+
+    private func handleGPXImportResult(_ result: Result<[URL], Error>) {
+        switch result {
+        case .success(let urls):
+            guard let url = urls.first else { return }
+            importGPX(from: url)
+        case .failure(let error):
+            if (error as NSError).code == NSUserCancelledError {
+                return
+            }
+            let message = "GPX import failed: \(error.localizedDescription)"
+            engine.lastError = message
+            engine.log(message)
+        }
+    }
+
+    private func importGPX(from url: URL) {
+        let didAccess = url.startAccessingSecurityScopedResource()
+        defer {
+            if didAccess {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+
+        do {
+            let data = try Data(contentsOf: url)
+            let route = try engine.importGPXRoute(
+                data: data,
+                fallbackName: url.deletingPathExtension().lastPathComponent
+            )
+            recenter(on: route.points)
+        } catch {
+            let message = "GPX import failed: \(error.localizedDescription)"
+            engine.lastError = message
+            engine.log(message)
+        }
+    }
+
+    private func exportCurrentGPX() {
+        guard engine.previewedRouteCoordinates.count >= 2 else { return }
+        do {
+            let url = try GPXRouteCodec.writeTemporaryFile(
+                name: engine.previewedRouteName,
+                points: engine.previewedRouteCoordinates
+            )
+            gpxExportURL = url
+            showGPXExportShare = true
+            engine.log("Exported GPX route '\(engine.previewedRouteName)'.")
+        } catch {
+            let message = "GPX export failed: \(error.localizedDescription)"
+            engine.lastError = message
+            engine.log(message)
+        }
+    }
+
+    private func recenter(on points: [CLLocationCoordinate2D]) {
+        guard let first = points.first else { return }
+        var minLatitude = first.latitude
+        var maxLatitude = first.latitude
+        var minLongitude = first.longitude
+        var maxLongitude = first.longitude
+        for point in points.dropFirst() {
+            minLatitude = min(minLatitude, point.latitude)
+            maxLatitude = max(maxLatitude, point.latitude)
+            minLongitude = min(minLongitude, point.longitude)
+            maxLongitude = max(maxLongitude, point.longitude)
+        }
+
+        let center = CLLocationCoordinate2D(
+            latitude: (minLatitude + maxLatitude) / 2,
+            longitude: (minLongitude + maxLongitude) / 2
+        )
+        let latitudeDelta = min(180, max((maxLatitude - minLatitude) * 1.3, 0.002))
+        let longitudeDelta = min(360, max((maxLongitude - minLongitude) * 1.3, 0.002))
+        withAnimation {
+            cameraPosition = .region(
+                MKCoordinateRegion(
+                    center: center,
+                    span: MKCoordinateSpan(latitudeDelta: latitudeDelta, longitudeDelta: longitudeDelta)
+                )
+            )
         }
     }
 }

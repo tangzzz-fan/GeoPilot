@@ -164,6 +164,15 @@ struct PairingSetupView: View {
                         .keyboardType(.numberPad)
                 }
 
+                Section("Connection Health") {
+                    NavigationLink {
+                        ConnectionHealthView()
+                            .environment(engine)
+                    } label: {
+                        Label("Connection Health & Diagnostics", systemImage: "waveform.path.ecg")
+                    }
+                }
+
                 Section("Diagnostics Log") {
                     if engine.diagnosticLog.isEmpty {
                         Text("No events recorded yet.")

@@ -44,6 +44,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     var routeMode: MovementMode = .walking
     var routeSpeedMPS: Double = MovementMode.walking.defaultSpeedMPS
     var previewedRouteCoordinates: [CLLocationCoordinate2D] = []
+    var previewedRouteName: String = "GeoPilot Route"
     var routeTotalDistanceMeters: Double = 0
     var routeRemainingDistanceMeters: Double = 0
     var routeProgress: Double = 0
@@ -150,6 +151,258 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         if diagnosticLog.count > 80 {
             diagnosticLog.removeLast()
         }
+    }
+
+    // MARK: - Connection Health & Diagnostics
+
+    func makeConnectionHealthReport() -> ConnectionHealthReport {
+        let items: [ConnectionHealthItem] = [
+            pairingHealthItem(),
+            locationPermissionHealthItem(),
+            tunnelHealthItem(),
+            discoveryHealthItem(),
+            sessionHealthItem(),
+            simulationHealthItem(),
+            backgroundHealthItem(),
+            errorHealthItem(),
+        ]
+        return ConnectionHealthReport(generatedAt: Date(), items: items)
+    }
+
+    func makeDiagnosticsReportText() -> String {
+        let report = makeConnectionHealthReport()
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "?"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        let formatter = ISO8601DateFormatter()
+
+        var lines: [String] = [
+            "GeoPilot Diagnostics Report",
+            "Generated: \(formatter.string(from: report.generatedAt))",
+            "App: GeoPilot \(version) (Build \(build))",
+            "iOS: \(UIDevice.current.systemVersion)",
+            "Device: \(UIDevice.current.model)",
+            "Units: \(unitSystem.title)",
+            "Coordinate correction: \(correctionMode.title)",
+            "",
+            "Connection Health: \(report.overall.title)",
+        ]
+        for item in report.items {
+            lines.append("[\(item.level.title)] \(item.title): \(item.detail)")
+        }
+        lines.append("")
+        lines.append("Diagnostics Log (\(diagnosticLog.count) entries, newest first):")
+        if diagnosticLog.isEmpty {
+            lines.append("(empty)")
+        } else {
+            lines.append(contentsOf: diagnosticLog)
+        }
+        lines.append("")
+        lines.append("Pairing keys, pairing XML, and other pairing secrets are intentionally excluded.")
+        return lines.joined(separator: "\n") + "\n"
+    }
+
+    private func pairingHealthItem() -> ConnectionHealthItem {
+        if let identity = pairingIdentity, identity.isPaired {
+            let device = identity.pairedDeviceName ?? "This iPhone"
+            let dateText = identity.pairedAt.map {
+                $0.formatted(date: .abbreviated, time: .shortened)
+            } ?? "unknown date"
+            return ConnectionHealthItem(
+                id: "pairing",
+                title: "On-device pairing",
+                level: .ok,
+                detail: "Paired with \(device) (saved \(dateText))."
+            )
+        }
+        return ConnectionHealthItem(
+            id: "pairing",
+            title: "On-device pairing",
+            level: .warning,
+            detail: "Not paired yet. Open Device & Pairing to pair this iPhone."
+        )
+    }
+
+    private func locationPermissionHealthItem() -> ConnectionHealthItem {
+        switch clManager.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse:
+            return ConnectionHealthItem(
+                id: "location-permission",
+                title: "Location permission",
+                level: .ok,
+                detail: "Authorized; available for real-position display and background keep-alive."
+            )
+        case .notDetermined:
+            return ConnectionHealthItem(
+                id: "location-permission",
+                title: "Location permission",
+                level: .warning,
+                detail: "Not determined yet. Allow location access for map centering and background keep-alive."
+            )
+        case .denied, .restricted:
+            return ConnectionHealthItem(
+                id: "location-permission",
+                title: "Location permission",
+                level: .error,
+                detail: "Denied or restricted. Map centering and background keep-alive are unavailable."
+            )
+        @unknown default:
+            return ConnectionHealthItem(
+                id: "location-permission",
+                title: "Location permission",
+                level: .warning,
+                detail: "Unknown authorization status."
+            )
+        }
+    }
+
+    private func tunnelHealthItem() -> ConnectionHealthItem {
+        if tunnelManager.isConnected {
+            return ConnectionHealthItem(
+                id: "tunnel",
+                title: "Built-in Local Tunnel",
+                level: .ok,
+                detail: "Connected (10.7.0.1)."
+            )
+        }
+        let detail = tunnelManager.lastError.map {
+            "\(tunnelManager.statusText): \($0)"
+        } ?? tunnelManager.statusText
+        return ConnectionHealthItem(
+            id: "tunnel",
+            title: "Built-in Local Tunnel",
+            level: .warning,
+            detail: detail
+        )
+    }
+
+    private func discoveryHealthItem() -> ConnectionHealthItem {
+        let count = discoveredDevices.count
+        let manual = manualHost.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !manual.isEmpty, let port = UInt16(manualPort.trimmingCharacters(in: .whitespacesAndNewlines)) {
+            return ConnectionHealthItem(
+                id: "discovery",
+                title: "Device discovery",
+                level: .ok,
+                detail: "Manual endpoint \(manual):\(port) enabled; \(count) discovered service(s)."
+            )
+        }
+        if let device = selectedDevice ?? discoveredDevices.first {
+            return ConnectionHealthItem(
+                id: "discovery",
+                title: "Device discovery",
+                level: .ok,
+                detail: "\(count) service(s); \(device.serviceName) at \(device.host):\(device.port)."
+            )
+        }
+        return ConnectionHealthItem(
+            id: "discovery",
+            title: "Device discovery",
+            level: .warning,
+            detail: "No _remotepairing._tcp service discovered yet. Connect the built-in tunnel and refresh discovery."
+        )
+    }
+
+    private func sessionHealthItem() -> ConnectionHealthItem {
+        if let session, session.isAlive {
+            return ConnectionHealthItem(
+                id: "session",
+                title: "DVT session",
+                level: .ok,
+                detail: "Connected LocationSimulation session."
+            )
+        }
+        if isSimulationActive {
+            return ConnectionHealthItem(
+                id: "session",
+                title: "DVT session",
+                level: .error,
+                detail: "Simulation is active but the native session is not alive. Automatic recovery will retry."
+            )
+        }
+        if session != nil {
+            return ConnectionHealthItem(
+                id: "session",
+                title: "DVT session",
+                level: .warning,
+                detail: "A stale session is still attached; it will be replaced on the next connection."
+            )
+        }
+        return ConnectionHealthItem(
+            id: "session",
+            title: "DVT session",
+            level: .info,
+            detail: "No active DVT session."
+        )
+    }
+
+    private func simulationHealthItem() -> ConnectionHealthItem {
+        if isSimulationActive, let coordinate = activeSimulatedCoordinate {
+            return ConnectionHealthItem(
+                id: "simulation",
+                title: "Location simulation",
+                level: .ok,
+                detail: "\(sessionStatus.shortLabel) at \(String(format: "%.5f, %.5f", coordinate.latitude, coordinate.longitude))."
+            )
+        }
+        return ConnectionHealthItem(
+            id: "simulation",
+            title: "Location simulation",
+            level: .info,
+            detail: "Simulation is not active."
+        )
+    }
+
+    private func backgroundHealthItem() -> ConnectionHealthItem {
+        guard isSimulationActive else {
+            return ConnectionHealthItem(
+                id: "background",
+                title: "Background keep-alive",
+                level: .info,
+                detail: "Not required while simulation is inactive."
+            )
+        }
+        let authorization = clManager.authorizationStatus
+        let authorized = authorization == .authorizedWhenInUse || authorization == .authorizedAlways
+        if runtimeServicesEnabled, clManager.allowsBackgroundLocationUpdates, authorized {
+            return ConnectionHealthItem(
+                id: "background",
+                title: "Background keep-alive",
+                level: .ok,
+                detail: "Background location updates are enabled; iOS may show the location indicator."
+            )
+        }
+        if !authorized {
+            return ConnectionHealthItem(
+                id: "background",
+                title: "Background keep-alive",
+                level: .warning,
+                detail: "Location permission is missing or denied, so the app may be suspended in the background."
+            )
+        }
+        return ConnectionHealthItem(
+            id: "background",
+            title: "Background keep-alive",
+            level: .warning,
+            detail: "Background location updates are not enabled."
+        )
+    }
+
+    private func errorHealthItem() -> ConnectionHealthItem {
+        if let lastError {
+            return ConnectionHealthItem(
+                id: "last-error",
+                title: "Last error",
+                level: .warning,
+                detail: lastError
+            )
+        }
+        return ConnectionHealthItem(
+            id: "last-error",
+            title: "Last error",
+            level: .ok,
+            detail: "No current error."
+        )
     }
 
     // MARK: - Discovery
@@ -650,6 +903,39 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     }
 
     // MARK: - Route Preview & 5Hz Simulation
+    @discardableResult
+    func importGPXRoute(data: Data, fallbackName: String? = nil) throws -> GPXRoute {
+        guard !isRouteActive else {
+            throw GPXRouteError.routeActive
+        }
+
+        let route = try GPXRouteCodec.parse(data: data)
+        guard route.points.count >= 2 else {
+            throw GPXRouteError.notEnoughPoints
+        }
+
+        let tracker = RouteProgressTracker(points: route.points)
+        previewedRouteCoordinates = route.points
+
+        let routeName = route.name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let fallback = fallbackName?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !routeName.isEmpty {
+            previewedRouteName = routeName
+        } else if !fallback.isEmpty {
+            previewedRouteName = fallback
+        } else {
+            previewedRouteName = "Imported Route"
+        }
+
+        routeTotalDistanceMeters = tracker.totalDistance
+        routeRemainingDistanceMeters = tracker.totalDistance
+        routeProgress = 0
+        isRoutePaused = false
+        lastError = nil
+        log("Imported GPX route '\(previewedRouteName)' (\(route.points.count) points, \(unitSystem.formatDistance(meters: tracker.totalDistance)))")
+        return route
+    }
+
     func previewRoute(to destination: SavedPlace, mode: MovementMode) async {
         let origin = activeSimulatedCoordinate
             ?? realUserCoordinate
@@ -657,6 +943,8 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
 
         routeMode = mode
         routeSpeedMPS = mode.defaultSpeedMPS
+        let destinationName = destination.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        previewedRouteName = destinationName.isEmpty ? "Apple Maps Route" : destinationName
 
         let request = MKDirections.Request()
         request.source = MKMapItem(placemark: MKPlacemark(coordinate: origin))

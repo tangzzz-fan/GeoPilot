@@ -2,12 +2,12 @@ import Foundation
 import XCTest
 @testable import GeoPilot
 
-private struct TestSessionError: LocalizedError {
+struct TestSessionError: LocalizedError {
     let message: String
     var errorDescription: String? { message }
 }
 
-private final class FakeLocationSession: LocationSession, @unchecked Sendable {
+final class FakeLocationSession: LocationSession, @unchecked Sendable {
     private let lock = NSLock()
     private var alive = true
     private var setFailure: Error?
