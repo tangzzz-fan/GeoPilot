@@ -64,6 +64,21 @@ targets:
         SWIFT_STRICT_CONCURRENCY: minimal
         APPLICATION_EXTENSION_API_ONLY: YES
 
+  GeoPilotTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: GeoPilotTests
+    dependencies:
+      - target: GeoPilot
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.geopilot.app.tests
+        PRODUCT_NAME: GeoPilotTests
+        DEVELOPMENT_TEAM: UKXWZ3FS84
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_STRICT_CONCURRENCY: minimal
+
 schemes:
   GeoPilot:
     build:
@@ -72,3 +87,7 @@ schemes:
         GeoPilotTunnel: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - GeoPilotTests

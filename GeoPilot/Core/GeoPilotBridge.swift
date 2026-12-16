@@ -136,7 +136,7 @@ final class GeoPilotPairingListenerHandle {
     }
 }
 
-final class GeoPilotSessionHandle: @unchecked Sendable {
+final class GeoPilotSessionHandle: LocationSession, @unchecked Sendable {
     private var raw: OpaquePointer?
     private var inFlightCalls = 0
     private var deferredDisconnect: OpaquePointer?

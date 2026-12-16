@@ -61,7 +61,9 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     let tunnelManager = LocalTunnelManager()
 
     // MARK: - Private Services
-    private var session: GeoPilotSessionHandle?
+    /// Internal so unit tests can inject a test double; production code only stores
+    /// `GeoPilotSessionHandle` values here.
+    @ObservationIgnored var session: (any LocationSession)?
     private let pairingHost = BonjourPairingHost()
     private let discovery = BonjourDeviceDiscovery()
     private let clManager = CLLocationManager()
@@ -71,8 +73,19 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
 
     override init() {
         super.init()
+        bootstrap(runRuntimeServices: true)
+    }
+
+    init(runRuntimeServices: Bool) {
+        super.init()
+        bootstrap(runRuntimeServices: runRuntimeServices)
+    }
+
+    private func bootstrap(runRuntimeServices: Bool) {
         pairingIdentity = KeychainPairingStore.load()
         loadSavedPlaces()
+
+        guard runRuntimeServices else { return }
 
         clManager.delegate = self
         clManager.desiredAccuracy = kCLLocationAccuracyBest
@@ -225,7 +238,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     }
 
     // MARK: - Session Management
-    private func ensureConnectedSession() async throws -> GeoPilotSessionHandle {
+    private func ensureConnectedSession() async throws -> any LocationSession {
         if let existing = session, existing.isAlive {
             return existing
         }
@@ -516,58 +529,22 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         routeTask = Task { [weak self] in
             guard let self else { return }
             let dt = 0.2 // 5 Hz
-            var segmentIndex = 0
-            var segmentOffsetMeters = 0.0
-            var traveledMeters = 0.0
-            let totalMeters = max(1.0, Self.polylineLength(points))
-            self.routeTotalDistanceMeters = totalMeters
+            var tracker = RouteProgressTracker(points: points)
+            self.routeTotalDistanceMeters = tracker.totalDistance
 
-            while !Task.isCancelled && segmentIndex < points.count - 1 {
-                try? await Task.sleep(for: .milliseconds(200))
+            while !Task.isCancelled && !tracker.isFinished {
+                do {
+                    try await Task.sleep(for: .milliseconds(200))
+                } catch {
+                    break
+                }
                 if Task.isCancelled { break }
                 if self.isRoutePaused { continue }
 
-                var stepMeters = self.routeSpeedMPS * dt
-                while stepMeters > 0 && segmentIndex < points.count - 1 {
-                    let a = points[segmentIndex]
-                    let b = points[segmentIndex + 1]
-                    let segLen = CLLocation(latitude: a.latitude, longitude: a.longitude)
-                        .distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude))
-                    if segLen < 0.01 {
-                        segmentIndex += 1
-                        segmentOffsetMeters = 0
-                        continue
-                    }
-                    let remainingInSeg = segLen - segmentOffsetMeters
-                    if stepMeters >= remainingInSeg {
-                        stepMeters -= remainingInSeg
-                        traveledMeters += remainingInSeg
-                        segmentIndex += 1
-                        segmentOffsetMeters = 0
-                    } else {
-                        segmentOffsetMeters += stepMeters
-                        traveledMeters += stepMeters
-                        stepMeters = 0
-                    }
-                }
-
-                let currentCoord: CLLocationCoordinate2D
-                if segmentIndex >= points.count - 1 {
-                    currentCoord = points.last!
-                } else {
-                    let a = points[segmentIndex]
-                    let b = points[segmentIndex + 1]
-                    let segLen = max(0.01, CLLocation(latitude: a.latitude, longitude: a.longitude)
-                        .distance(from: CLLocation(latitude: b.latitude, longitude: b.longitude)))
-                    let t = min(1.0, segmentOffsetMeters / segLen)
-                    currentCoord = CLLocationCoordinate2D(
-                        latitude: a.latitude + (b.latitude - a.latitude) * t,
-                        longitude: a.longitude + (b.longitude - a.longitude) * t
-                    )
-                }
-
-                self.routeProgress = min(1.0, traveledMeters / totalMeters)
-                self.routeRemainingDistanceMeters = max(0, totalMeters - traveledMeters)
+                tracker.advance(by: self.routeSpeedMPS * dt)
+                self.routeProgress = tracker.progress
+                self.routeRemainingDistanceMeters = tracker.remainingDistance
+                guard let currentCoord = tracker.currentCoordinate else { break }
 
                 do {
                     try await self.sendCoordinate(currentCoord, isManualCoordinate: false)
@@ -681,15 +658,5 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         )
         polyline.getCoordinates(&coords, range: NSRange(location: 0, length: polyline.pointCount))
         return coords
-    }
-
-    private static func polylineLength(_ coords: [CLLocationCoordinate2D]) -> Double {
-        guard coords.count >= 2 else { return 0 }
-        var total = 0.0
-        for i in 0..<(coords.count - 1) {
-            total += CLLocation(latitude: coords[i].latitude, longitude: coords[i].longitude)
-                .distance(from: CLLocation(latitude: coords[i + 1].latitude, longitude: coords[i + 1].longitude))
-        }
-        return total
     }
 }

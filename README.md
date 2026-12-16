@@ -22,10 +22,11 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - Apple Maps / CoreLocation 在中国大陆的 GCJ-02 → WGS-84 自动修正（可关闭或强制开启）
 - 诊断日志
 - Stop & Restore，恢复真实位置
+- 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机
 
 尚未实现（后续计划）：
 
-- 自动化测试与 CI
+- CI（例如用 GitHub Actions 自动运行测试）
 - 后台 / 锁屏保活、断线后的会话自动恢复
 - GPX 路线导入导出
 - 手动路线绘制
@@ -62,6 +63,20 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 
 `.build/`、`rust/geopilot_core/target/` 和 `Frameworks/GeoPilotCore.xcframework/` 已加入 `.gitignore`；提交前可以运行 `git status` 确认没有把大体积构建产物加入版本控制。
 
+## 测试
+
+纯逻辑回归位于 `GeoPilotTests/`，覆盖坐标转换、路线进度推进和位置模拟状态机。测试不需要连接真机，但会在模拟器上启动 App 宿主：
+
+```sh
+xcodebuild test \
+  -project GeoPilot.xcodeproj \
+  -scheme GeoPilot \
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro' \
+  -derivedDataPath .build
+```
+
+真机专属验收项见 [真机验收记录](docs/device-acceptance.md)。
+
 ## 使用流程
 
 1. 启动 GeoPilot，点顶部状态胶囊或配对按钮进入 **Device & Pairing**。
@@ -83,6 +98,7 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 | 路径 | 作用 |
 | --- | --- |
 | `GeoPilot/` | SwiftUI App：地图、配对、摇杆、路线、设置、`LocationEngine` 状态机 |
+| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机 |
 | `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
 | `Frameworks/` | 构建生成的 `GeoPilotCore.xcframework`（已忽略） |
@@ -113,7 +129,7 @@ NETunnelProviderManager ──► GeoPilotTunnel (10.7.0.1/24 回环)
 - 内置隧道会等待 `NEVPNStatus == .connected`，不再依赖固定时长的 `sleep`。
 - 地图跟随同时监听经纬度，东西向移动也会自动跟随。
 - 目前没有后台保活：切到后台或锁屏后 iOS 可能挂起 App，导致 DVT 会话中断。离开 App 前请先执行 Stop & Restore。
-- 尚未加入自动化测试，构建验证以 Xcode 模拟器/真机为准。
+- 自动化测试目前覆盖纯逻辑（坐标转换、路线推进、模拟状态机）；连接与真机流程仍需按 [真机验收记录](docs/device-acceptance.md) 人工验证。
 - 项目当前只针对 iPhone（非 iPad）和 iOS 27+。
 
 ## 责任使用
