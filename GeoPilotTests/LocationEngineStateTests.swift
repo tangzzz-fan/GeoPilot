@@ -15,6 +15,7 @@ private final class FakeLocationSession: LocationSession, @unchecked Sendable {
     private var setCallCount = 0
     private var clearCallCount = 0
     private var disconnectCallCount = 0
+    private var lastSetCoordinate: (latitude: Double, longitude: Double)?
 
     var isAlive: Bool {
         lock.lock()
@@ -40,6 +41,14 @@ private final class FakeLocationSession: LocationSession, @unchecked Sendable {
         return disconnectCallCount
     }
 
+    var lastSetLatitude: Double? {
+        lock.withLock { lastSetCoordinate?.latitude }
+    }
+
+    var lastSetLongitude: Double? {
+        lock.withLock { lastSetCoordinate?.longitude }
+    }
+
     func failSet(_ error: Error?) {
         lock.lock()
         setFailure = error
@@ -61,6 +70,7 @@ private final class FakeLocationSession: LocationSession, @unchecked Sendable {
     func setLocation(latitude: Double, longitude: Double) async throws {
         let failure = lock.withLock {
             setCallCount += 1
+            lastSetCoordinate = (latitude, longitude)
             return setFailure
         }
 
@@ -222,5 +232,68 @@ final class LocationEngineStateTests: XCTestCase {
         XCTAssertEqual(session.disconnectCalls, 1)
         XCTAssertEqual(engine.sessionStatus, .disconnected)
         XCTAssertTrue(engine.lastError?.contains("session ended") ?? false)
+    }
+
+    @MainActor
+    func testForegroundReappliesActiveSimulation() async {
+        let engine = LocationEngine(runRuntimeServices: false)
+        let session = FakeLocationSession()
+        engine.session = session
+        await engine.startOrUpdateFixedLocation(
+            place: SavedPlace(name: "Start", subtitle: "", latitude: 1, longitude: 2)
+        )
+        let callsAfterStart = session.setCalls
+
+        await engine.handleAppBecameActive()
+
+        XCTAssertEqual(session.setCalls, callsAfterStart + 1)
+        XCTAssertTrue(engine.isSimulationActive)
+        XCTAssertNil(engine.lastError)
+        guard case .connectedFixed = engine.sessionStatus else {
+            return XCTFail("Expected the fixed-location status after reapplying.")
+        }
+    }
+
+    @MainActor
+    func testForegroundDoesNothingWhenSimulationIsInactive() async {
+        let engine = LocationEngine(runRuntimeServices: false)
+        let session = FakeLocationSession()
+        engine.session = session
+
+        await engine.handleAppBecameActive()
+
+        XCTAssertEqual(session.setCalls, 0)
+        XCTAssertFalse(engine.isSimulationActive)
+    }
+
+    @MainActor
+    func testForegroundRecoversDeadSessionWithManualCoordinate() async {
+        let engine = LocationEngine(runRuntimeServices: false)
+        let original = FakeLocationSession()
+        engine.session = original
+        let place = SavedPlace(
+            name: "Manual",
+            subtitle: "",
+            latitude: 39.9087,
+            longitude: 116.3975,
+            isManualCoordinate: true
+        )
+        await engine.startOrUpdateFixedLocation(place: place)
+        original.setAlive(false)
+
+        let replacement = FakeLocationSession()
+        engine.sessionFactory = { replacement }
+
+        await engine.handleAppBecameActive()
+
+        XCTAssertTrue(engine.isSimulationActive)
+        XCTAssertEqual(replacement.setCalls, 1)
+        XCTAssertNil(engine.lastError)
+        XCTAssertTrue((engine.session as? FakeLocationSession) === replacement)
+        XCTAssertEqual(replacement.lastSetLatitude ?? .nan, place.latitude, accuracy: 1e-9)
+        XCTAssertEqual(replacement.lastSetLongitude ?? .nan, place.longitude, accuracy: 1e-9)
+        guard case .connectedFixed = engine.sessionStatus else {
+            return XCTFail("Expected the fixed-location status after reconnecting.")
+        }
     }
 }

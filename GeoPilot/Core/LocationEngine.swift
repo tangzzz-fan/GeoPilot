@@ -64,12 +64,20 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     /// Internal so unit tests can inject a test double; production code only stores
     /// `GeoPilotSessionHandle` values here.
     @ObservationIgnored var session: (any LocationSession)?
+    /// Unit-test seam for recovering from a dead session without a paired device.
+    @ObservationIgnored var sessionFactory: (() async throws -> any LocationSession)?
     private let pairingHost = BonjourPairingHost()
     private let discovery = BonjourDeviceDiscovery()
     private let clManager = CLLocationManager()
 
     private let favoritesKey = "geopilot.favorites.v1"
     private let historyKey = "geopilot.history.v1"
+
+    private var runtimeServicesEnabled = false
+    private var activeSimulationWasManual = false
+    private var simulationEpoch = 0
+    private var connectionTask: Task<any LocationSession, Error>?
+    private var recoveryTask: Task<Void, Never>?
 
     override init() {
         super.init()
@@ -85,10 +93,14 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         pairingIdentity = KeychainPairingStore.load()
         loadSavedPlaces()
 
+        runtimeServicesEnabled = runRuntimeServices
         guard runRuntimeServices else { return }
 
         clManager.delegate = self
         clManager.desiredAccuracy = kCLLocationAccuracyBest
+        clManager.pausesLocationUpdatesAutomatically = false
+        clManager.showsBackgroundLocationIndicator = true
+        clManager.activityType = .other
         clManager.requestWhenInUseAuthorization()
         clManager.startUpdatingLocation()
 
@@ -121,6 +133,13 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
             if !self.isSimulationActive {
                 self.realUserCoordinate = loc.coordinate
             }
+        }
+    }
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        let status = manager.authorizationStatus.rawValue
+        Task { @MainActor in
+            self.log("Location authorization status: \(status)")
         }
     }
 
@@ -239,8 +258,40 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
 
     // MARK: - Session Management
     private func ensureConnectedSession() async throws -> any LocationSession {
-        if let existing = session, existing.isAlive {
-            return existing
+        if let existing = session {
+            if existing.isAlive {
+                return existing
+            }
+            existing.disconnect()
+            session = nil
+        }
+
+        if let connectionTask {
+            return try await connectionTask.value
+        }
+
+        let task = Task { [weak self] () -> any LocationSession in
+            guard let self else {
+                throw GeoPilotBridgeError.nativeError("Location engine was released.")
+            }
+            return try await self.openSession()
+        }
+        self.connectionTask = task
+        do {
+            let handle = try await task.value
+            self.connectionTask = nil
+            return handle
+        } catch {
+            self.connectionTask = nil
+            throw error
+        }
+    }
+
+    private func openSession() async throws -> any LocationSession {
+        if let sessionFactory {
+            let handle = try await sessionFactory()
+            self.session = handle
+            return handle
         }
 
         guard let identity = pairingIdentity, identity.isPaired else {
@@ -318,21 +369,152 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         return selectedDevice ?? discoveredDevices.first
     }
 
-    private func sendCoordinate(_ coord: CLLocationCoordinate2D, isManualCoordinate: Bool) async throws {
+    private func sendCoordinate(
+        _ coord: CLLocationCoordinate2D,
+        isManualCoordinate: Bool,
+        expectedEpoch: Int? = nil
+    ) async throws {
         let handle = try await ensureConnectedSession()
+        if let expectedEpoch, expectedEpoch != simulationEpoch {
+            throw SimulationOperationError.superseded
+        }
         let adjusted = CoordinateTransform.prepareForSimulation(
             coord,
             mode: correctionMode,
             isManualCoordinate: isManualCoordinate
         )
         try await handle.setLocation(latitude: adjusted.latitude, longitude: adjusted.longitude)
+        if let expectedEpoch, expectedEpoch != simulationEpoch {
+            if !isSimulationActive {
+                // A Stop/restore completed while this attempt was in flight; undo it.
+                try? await handle.clearLocation()
+            }
+            throw SimulationOperationError.superseded
+        }
         isSimulationActive = true
         activeSimulatedCoordinate = coord
+        activeSimulationWasManual = isManualCoordinate
+        updateBackgroundLocationUpdates()
+        startRecoveryWatchdog()
+    }
+
+    // MARK: - Background Keep-Alive & Recovery
+
+    private func updateBackgroundLocationUpdates() {
+        guard runtimeServicesEnabled else { return }
+        let shouldEnable = isSimulationActive
+        guard clManager.allowsBackgroundLocationUpdates != shouldEnable else { return }
+
+        clManager.allowsBackgroundLocationUpdates = shouldEnable
+        log(shouldEnable ? "Background location updates enabled for keep-alive." : "Background location updates disabled.")
+
+        if shouldEnable {
+            switch clManager.authorizationStatus {
+            case .denied, .restricted:
+                log("Location permission is unavailable; background keep-alive may not run.")
+            default:
+                break
+            }
+        }
+    }
+
+    private func startRecoveryWatchdog() {
+        guard runtimeServicesEnabled, recoveryTask == nil else { return }
+
+        recoveryTask = Task { [weak self] in
+            var retryDelay: TimeInterval = 2
+            while !Task.isCancelled {
+                do {
+                    try await Task.sleep(for: .seconds(2))
+                } catch {
+                    break
+                }
+                guard let self, !Task.isCancelled else { break }
+                guard self.isSimulationActive else { break }
+
+                if self.session?.isAlive == true {
+                    retryDelay = 2
+                    continue
+                }
+
+                self.log("Simulation session lost; attempting automatic recovery...")
+                let recovered = await self.reapplyActiveSimulation()
+                if recovered {
+                    retryDelay = 2
+                } else if self.isSimulationActive {
+                    self.log("Automatic recovery failed; retrying in \(Int(retryDelay)) seconds.")
+                    do {
+                        try await Task.sleep(for: .seconds(retryDelay))
+                    } catch {
+                        break
+                    }
+                    retryDelay = min(30, retryDelay * 2)
+                }
+            }
+        }
+    }
+
+    private func stopRecoveryWatchdog() {
+        recoveryTask?.cancel()
+        recoveryTask = nil
+    }
+
+    private func markSimulationStopped() {
+        isSimulationActive = false
+        activeSimulationWasManual = false
+        stopRecoveryWatchdog()
+        updateBackgroundLocationUpdates()
+    }
+
+    /// Reapplies the last known simulated coordinate. Used when returning to the
+    /// foreground and by the watchdog after a lost DVT session.
+    private func reapplyActiveSimulation() async -> Bool {
+        guard isSimulationActive, let coordinate = activeSimulatedCoordinate else { return false }
+        let epoch = simulationEpoch
+
+        do {
+            try await sendCoordinate(
+                coordinate,
+                isManualCoordinate: activeSimulationWasManual,
+                expectedEpoch: epoch
+            )
+            sessionStatus = currentSimulationStatus(for: coordinate)
+            lastError = nil
+            log("Simulated location reapplied after recovery.")
+            return true
+        } catch SimulationOperationError.superseded {
+            return false
+        } catch {
+            let message = "Automatic recovery failed: \(error.localizedDescription)"
+            lastError = message
+            sessionStatus = .error(message)
+            log(message)
+            return false
+        }
+    }
+
+    private func currentSimulationStatus(for coordinate: CLLocationCoordinate2D) -> SessionStatus {
+        if isRouteActive {
+            return .connectedRoute(coordinate, routeMode, isPaused: isRoutePaused)
+        }
+        if isJoystickPresented {
+            return .connectedJoystick(coordinate)
+        }
+        return .connectedFixed(coordinate)
+    }
+
+    /// Called when the app returns to the foreground. The watchdog cannot run while
+    /// the app is suspended, so verify/reapply the session here as well.
+    func handleAppBecameActive() async {
+        guard isSimulationActive else { return }
+        log("App became active; verifying the simulated-location session...")
+        _ = await reapplyActiveSimulation()
     }
 
     // MARK: - Fixed Location
     func startOrUpdateFixedLocation(place: SavedPlace) async {
         stopMovementLoops()
+        simulationEpoch &+= 1
         lastError = nil
         do {
             try await sendCoordinate(place.coordinate, isManualCoordinate: place.isManualCoordinate)
@@ -348,6 +530,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
 
     // MARK: - Stop & Restore
     func stopAndRestore() async {
+        simulationEpoch &+= 1
         stopMovementLoops()
         isJoystickPresented = false
         sessionStatus = .restoring
@@ -357,7 +540,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
             do {
                 try await handle.clearLocation()
                 log("Sent stopLocationSimulation")
-                isSimulationActive = false
+                markSimulationStopped()
                 handle.disconnect()
                 session = nil
             } catch {
@@ -365,7 +548,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
                     let message = "The location session ended before GeoPilot could confirm restoring your real location. Check your position in Maps before relying on location."
                     handle.disconnect()
                     session = nil
-                    isSimulationActive = false
+                    markSimulationStopped()
                     activeSimulatedCoordinate = nil
                     previewedRouteCoordinates = []
                     sessionStatus = .disconnected
@@ -380,7 +563,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
                 return
             }
         } else {
-            isSimulationActive = false
+            markSimulationStopped()
         }
 
         activeSimulatedCoordinate = nil
@@ -390,10 +573,11 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     }
 
     private func disconnectSessionOnly() {
+        simulationEpoch &+= 1
         stopMovementLoops()
         session?.disconnect()
         session = nil
-        isSimulationActive = false
+        markSimulationStopped()
         activeSimulatedCoordinate = nil
         sessionStatus = .disconnected
     }
@@ -413,6 +597,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     // MARK: - 5Hz Virtual Joystick
     func startJoystickSession() async {
         stopMovementLoops()
+        simulationEpoch &+= 1
         let startCoord = activeSimulatedCoordinate
             ?? selectedPlace?.coordinate
             ?? realUserCoordinate
@@ -509,6 +694,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     func startRouteSimulation() async {
         guard previewedRouteCoordinates.count >= 2 else { return }
         stopMovementLoops()
+        simulationEpoch &+= 1
         isJoystickPresented = false
         lastError = nil
 
@@ -659,4 +845,8 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         polyline.getCoordinates(&coords, range: NSRange(location: 0, length: polyline.pointCount))
         return coords
     }
+}
+
+private enum SimulationOperationError: Error {
+    case superseded
 }

@@ -30,7 +30,11 @@
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>GeoPilot uses the local network and its built-in loopback tunnel to pair with this iPhone in Developer Mode and send simulated locations.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>GeoPilot uses your location to center the map on your real position when simulation is not active.</string>
+	<string>GeoPilot uses your location to center the map on your real position when simulation is not active, and to keep the app and the active simulation session running while in the background.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

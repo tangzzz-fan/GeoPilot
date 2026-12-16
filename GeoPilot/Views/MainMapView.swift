@@ -4,6 +4,7 @@ import SwiftUI
 
 struct MainMapView: View {
     @Environment(LocationEngine.self) private var engine
+    @Environment(\.scenePhase) private var scenePhase
 
     @State private var cameraPosition: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var searchText = ""
@@ -75,6 +76,10 @@ struct MainMapView: View {
                     )
                 }
             }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            Task { await engine.handleAppBecameActive() }
         }
     }
 
