@@ -94,6 +94,8 @@ xcodebuild test \
 
 ## 文档
 
+- [产品需求文档（PRD）](docs/prd.md)：面向 UI/UX 改版的产品范围、核心流程、功能需求与验收标准。
+- [UI/UX 设计文档](docs/ui-ux.md)：Atlas Cockpit 设计方向、视觉系统、信息架构、组件与屏幕状态。
 - [真机验收记录](docs/device-acceptance.md)：必须在真实 iPhone 上完成的配对、隧道、位置模拟和恢复验收项及记录表格。
 - [Rust + iOS 方向备忘](docs/rust-ios-ideas.md)
 
