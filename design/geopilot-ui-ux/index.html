@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeoPilot — Atlas Cockpit · iOS Design Handoff</title>
+  <meta name="description" content="GeoPilot 0.1.0 — on-device iOS location simulation. Atlas Cockpit design handoff: interactive prototype, full state gallery, design tokens, components, and motion notes for SwiftUI." />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/shell.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/handoff.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <span class="nav-brand">
+        <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+        GeoPilot
+      </span>
+      <nav aria-label="Sections">
+        <ul class="nav-links">
+          <li><a href="#prototype">Prototype</a></li>
+          <li><a href="#glass">Liquid Glass</a></li>
+          <li><a href="#screens">Screens</a></li>
+          <li><a href="#tokens">Tokens</a></li>
+          <li><a href="#components">Components</a></li>
+          <li><a href="#motion">Motion</a></li>
+          <li><a href="#handoff">Handoff</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Design handoff · v0.1.0</p>
+        <h1>GeoPilot — Atlas Cockpit</h1>
+        <p class="lead">An on-device location-simulation tool for iOS 27+. Apple Maps is the stage; GeoPilot is a calm, precise map cockpit that you can always stop. This page is the design specification and a working prototype for the SwiftUI rebuild.</p>
+        <div class="meta-chips">
+          <span class="chip">iPhone · iOS 27+</span>
+          <span class="chip">Product shell</span>
+          <span class="chip">Polished fidelity</span>
+          <span class="chip">English UI</span>
+          <span class="chip">iOS 27 Liquid Glass</span>
+          <span class="chip">Light + Dark</span>
+          <span class="chip">Local assets · no CDN</span>
+        </div>
+        <p class="hero-note">Direction: map-first canvas, status before controls, safe stop as a product feature, progressive disclosure, one context at a time, instrument-grade precision, native iOS craft. The functional control layer wears iOS 27 <strong>Liquid Glass</strong> — translucent, refractive, adaptive — while the map and content stay opaque. The active Apple design system is the page baseline; the product color roles and tokens from <code>docs/ui-ux.md</code> are authoritative inside the app.</p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE PROTOTYPE -->
+    <section class="band band-soft" id="prototype">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">01</span>
+          <h2>Interactive prototype</h2>
+          <p>Drive the real flows inside the handset: search or tap the map to pick a place, Start Location, Stop &amp; Restore, run a route, open the joystick, and walk the Device setup. The inspector beside the phone jumps to any core state. Inspector controls are handoff chrome — the app shows only real product UI.</p>
+        </div>
+        <div class="live-layout">
+          <div class="live-stage">
+            <div class="live-scaler" id="live-phone" style="--s:.82"></div>
+          </div>
+          <aside class="inspector" aria-label="State inspector">
+            <h3>State inspector</h3>
+            <p class="hint">Jump to a state, or interact with the phone directly. Route simulation runs at 5 Hz with demo-compressed time; telemetry shows real values.</p>
+            <div class="insp-row">
+              <span class="insp-label">Appearance</span>
+              <div class="seg-ctl" id="insp-theme" role="group" aria-label="Appearance">
+                <button type="button" class="active" data-theme="light">Light</button>
+                <button type="button" data-theme="dark">Dark</button>
+              </div>
+            </div>
+            <div class="insp-switch">
+              <span class="sw-label">Reduce Transparency<span class="sw-sub">Opaque glass fallback</span></span>
+              <button type="button" class="mini-toggle" id="insp-rt" role="switch" aria-checked="false" aria-label="Reduce Transparency"></button>
+            </div>
+            <div class="insp-switch">
+              <span class="sw-label">Increase Contrast<span class="sw-sub">Stronger fill &amp; rim</span></span>
+              <button type="button" class="mini-toggle" id="insp-ic" role="switch" aria-checked="false" aria-label="Increase Contrast"></button>
+            </div>
+            <div id="insp-jumps" style="margin-top:14px"></div>
+            <button type="button" class="insp-reset" id="insp-reset">Reset to Ready</button>
+            <p class="insp-note">Try: First run → Open Device → Pair This iPhone → Open Settings → Connect → Refresh Discovery, then pick a place and Start Location. Stop &amp; Restore stays reachable in every active mode and error state.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIQUID GLASS -->
+    <section class="band" id="glass">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">02</span>
+          <h2>iOS 27 Liquid Glass material</h2>
+          <p>Liquid Glass is the app's functional-layer signature: translucent controls that take color from the map beneath them, with a specular rim, a refraction/lensing edge, a soft diffusion shadow, adaptive light/dark tint, and a press response. It lives only on controls — search, the readiness entry, tools, map quick controls, the Context Deck, sheet navigation, and alerts. The map, lists, forms, logs, and rows stay opaque. No glass-on-glass.</p>
+        </div>
+        <div class="glass-specimen-grid" id="glass-specimen"></div>
+
+        <div class="glass-recipe">
+          <div class="r-item"><span class="r-name">Translucency</span><p class="r-desc">Regular fill ≈ 68% opacity; Clear ≈ 32%. The map shows through both.</p></div>
+          <div class="r-item"><span class="r-name">Blur + saturation</span><p class="r-desc">Regular 28px / Clear 12px backdrop blur at 1.4× saturation.</p></div>
+          <div class="r-item"><span class="r-name">Specular rim</span><p class="r-desc">A 1px gradient rim, bright top-left → dim bottom-right, like a cut-glass facet.</p></div>
+          <div class="r-item"><span class="r-name">Refraction / lensing</span><p class="r-desc">Top inner sheen plus inner bottom darkening give the lens depth — not a flat rectangle.</p></div>
+          <div class="r-item"><span class="r-name">Soft shadow</span><p class="r-desc">Diffused drop shadow, no hard projection or neon glow.</p></div>
+          <div class="r-item"><span class="r-name">Adaptive tint</span><p class="r-desc">Glass carries no brand hue; it adapts to light/dark and the content below. Labels stay monochrome high-contrast.</p></div>
+          <div class="r-item"><span class="r-name">Press response</span><p class="r-desc">Pressing lifts the highlight and scales the surface 2%; haptic-reinforced, never the only signal.</p></div>
+          <div class="r-item"><span class="r-name">Grouped glass</span><p class="r-desc">Search + readiness share one fluid surface (GlassEffectContainer semantics); deck controls group likewise.</p></div>
+        </div>
+
+        <div class="note-cols" style="margin-top:28px">
+          <div class="note-card">
+            <h3>Regular vs Clear</h3>
+            <ul>
+              <li><strong>Regular</strong> — text-heavy controls: search, readiness pill, tools menu, Context Deck, route/joystick panels, sheet navigation, alerts. Higher opacity prioritizes legibility.</li>
+              <li><strong>Clear</strong> — only small controls over the rich map (locate/recenter). More transparent, with a ~30% dimming layer so the icon stays readable on a bright map.</li>
+              <li>Color is sparing: only the primary action and Stop &amp; Restore tint the glass background. Never tint a whole row of controls.</li>
+            </ul>
+          </div>
+          <div class="note-card">
+            <h3>Accessibility fallbacks</h3>
+            <ul>
+              <li><strong>Reduce Transparency</strong> — glass becomes an opaque system surface; blur and refraction are removed. A first-class state, toggle it in the inspector.</li>
+              <li><strong>Increase Contrast</strong> — stronger fill and a heavier rim keep text and icons crisp.</li>
+              <li><strong>Reduce Motion</strong> — morph, refraction shifts, and press-scale animations stop; static glass hierarchy and click feedback remain.</li>
+              <li>Targets stay ≥ 44×44pt; glass never shrinks the touch area.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-card" style="margin-top:24px">
+          <table class="spec-table">
+            <thead><tr><th>Glass token</th><th>Light</th><th>Dark</th><th>Role</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">glass-fill-regular</td><td class="mono">rgba(250,250,252,.68)</td><td class="mono">rgba(28,28,30,.62)</td><td>Text-heavy controls</td></tr>
+              <tr><td class="mono">glass-fill-clear</td><td class="mono">rgba(255,255,255,.32)</td><td class="mono">rgba(28,28,30,.28)</td><td>Small map controls</td></tr>
+              <tr><td class="mono">glass-rim</td><td class="mono">rgba(255,255,255,.70)</td><td class="mono">rgba(255,255,255,.24)</td><td>Specular edge</td></tr>
+              <tr><td class="mono">glass-highlight</td><td class="mono">rgba(255,255,255,.40)</td><td class="mono">rgba(255,255,255,.14)</td><td>Top inner sheen</td></tr>
+              <tr><td class="mono">glass-shadow</td><td class="mono">rgba(17,19,21,.16)</td><td class="mono">rgba(0,0,0,.48)</td><td>Soft diffusion shadow</td></tr>
+              <tr><td class="mono">glass-blur</td><td class="mono">28px / 12px</td><td class="mono">28px / 12px</td><td>Regular / Clear + 1.4× saturation</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hero-note" style="margin-top:16px">SwiftUI mapping: <code>glassEffect(_:in:)</code> with <code>Glass.regular</code> / <code>Glass.clear</code>, <code>.tint(_:)</code>, <code>.interactive()</code>, <code>GlassEffectContainer</code>, and <code>.buttonStyle(.glass)</code> / <code>.glassProminent</code>. System bars, sheets, and alerts adopt the platform material automatically; the browser <code>backdrop-filter</code> here is a visual approximation to be verified on device.</p>
+      </div>
+    </section>
+
+    <!-- SCREEN GALLERY -->
+    <section class="band band-soft" id="screens">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">03</span>
+          <h2>Screen &amp; state gallery</h2>
+          <p>Every required screen and state as a real iPhone 16 Pro handset, grouped by flow and tagged with the PRD requirements it satisfies. Dark-mode variants of the key screens close the gallery.</p>
+        </div>
+        <div id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- TOKENS -->
+    <section class="band" id="tokens">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">04</span>
+          <h2>Design tokens</h2>
+          <p>Semantic color roles (light / dark), type scale, spacing, radii, and materials. Use roles, not raw hex; dark mode keeps the same semantics with no new hues.</p>
+        </div>
+
+        <h3 style="font-size:21px;font-weight:600;margin-bottom:16px">Color roles</h3>
+        <div class="token-grid" id="token-colors" style="margin-bottom:40px"></div>
+
+        <div class="note-cols" style="margin-bottom:40px">
+          <div class="note-card">
+            <h3>Color rules</h3>
+            <ul>
+              <li>Status is always <strong>text or icon + color</strong> — never color alone.</li>
+              <li>Red is reserved for Stop &amp; Restore, destructive actions, and severe errors.</li>
+              <li>Green means simulating / normal only — never a generic primary button.</li>
+              <li>Simulated marker uses <code>signal</code>, routes use <code>route</code>, real location uses the system blue dot.</li>
+              <li>One emphasis element per screen; keep primary / status / secondary weight stable.</li>
+            </ul>
+          </div>
+          <div class="note-card">
+            <h3>Materials &amp; depth</h3>
+            <ul>
+              <li>Floating search, pill, and deck use <code>.ultraThinMaterial</code> equivalents with a hairline edge.</li>
+              <li>Sheets use opaque system grouped backgrounds for long text and forms.</li>
+              <li>Depth via surface level + 1px strokes, not heavy shadow; no decorative glow.</li>
+              <li>Map colors adapt to light/dark; controls never cover map legal text.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 style="font-size:21px;font-weight:600;margin-bottom:16px">Type scale</h3>
+        <div class="table-card" style="margin-bottom:40px">
+          <div class="type-spec" style="padding:8px 22px">
+            <div class="type-row"><span class="spec">34 / semibold</span><span class="sample" style="font-size:34px;font-weight:600;line-height:1.1">Simulating · Fixed</span></div>
+            <div class="type-row"><span class="spec">28 / semibold</span><span class="sample" style="font-size:28px;font-weight:600">Arrived at Pier 39</span></div>
+            <div class="type-row"><span class="spec">17 / semibold</span><span class="sample" style="font-size:17px;font-weight:600">Start Location</span></div>
+            <div class="type-row"><span class="spec">15–17 / regular</span><span class="sample" style="font-size:16px">Search a place, enter lat, lon, or tap the map.</span></div>
+            <div class="type-row"><span class="spec">13 / regular</span><span class="sample" style="font-size:13px;color:var(--muted)">Beach St &amp; The Embarcadero, San Francisco</span></div>
+            <div class="type-row"><span class="spec">11–12 / micro</span><span class="sample" style="font-size:11px;color:var(--meta)">Updated 12:05 · 128 points</span></div>
+            <div class="type-row"><span class="spec">mono / digits</span><span class="sample" style="font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:18px;color:var(--accent-active)">37.7955, -122.3937 · 5.0 km/h</span></div>
+          </div>
+        </div>
+
+        <div class="note-cols">
+          <div class="table-card">
+            <table class="spec-table">
+              <thead><tr><th>Spacing · 8pt grid</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Base unit</td><td class="mono">8pt</td></tr>
+                <tr><td>Screen side margin</td><td class="mono">16pt</td></tr>
+                <tr><td>Top search/status inset</td><td class="mono">8–12pt from safe area</td></tr>
+                <tr><td>Card padding</td><td class="mono">16pt</td></tr>
+                <tr><td>Section / group gap</td><td class="mono">16–24pt</td></tr>
+                <tr><td>Min touch target</td><td class="mono">44×44pt · ≥8pt gap</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-card">
+            <table class="spec-table">
+              <thead><tr><th>Radii &amp; sizes</th><th>Value</th></tr></thead>
+              <tbody>
+                <tr><td>Context deck card</td><td class="mono">20–22pt</td></tr>
+                <tr><td>Button</td><td class="mono">14pt · 48–52pt tall</td></tr>
+                <tr><td>Search field</td><td class="mono">14–16pt · 48–52pt tall</td></tr>
+                <tr><td>Sheet top</td><td class="mono">28pt</td></tr>
+                <tr><td>Readiness pill</td><td class="mono">capsule · 34–38pt tall</td></tr>
+                <tr><td>Grouped list / row</td><td class="mono">14pt · ≥44pt row</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPONENTS -->
+    <section class="band band-soft" id="components">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">05</span>
+          <h2>Representative components</h2>
+          <p>The reusable pieces a SwiftUI engineer will build, shown in light and dark with the product tokens. One coherent SF Symbols-style icon family; monospaced telemetry.</p>
+        </div>
+        <div class="specimen-grid">
+          <!-- Buttons light -->
+          <div class="specimen light gp-tokens">
+            <p class="s-title">Buttons · light</p>
+            <div class="spec-stack">
+              <button type="button" class="btn btn-primary"><span>Start Location</span></button>
+              <button type="button" class="btn btn-tinted"><span>Update Location</span></button>
+              <button type="button" class="btn btn-secondary"><span>Reverse</span></button>
+              <button type="button" class="btn btn-destructive"><span>Stop &amp; Restore Real Location</span></button>
+              <button type="button" class="btn btn-destructive-text btn-sm"><span>Remove Pairing</span></button>
+            </div>
+          </div>
+          <!-- Buttons dark -->
+          <div class="specimen dark gp-tokens gp-dark">
+            <p class="s-title">Buttons · dark</p>
+            <div class="spec-stack">
+              <button type="button" class="btn btn-primary"><span>Start Walking</span></button>
+              <button type="button" class="btn btn-tinted"><span>Hold Position</span></button>
+              <button type="button" class="btn btn-secondary"><span>Resume</span></button>
+              <button type="button" class="btn btn-destructive"><span>Stop &amp; Restore Real Location</span></button>
+              <button type="button" class="btn btn-destructive-text btn-sm"><span>Remove Pairing</span></button>
+            </div>
+          </div>
+          <!-- Status pills light -->
+          <div class="specimen light gp-tokens">
+            <p class="s-title">Readiness pill · light</p>
+            <div class="material" style="border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px">
+              <span class="readiness-pill"><span class="dot dot-ready"></span><span class="pill-label">Ready</span></span>
+              <span class="readiness-pill"><span class="dot dot-setup"></span><span class="pill-label">Setup needed</span></span>
+              <span class="readiness-pill"><span class="dot dot-sim"></span><span class="pill-label">Simulating · Fixed</span></span>
+              <span class="readiness-pill"><span class="dot dot-sim"></span><span class="pill-label">Route paused · simulating</span></span>
+              <span class="readiness-pill"><span class="pill-spin"></span><span class="pill-label">Restoring real location…</span></span>
+            </div>
+          </div>
+          <!-- Status pills dark -->
+          <div class="specimen dark gp-tokens gp-dark">
+            <p class="s-title">Readiness pill · dark</p>
+            <div class="material" style="border-radius:16px;padding:6px;display:flex;flex-direction:column;gap:2px">
+              <span class="readiness-pill"><span class="dot dot-ready"></span><span class="pill-label">Ready</span></span>
+              <span class="readiness-pill"><span class="dot dot-attention"></span><span class="pill-label">Needs attention</span></span>
+              <span class="readiness-pill"><span class="dot dot-sim"></span><span class="pill-label">Simulating · Walking</span></span>
+              <span class="readiness-pill"><span class="dot dot-sim"></span><span class="pill-label">Simulating · Joystick</span></span>
+              <span class="readiness-pill"><span class="dot dot-restoring"></span><span class="pill-label">Restoring real location…</span></span>
+            </div>
+          </div>
+          <!-- Telemetry + progress light -->
+          <div class="specimen light gp-tokens">
+            <p class="s-title">Telemetry &amp; route progress · light</p>
+            <div class="spec-stack">
+              <div class="stat-line"><span class="telemetry telemetry-big">37.7955, -122.3937</span></div>
+              <div class="progress"><div class="progress-fill" style="width:42%"></div></div>
+              <div class="route-meta"><span class="telemetry">1.2 km remaining</span><span class="deck-sub">42%</span></div>
+              <div class="od-row" style="justify-content:space-between"><span class="deck-sub">Speed</span>
+                <div class="stepper"><button type="button" aria-label="Decrease">−</button><span class="step-val">5.0 km/h</span><button type="button" aria-label="Increase">+</button></div>
+              </div>
+            </div>
+          </div>
+          <!-- Health rows dark -->
+          <div class="specimen dark gp-tokens gp-dark">
+            <p class="s-title">Health rows · dark</p>
+            <div class="group">
+              <div class="health-row"><svg class="od-icon h-icon h-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.8 2.8L16 9.4"/></svg><span class="h-main"><span class="h-title">Built-in Tunnel</span><span class="h-detail">Connected · 10.7.0.2</span></span></div>
+              <div class="health-row"><svg class="od-icon h-icon h-warn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 21 19H3z"/><path d="M12 9.5v4.6"/></svg><span class="h-main"><span class="h-title">Background Keep-Alive</span><span class="h-detail">Unavailable · location permission denied</span></span></div>
+              <div class="health-row"><svg class="od-icon h-icon h-bad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l5 5v8l-5 5H8l-5-5V8z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg><span class="h-main"><span class="h-title">Last Error</span><span class="h-detail">Location update failed · 12:05</span></span></div>
+            </div>
+          </div>
+          <!-- Controls light -->
+          <div class="specimen light gp-tokens">
+            <p class="s-title">Controls · light</p>
+            <div class="spec-stack">
+              <div class="od-row" style="justify-content:space-between"><span class="row-title">Follow Simulated Location</span><button type="button" class="toggle on" role="switch" aria-checked="true" aria-label="Follow"></button></div>
+              <div class="segmented"><button type="button" class="seg active">Setup</button><button type="button" class="seg">Health</button><button type="button" class="seg">Diagnostics</button></div>
+              <div class="mode-chips"><span class="mode-chip active">Walking</span><span class="mode-chip">Cycling</span><span class="mode-chip">Driving</span></div>
+            </div>
+          </div>
+          <!-- Search + list dark -->
+          <div class="specimen dark gp-tokens gp-dark">
+            <p class="s-title">Search &amp; list row · dark</p>
+            <div class="spec-stack">
+              <div class="material" style="border-radius:16px;padding:4px"><div class="search-field" style="cursor:default"><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg><span style="flex:1;color:var(--text-tertiary);font-size:16px">Search place or lat, lon</span></div></div>
+              <div class="group"><div class="row" style="cursor:default"><span class="row-icon" style="background:var(--action-tint);color:var(--action)"><svg class="od-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.3 7-11a7 7 0 1 0-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span class="row-main"><span class="row-title">Ferry Building Marketplace</span><span class="row-sub">37.7955, -122.3937</span></span></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTION -->
+    <section class="band" id="motion">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">06</span>
+          <h2>Motion, haptics &amp; interaction</h2>
+          <p>Motion explains state change, hierarchy, or causality — never decoration. Everything respects Reduce Motion and keeps state legible without animation.</p>
+        </div>
+        <div class="table-card" style="margin-bottom:32px">
+          <table class="spec-table">
+            <thead><tr><th>Interaction</th><th>Timing</th><th>Curve / behavior</th></tr></thead>
+            <tbody>
+              <tr><td>Mode switch / context deck swap</td><td class="mono">240ms</td><td>iOS spring ease · transform + opacity · one deck at a time</td></tr>
+              <tr><td>Sheet enter / exit</td><td class="mono">280ms / ~180ms</td><td>Spring up; exit at ~65% of enter; scrim fades</td></tr>
+              <tr><td>Map follow simulated location</td><td class="mono">240ms</td><td>ease-in-out · translate only · responds to lat &amp; lon</td></tr>
+              <tr><td>Route / joystick telemetry</td><td class="mono">5 Hz (200ms)</td><td>Monospaced digits, fixed-width containers · no bounce, no layout jitter</td></tr>
+              <tr><td>Active indicator pulse</td><td class="mono">~2s</td><td>Very light breathing; fully static under Reduce Motion</td></tr>
+              <tr><td>Button press</td><td class="mono">160ms</td><td>scale 0.98 · fill shift on primary</td></tr>
+              <tr><td>Toast feedback</td><td class="mono">200ms in · 2s hold</td><td>Fade/slide; non-blocking; auto-dismiss</td></tr>
+              <tr><td>Error appearance</td><td class="mono">non-blocking</td><td>Banner / inline / pill badge — never a forced modal or splash</td></tr>
+              <tr><td>Liquid Glass press / group morph</td><td class="mono">160ms / 240ms</td><td>Press lifts highlight + scale 0.98; grouped surfaces morph softly on mode/sheet change · no refraction jitter at 5 Hz · all off under Reduce Motion</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-cols">
+          <div class="note-card">
+            <h3>Haptics</h3>
+            <ul>
+              <li>Light impact on start / stop, mode switch, pairing success, and restore complete.</li>
+              <li>No haptics on continuous 5 Hz position updates.</li>
+              <li>Haptics reinforce feedback; they are never the only signal.</li>
+            </ul>
+          </div>
+          <div class="note-card">
+            <h3>Key interaction rules</h3>
+            <ul>
+              <li>Start when not ready shows the precondition and an Open Device path — not a raw technical failure.</li>
+              <li>Start shows progress and blocks double-taps; state moves Connecting… → Simulating.</li>
+              <li>Updating a place during simulation keeps the mode; it only changes the target.</li>
+              <li>Stop confirm is never covered by a sheet, banner, or the joystick; restoring avoids repeat taps.</li>
+              <li>Pairing state survives a trip to Settings and back; cancel/restart/remove give clear feedback.</li>
+              <li>Tunnel never claims Connected before the real authorization result.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESSIBILITY + HANDOFF -->
+    <section class="band band-soft" id="handoff">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="num">07</span>
+          <h2>Accessibility &amp; handoff notes</h2>
+          <p>The quality floor and the product invariants this design preserves.</p>
+        </div>
+        <div class="note-cols" style="margin-bottom:24px">
+          <div class="note-card">
+            <h3>Accessibility</h3>
+            <ul>
+              <li>Every control ≥ 44×44pt with ≥8pt spacing; no icon-only button is a sole entry.</li>
+              <li>Status carries text + icon + color; color is never the only signal.</li>
+              <li>VoiceOver: pill reads state + mode + next action; simulated marker reads “Simulated location” + coordinates; route progress and speed read as values with units; joystick exposes a heading value text.</li>
+              <li>Dynamic Type: titles, card titles, and buttons scale; complex cards wrap naturally.</li>
+              <li>Reduce Motion removes pulse and large transitions; state text remains.</li>
+              <li>Body text contrast meets AA in both light and dark, audited independently.</li>
+              <li>Reduce Transparency falls back to opaque surfaces; Increase Contrast strengthens glass fill and rim; Reduce Motion stops morph/refraction — all first-class states, toggleable in the inspector.</li>
+              <li>Liquid Glass never shrinks the 44pt target; on a bright map, Clear uses a dimming layer or switches to Regular so text stays readable.</li>
+            </ul>
+          </div>
+          <div class="note-card">
+            <h3>Preserved product invariants</h3>
+            <ul>
+              <li><span class="check">✓</span> All 0.1.0 features kept: pairing, loopback tunnel &amp; discovery, search / lat-lon / map tap, fixed + update + Stop &amp; Restore, walk/cycle/drive route preview &amp; 5 Hz simulation, joystick, GPX import/export, favorites &amp; history, GCJ-02 correction, health checks, diagnostics export, background keep-alive &amp; session restore.</li>
+              <li><span class="check">✓</span> Stop &amp; Restore discoverable in every active mode and error state.</li>
+              <li><span class="check">✓</span> Health &amp; diagnostics never expose pairing XML, alt IRK/IRK, or Keychain secrets.</li>
+              <li><span class="check">✓</span> No invented features: manual route drawing, route library, app icon, language/theme toggles, Shortcuts, backup/restore.</li>
+              <li><span class="check">✓</span> English UI copy from the docs; no lorem, placeholder images, or fake charts.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="note-card">
+          <h3>Implementation notes for SwiftUI</h3>
+          <ul>
+            <li>Map is the root canvas; the functional control layer uses native Liquid Glass (<code>glassEffect(_:in:)</code>, <code>GlassEffectContainer</code>, <code>.buttonStyle(.glass)</code> / <code>.glassProminent</code>); sheet content uses opaque <code>systemGroupedBackground</code>. The cartography here is illustrative code-drawn SVG — replace with MapKit in the app.</li>
+            <li>Readiness and activity are separate states rendered through one pill/deck system; errors badge on top without overriding activity.</li>
+            <li>Telemetry uses <code>.monospacedDigit()</code>; reserve container width so 5 Hz updates don’t jitter layout.</li>
+            <li>Version reads from the bundle (shown as 0.1.0 (1)); units, follow, and mainland-China correction persist in Settings.</li>
+            <li>Demo device values (name, 6-digit PIN, 10.7.0.0/24 endpoint) are plausible samples; route time is compressed in the prototype only.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>GeoPilot 0.1.0 · Atlas Cockpit design handoff · © <span id="year">2026</span>. Self-contained HTML/CSS/JS, local assets only. Illustrative map cartography; real San Francisco referents.</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/interactive.js"></script>
+  <script src="js/gallery.js"></script>
+  <script src="js/handoff.js"></script>
+</body>
+</html>

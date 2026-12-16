@@ -502,6 +502,7 @@ Map（根）
 - 必须提供 Liquid Glass 材质示例：在真实地图/内容上展示 regular 与 clear 变体、light/dark，并展示 Reduce Transparency 的不透明回退（可在 handoff 的检查器中切换）。
 - 约束：不新增 PRD 未列功能；不出现配对密钥；不依赖外部 CDN；不使用 Lorem ipsum、占位图片、假数据图表。
 - 语言：界面文案英文；设计说明/注释可中文。
+- 本轮交付位置：`design/geopilot-ui-ux/`；入口 `index.html`，附 `css/`、`js/`、`DESIGN-NOTES.md`、`BRIEF.md`。
 
 ### 10.2 验收清单
 

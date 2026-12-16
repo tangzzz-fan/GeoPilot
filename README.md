@@ -34,6 +34,8 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 主题、多语言、无障碍与 RTL 完善
 - App Icon、Shortcuts、备份与恢复
 
+**UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；当前 SwiftUI 代码仍是原有界面，尚未按设计稿改造。
+
 ## 环境要求
 
 - macOS + Xcode 27.2 或更新版本
@@ -96,6 +98,7 @@ xcodebuild test \
 
 - [产品需求文档（PRD）](docs/prd.md)：面向 UI/UX 改版的产品范围、核心流程、功能需求与验收标准。
 - [UI/UX 设计文档](docs/ui-ux.md)：Atlas Cockpit 设计方向、视觉系统、信息架构、组件与屏幕状态。
+- [UI/UX 设计源文件](design/geopilot-ui-ux/README.md)：OpenDesign 生成的交互原型、状态画廊与 iOS 27 Liquid Glass 材质示例；入口为 [index.html](design/geopilot-ui-ux/index.html)。
 - [真机验收记录](docs/device-acceptance.md)：必须在真实 iPhone 上完成的配对、隧道、位置模拟和恢复验收项及记录表格。
 - [Rust + iOS 方向备忘](docs/rust-ios-ideas.md)
 
@@ -107,6 +110,7 @@ xcodebuild test \
 | `GeoPilot/Core/GPXRoute.swift` | GPX 路线解析、导出与临时文件生成 |
 | `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |
 | `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、健康与诊断 |
+| `design/geopilot-ui-ux/` | OpenDesign 生成的 UI/UX 交互原型与设计源文件（HTML/CSS/JS） |
 | `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
 | `Frameworks/` | 构建生成的 `GeoPilotCore.xcframework`（已忽略） |

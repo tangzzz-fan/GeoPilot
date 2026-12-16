@@ -1,0 +1,155 @@
+/* Open Design · OD Next handheld shell — iPhone (Dynamic Island, left silent/volume keys, right power key).
+   Handset anatomy preserved verbatim from .od-frames/iphone.html. The single-phone
+   body centering / presentation-zoom rules are adapted for a multi-frame handoff
+   gallery (see handoff.css); every --phone-* token, bezel, chrome and safe-area rule
+   below is kept intact. The shell sets no app typography, palette, or navigation. */
+
+/* Native hidden remains authoritative over component flex/grid styles. */
+[hidden]:not([hidden="until-found" i]) { display: none !important; }
+
+:root {
+  --phone-screen-width: 393px;
+  --phone-screen-height: 852px;
+  --phone-bezel: 12px;
+  --phone-outer-radius: 60px;
+  --phone-screen-radius: 48px;
+  --phone-safe-top: 59px;
+  --phone-safe-bottom: 34px;
+  --phone-system-fg: #111214;
+  --phone-screen-bg: #f7f7f8;
+  --phone-stage-bg: #e9ebee;
+}
+
+.phone-frame {
+  position: relative;
+  width: calc(var(--phone-screen-width, 393px) + var(--phone-bezel, 12px) * 2);
+  height: calc(var(--phone-screen-height, 852px) + var(--phone-bezel, 12px) * 2);
+  padding: var(--phone-bezel, 12px);
+  border-radius: var(--phone-outer-radius, 60px);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,.18), transparent 17%),
+    linear-gradient(160deg, #3a3a3d 0%, #1d1d20 47%, #09090b 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.13),
+    inset 0 0 0 2px rgba(0,0,0,.9),
+    0 34px 70px -20px rgba(0,0,0,.55),
+    0 12px 28px -12px rgba(0,0,0,.36);
+  isolation: isolate;
+  flex: none;
+}
+
+.phone-frame::before,
+.phone-frame::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 102px;
+  bottom: 102px;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255,255,255,.13) 12%,
+    transparent 22%,
+    transparent 78%,
+    rgba(255,255,255,.08) 90%,
+    transparent
+  );
+}
+.phone-frame::before { left: -1px; }
+.phone-frame::after { right: -1px; }
+
+.hardware-button {
+  position: absolute;
+  width: 4px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #050506, #242428 58%, #08080a);
+  box-shadow: inset 0 1px rgba(255,255,255,.08);
+}
+.hardware-button.silent { left: -3px; top: 175px; height: 34px; }
+.hardware-button.volume-up { left: -3px; top: 225px; height: 62px; }
+.hardware-button.volume-down { left: -3px; top: 299px; height: 62px; }
+.hardware-button.power { right: -3px; top: 252px; height: 104px; }
+
+.phone-screen {
+  position: relative;
+  width: var(--phone-screen-width, 393px);
+  height: var(--phone-screen-height, 852px);
+  overflow: hidden;
+  border-radius: var(--phone-screen-radius, 48px);
+  background: var(--phone-screen-bg, #f7f7f8);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
+}
+
+.phone-content {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-top: var(--phone-safe-top, 59px);
+  padding-bottom: var(--phone-safe-bottom, 34px);
+  background: var(--phone-screen-bg, #f7f7f8);
+}
+.phone-content::-webkit-scrollbar { display: none; }
+
+.dynamic-island {
+  position: absolute;
+  z-index: 20;
+  top: 11px;
+  left: 50%;
+  width: 126px;
+  height: 37px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: #000;
+  box-shadow: inset 0 -1px 1px rgba(255,255,255,.05);
+  pointer-events: none;
+}
+
+.status-bar {
+  position: absolute;
+  z-index: 15;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--phone-safe-top, 59px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 18px 27px 0;
+  color: var(--phone-system-fg, #111214);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+  pointer-events: none;
+}
+.status-icons { display: inline-flex; align-items: center; gap: 6px; }
+.status-icons svg { display: block; width: 17px; height: 11px; fill: currentColor; }
+.status-icons .battery { width: 25px; }
+
+.home-indicator {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: var(--phone-system-fg, #111214);
+  opacity: .9;
+  pointer-events: none;
+}
+
+/* Narrow viewports: the handset chrome collapses and the screen fills the
+   viewport, so the app behaves like a real phone page instead of scrolling
+   sideways. Applied to a lone interactive handset via .shell-solo. */
+@media (max-width: 480px) {
+  .shell-solo .phone-frame { width: 100%; height: 100dvh; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+  .shell-solo .phone-frame::before, .shell-solo .phone-frame::after, .shell-solo .hardware-button { display: none; }
+  .shell-solo .phone-screen { width: 100%; height: 100%; border-radius: 0; }
+}

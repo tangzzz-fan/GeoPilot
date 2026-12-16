@@ -1,0 +1,292 @@
+/* OD-LAYOUT-PRIMITIVES v1 — structure only: display, flex/grid, overflow, wrapping, ratio, geometry.
+   Put this @layer first; product CSS outside the layer wins ordinary layout rules.
+   Native hidden and closed-dialog states take precedence over component display rules. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+
+  /* containers */
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+
+  /* stacked information: each piece is its own line — never sibling inline spans */
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+
+  /* functional inline SVG icons opt into bounded geometry; content SVGs keep their own */
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+
+  /* data text only — authored copy is rewritten to its budget instead */
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }
+  .od-nowrap  { white-space: nowrap; }
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* screen skeleton (optional): bars take their own space, the middle scrolls */
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+
+  /* horizontal rail: the next item peeks at the edge; trailing room survives overflow */
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
+
+/* ─────────────────────────────────────────────────────────────
+   Page chrome — Apple design-system baseline (design-systems/apple/tokens.css,
+   values verbatim). Used by the handoff page only; the app inside the
+   handsets uses the authoritative GeoPilot roles below.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-warm: #fbfbfd;
+
+  --fg: #1d1d1f;
+  --fg-2: #424245;
+  --muted: #6e6e73;
+  --meta: #86868b;
+
+  --border: #d2d2d7;
+  --border-soft: #e8e8ed;
+
+  --accent: #0071e3;
+  --accent-on: #ffffff;
+  --accent-hover: #0077ed;
+  --accent-active: #0066cc;
+
+  --success: #16a34a;
+  --warn:    #eab308;
+  --danger:  #dc2626;
+
+  --font-display:
+    "SF Pro Display", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body:
+    "SF Pro Text", "SF Pro Icons", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:
+    "SF Mono", ui-monospace, "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+
+  --text-xs:   12px;
+  --text-sm:   14px;
+  --text-base: 17px;
+  --text-lg:   21px;
+  --text-xl:   28px;
+  --text-2xl:  40px;
+  --text-3xl:  56px;
+  --text-4xl:  80px;
+
+  --leading-body:  1.47;
+  --leading-tight: 1.05;
+
+  --tracking-display: -0.015em;
+
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-12: 48px;
+
+  --section-y-desktop: 100px;
+  --section-y-tablet:  64px;
+  --section-y-phone:   40px;
+
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-pill: 980px;
+
+  --elev-flat:   none;
+  --elev-ring:   0 0 0 1px var(--border);
+  --elev-raised: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+  --focus-ring: 0 0 0 4px color-mix(in oklab, var(--accent), transparent 65%);
+
+  --motion-fast:   150ms;
+  --motion-base:   220ms;
+  --ease-standard: cubic-bezier(0.28, 0, 0.22, 1);
+
+  --container-max:            1024px;
+  --container-gutter-desktop: 22px;
+  --container-gutter-tablet:  18px;
+  --container-gutter-phone:   16px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   GeoPilot product tokens — authoritative roles from docs/ui-ux.md §3.
+   Scoped to .app (inside handsets) and .gp-tokens (specimen boards).
+   Dark mode keeps the same semantics; no new hues.
+   ───────────────────────────────────────────────────────────── */
+.app, .gp-tokens {
+  /* semantic color roles (light) */
+  --action: #007AFF;
+  --action-on: #FFFFFF;
+  --signal: #1E9E57;
+  --route: #5856D6;
+  --attention: #C26A00;
+  --danger: #D70015;
+  --telemetry: #0071BC;
+  --text-primary: #111315;
+  --text-secondary: #5F6570;
+  --text-tertiary: #8E949E;
+  --separator: rgba(0, 0, 0, 0.078);
+
+  /* surfaces & materials */
+  --sheet-bg: #F2F2F7;          /* iOS systemGroupedBackground */
+  --card-bg: #FFFFFF;
+  --material-bg: rgba(250, 250, 252, 0.78);   /* .ultraThinMaterial equivalent */
+  --material-border: rgba(255, 255, 255, 0.55);
+  --material-shadow: 0 6px 24px rgba(17, 19, 21, 0.14), 0 1px 4px rgba(17, 19, 21, 0.10);
+  --fill-quarternary: rgba(120, 120, 128, 0.10);
+  --fill-tertiary: rgba(120, 120, 128, 0.16);
+  --scrim: rgba(0, 0, 0, 0.28);
+  --alert-bg: rgba(242, 242, 247, 0.86);
+  --danger-tint: rgba(215, 0, 21, 0.10);
+  --signal-tint: rgba(30, 158, 87, 0.12);
+  --attention-tint: rgba(194, 106, 0, 0.12);
+  --action-tint: rgba(0, 122, 255, 0.12);
+  --route-tint: rgba(88, 86, 214, 0.12);
+
+  /* map cartography (light) */
+  --map-land: #F3F1EC;
+  --map-water: #A8CFF0;
+  --map-park: #CDE6C3;
+  --map-bldg: #E7E4DC;
+  --map-bldg-edge: #DBD8CE;
+  --map-road: #FFFFFF;
+  --map-road-case: #D9D6CC;
+  --map-art: #FFFFFF;
+  --map-art-case: #CFCCBF;
+  --map-hwy: #F7D774;
+  --map-hwy-case: #E0B64C;
+  --map-label: #5C5A50;
+  --map-halo: #F3F1EC;
+  --map-water-label: #5E88B0;
+  --map-park-label: #5C7A52;
+  --map-hood: #8A877C;
+
+  /* type */
+  --gp-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", sans-serif;
+  --gp-mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+
+  /* spacing — 8pt grid */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+
+  /* radii */
+  --r-card: 20px;
+  --r-button: 14px;
+  --r-sheet: 28px;
+  --r-field: 15px;
+  --r-pill: 999px;
+
+  /* motion */
+  --gp-fast: 160ms;
+  --gp-mode: 240ms;
+  --gp-sheet: 280ms;
+  --gp-follow: 240ms;
+  --gp-ease: cubic-bezier(0.32, 0.72, 0, 1);   /* iOS sheet spring approximation */
+
+  /* iOS 27 Liquid Glass — functional/control layer only (docs/ui-ux.md §3.2).
+     Regular = text-heavy controls; Clear = small controls over the rich map. */
+  --glass-fill-regular: rgba(250, 250, 252, 0.68);
+  --glass-fill-clear: rgba(255, 255, 255, 0.32);
+  --glass-rim: rgba(255, 255, 255, 0.70);
+  --glass-highlight: rgba(255, 255, 255, 0.40);
+  --glass-shadow: rgba(17, 19, 21, 0.16);
+  --glass-blur-regular: 28px;
+  --glass-blur-clear: 12px;
+  --glass-saturate: 1.4;
+  --glass-dim: rgba(0, 0, 0, 0.30);          /* Clear contrast dimming on bright map */
+  --glass-edge-dark: rgba(0, 0, 0, 0.06);    /* inner bottom refraction darkening */
+  --glass-tint-action: rgba(0, 122, 255, 0.92);
+  --glass-tint-danger: rgba(215, 0, 21, 0.92);
+  /* Reduce Transparency / Increase Contrast fallbacks (first-class states) */
+  --glass-opaque: #F2F2F7;
+  --glass-opaque-clear: #FFFFFF;
+  --glass-contrast-fill: rgba(250, 250, 252, 0.94);
+  --glass-contrast-rim: rgba(0, 0, 0, 0.38);
+}
+
+.app[data-theme="dark"], .gp-tokens.gp-dark {
+  --action: #0A84FF;
+  --signal: #30D158;
+  --route: #5E5CE6;
+  --attention: #FF9F0A;
+  --danger: #FF453A;
+  --telemetry: #64D2FF;
+  --text-primary: #F5F7FA;
+  --text-secondary: #A1A7B0;
+  --text-tertiary: #7C828C;
+  --separator: rgba(255, 255, 255, 0.122);
+
+  --sheet-bg: #000000;
+  --card-bg: #1C1C1E;
+  --material-bg: rgba(30, 30, 32, 0.78);
+  --material-border: rgba(255, 255, 255, 0.14);
+  --material-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.4);
+  --fill-quarternary: rgba(120, 120, 128, 0.18);
+  --fill-tertiary: rgba(120, 120, 128, 0.28);
+  --scrim: rgba(0, 0, 0, 0.5);
+  --alert-bg: rgba(30, 30, 32, 0.86);
+  --danger-tint: rgba(255, 69, 58, 0.16);
+  --signal-tint: rgba(48, 209, 88, 0.16);
+  --attention-tint: rgba(255, 159, 10, 0.16);
+  --action-tint: rgba(10, 132, 255, 0.16);
+  --route-tint: rgba(94, 92, 230, 0.2);
+
+  --map-land: #1E2025;
+  --map-water: #173350;
+  --map-park: #22382A;
+  --map-bldg: #2A2D34;
+  --map-bldg-edge: #34373F;
+  --map-road: #3F434C;
+  --map-road-case: #2A2D34;
+  --map-art: #525763;
+  --map-art-case: #2A2D34;
+  --map-hwy: #6E5F33;
+  --map-hwy-case: #4A4022;
+  --map-label: #A7ACB6;
+  --map-halo: #1E2025;
+  --map-water-label: #6E93B8;
+  --map-park-label: #7FA37A;
+  --map-hood: #7C828C;
+
+  /* Liquid Glass — dark keeps the same semantics, no new hues */
+  --glass-fill-regular: rgba(28, 28, 30, 0.62);
+  --glass-fill-clear: rgba(28, 28, 30, 0.28);
+  --glass-rim: rgba(255, 255, 255, 0.24);
+  --glass-highlight: rgba(255, 255, 255, 0.14);
+  --glass-shadow: rgba(0, 0, 0, 0.48);
+  --glass-dim: rgba(0, 0, 0, 0.35);
+  --glass-edge-dark: rgba(0, 0, 0, 0.25);
+  --glass-tint-action: rgba(10, 132, 255, 0.92);
+  --glass-tint-danger: rgba(255, 69, 58, 0.92);
+  --glass-opaque: #1C1C1E;
+  --glass-opaque-clear: #2C2C2E;
+  --glass-contrast-fill: rgba(28, 28, 30, 0.94);
+  --glass-contrast-rim: rgba(255, 255, 255, 0.50);
+}
