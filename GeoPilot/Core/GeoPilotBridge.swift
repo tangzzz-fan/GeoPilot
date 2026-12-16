@@ -34,6 +34,8 @@ final class GeoPilotPairingListenerHandle {
     final class PairingCallbackBox: @unchecked Sendable {
         let onPin: (String) -> Void
         let onDone: (Result<(pairingXML: String, peerName: String), Error>) -> Void
+        private let lock = NSLock()
+        private var invalidated = false
 
         init(
             onPin: @escaping (String) -> Void,
@@ -41,6 +43,14 @@ final class GeoPilotPairingListenerHandle {
         ) {
             self.onPin = onPin
             self.onDone = onDone
+        }
+
+        func invalidate() {
+            lock.withLock { invalidated = true }
+        }
+
+        var isActive: Bool {
+            lock.withLock { !invalidated }
         }
     }
 
@@ -67,6 +77,7 @@ final class GeoPilotPairingListenerHandle {
             let box = Unmanaged<PairingCallbackBox>.fromOpaque(ctx).takeUnretainedValue()
             let pin = String(cString: pinPtr)
             DispatchQueue.main.async {
+                guard box.isActive else { return }
                 box.onPin(pin)
             }
         }
@@ -78,11 +89,13 @@ final class GeoPilotPairingListenerHandle {
                 let xml = xmlPtr.map { String(cString: $0) } ?? ""
                 let name = namePtr.map { String(cString: $0) } ?? "iPhone"
                 DispatchQueue.main.async {
+                    guard box.isActive else { return }
                     box.onDone(.success((xml, name)))
                 }
             } else {
                 let msg = errPtr.map { String(cString: $0) } ?? "Unknown pairing error"
                 DispatchQueue.main.async {
+                    guard box.isActive else { return }
                     box.onDone(.failure(GeoPilotBridgeError.nativeError(msg)))
                 }
             }
@@ -109,6 +122,9 @@ final class GeoPilotPairingListenerHandle {
     }
 
     func stop() {
+        // Invalidate queued main-queue callbacks first; the FFI stop below waits
+        // until the Rust pairing task can no longer invoke into this context.
+        callbackBox.invalidate()
         if let raw {
             gp_pairing_listener_stop(raw)
             self.raw = nil
