@@ -1,0 +1,74 @@
+name: GeoPilot
+options:
+  bundleIdPrefix: dev.geopilot
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "27.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+targets:
+  GeoPilot:
+    type: application
+    platform: iOS
+    sources:
+      - path: GeoPilot
+        excludes:
+          - "**/*.entitlements"
+    dependencies:
+      - framework: Frameworks/GeoPilotCore.xcframework
+        embed: false
+      - target: GeoPilotTunnel
+        embed: true
+    settings:
+      base:
+        INFOPLIST_FILE: GeoPilot/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GeoPilot/GeoPilot.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: dev.geopilot.app
+        PRODUCT_NAME: GeoPilot
+        DEVELOPMENT_TEAM: UKXWZ3FS84
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_STRICT_CONCURRENCY: minimal
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-framework"
+          - "Security"
+          - "-framework"
+          - "Network"
+          - "-framework"
+          - "NetworkExtension"
+          - "-lresolv"
+
+  GeoPilotTunnel:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: GeoPilotTunnel
+        excludes:
+          - "**/*.entitlements"
+    settings:
+      base:
+        INFOPLIST_FILE: GeoPilotTunnel/Info.plist
+        CODE_SIGN_ENTITLEMENTS: GeoPilotTunnel/GeoPilotTunnel.entitlements
+        PRODUCT_BUNDLE_IDENTIFIER: dev.geopilot.app.tunnel
+        PRODUCT_NAME: GeoPilotTunnel
+        DEVELOPMENT_TEAM: UKXWZ3FS84
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        CODE_SIGN_STYLE: Automatic
+        SWIFT_STRICT_CONCURRENCY: minimal
+        APPLICATION_EXTENSION_API_ONLY: YES
+
+schemes:
+  GeoPilot:
+    build:
+      targets:
+        GeoPilot: all
+        GeoPilotTunnel: all
+    run:
+      config: Debug

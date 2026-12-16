@@ -1,0 +1,128 @@
+# GeoPilot
+
+在 iPhone 本机上选择、测试并移动 iOS 所报告的位置。
+
+GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与交互，Rust 核心负责 Remote Pairing 与 DVT `LocationSimulation`，App 内置一个 `/24` 回环 Packet Tunnel，因此不需要额外的 LocalDevVPN 客户端。
+
+> **灵感来源：** GeoPilot 的产品形态和交互流程受 [Roam Control](https://github.com/seanhowarthdev/Roam-Control) 启发。Roam Control 由 Sean Howarth 开发，源码不公开。本项目与其作者和维护者没有隶属关系，也没有复用其安装包、源码或图片资源；GeoPilot 是一个独立实现。再次感谢 Roam Control 为这类工具提供的思路和参照。
+
+## 当前状态
+
+版本 **0.1.0**，处于早期 MVP 阶段。核心链路已经打通：本机配对 → 内置回环隧道 → 发现 `_remotepairing._tcp` 服务 → 建立 DVT 会话 → 更新或恢复模拟位置。
+
+已实现：
+
+- iOS 27+ 本机配对（Bonjour 广播 `_remotepairing-pairable-host._tcp`，Rust 侧实现 `PairableHost`）
+- 内置本地回环隧道（`10.7.0.0/24`，`NEPacketTunnelProvider`），不依赖外部 VPN App
+- 搜索地点、输入经纬度、地图落点选点
+- 固定模拟位置与位置更新
+- 基于 Apple Maps 路线的步行 / 骑行 / 驾车模拟（5 Hz 推进），支持暂停、继续、反向
+- 5 Hz 屏幕摇杆，不创建路线也能自由移动
+- 收藏与最近历史
+- Apple Maps / CoreLocation 在中国大陆的 GCJ-02 → WGS-84 自动修正（可关闭或强制开启）
+- 诊断日志
+- Stop & Restore，恢复真实位置
+
+尚未实现（后续计划）：
+
+- 自动化测试与 CI
+- 后台 / 锁屏保活、断线后的会话自动恢复
+- GPX 路线导入导出
+- 手动路线绘制
+- 连接健康检查与诊断导出
+- 主题、多语言、无障碍与 RTL 完善
+- App Icon、Shortcuts、备份与恢复
+
+## 环境要求
+
+- macOS + Xcode 27.2 或更新版本
+- iOS 27.0+ 的 iPhone，且已开启 Developer Mode
+- Rust 工具链，并安装 iOS 目标：
+  ```sh
+  rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+  ```
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen)：`brew install xcodegen`
+- 你自己的 Apple Development 签名团队，以及支持 Network Extension（Packet Tunnel）的 App ID 与描述文件
+
+模拟器可以编译和查看界面，但真正的配对、回环隧道和位置模拟需要在 iPhone 上验证。
+
+## 构建
+
+1. 生成 Rust 核心的 XCFramework（`Frameworks/GeoPilotCore.xcframework` 是生成产物，不提交到仓库）：
+   ```sh
+   ./scripts/build_xcframework.sh
+   ```
+2. 生成 Xcode 工程并打开：
+   ```sh
+   xcodegen generate
+   open GeoPilot.xcodeproj
+   ```
+3. 在 [project.yml](project.yml) 中把 `DEVELOPMENT_TEAM` 改为你自己的 Team ID，并确认 `dev.geopilot.app` / `dev.geopilot.app.tunnel` 的签名配置。若 Bundle ID 已被占用，请同时修改两处 `PRODUCT_BUNDLE_IDENTIFIER` 和 `LocalTunnelManager.providerBundleIdentifier` 的派生规则。
+4. 连接 iPhone，选择 `GeoPilot` scheme，运行到真机。
+
+`.build/`、`rust/geopilot_core/target/` 和 `Frameworks/GeoPilotCore.xcframework/` 已加入 `.gitignore`；提交前可以运行 `git status` 确认没有把大体积构建产物加入版本控制。
+
+## 使用流程
+
+1. 启动 GeoPilot，点顶部状态胶囊或配对按钮进入 **Device & Pairing**。
+2. 点 **Pair This iPhone**。App 会广播配对服务并显示 6 位配对码；按 iOS 提示在 **设置 → 隐私与安全性 → 开发者模式 → 与 GeoPilot 配对** 中输入配对码。
+3. 在 **Built-in Local Loopback Tunnel** 中连接隧道，并允许系统添加 VPN 配置。等待状态变为 `Connected (10.7.0.1)`。
+4. 回到地图，搜索地点、输入 `纬度, 经度` 或点击地图选点，然后点 **Start Location**。
+5. 可以用 **Route** 预览并模拟路线，也可以打开摇杆自由移动。
+6. 结束测试时务必点 **Stop & Restore Real Location**，确认真实定位已恢复后再离开 App。
+
+配对、隧道或连接失败时，先查看 **Device & Pairing → Diagnostics Log**。隧道首次连接会弹出系统 VPN 授权，必须等待用户完成授权，GeoPilot 会等到状态真正变为 `.connected` 后才继续发现设备。
+
+## 架构
+
+| 路径 | 作用 |
+| --- | --- |
+| `GeoPilot/` | SwiftUI App：地图、配对、摇杆、路线、设置、`LocationEngine` 状态机 |
+| `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
+| `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
+| `Frameworks/` | 构建生成的 `GeoPilotCore.xcframework`（已忽略） |
+| `scripts/build_xcframework.sh` | 为真机和模拟器构建 Rust 静态库并合成 XCFramework |
+| `docs/rust-ios-ideas.md` | 项目相关的 Rust + iOS 方向备忘 |
+
+核心调用链：
+
+```
+SwiftUI / LocationEngine
+        │
+        ▼
+GeoPilotBridge (C ABI) ──► geopilot_core (Rust)
+        │                         │
+        │                         ├─ RemotePairing (PairableHost / validate_pairing / CDTunnel)
+        │                         └─ DVT LocationSimulationClient
+        │
+        ▼
+NETunnelProviderManager ──► GeoPilotTunnel (10.7.0.1/24 回环)
+```
+
+## 可靠性说明与已知限制
+
+- 会话句柄使用引用计数保护 FFI 指针：`disconnect()` 只在所有进行中的原生调用返回后释放 `GpSession`，避免 use-after-free。
+- 配对监听器停止时会等待 Rust 配对任务真正退出，确保回调不会在 Swift 上下文释放后继续触发。
+- 模拟是否生效（`isSimulationActive`）与展示状态、错误信息分离；更新失败后 **Stop & Restore** 入口仍会保留。
+- 如果清除模拟位置失败，App 会保留会话并显示错误，以便重试；成功恢复真实位置后才会断开。
+- 内置隧道会等待 `NEVPNStatus == .connected`，不再依赖固定时长的 `sleep`。
+- 地图跟随同时监听经纬度，东西向移动也会自动跟随。
+- 目前没有后台保活：切到后台或锁屏后 iOS 可能挂起 App，导致 DVT 会话中断。离开 App 前请先执行 Stop & Restore。
+- 尚未加入自动化测试，构建验证以 Xcode 模拟器/真机为准。
+- 项目当前只针对 iPhone（非 iPad）和 iOS 27+。
+
+## 责任使用
+
+GeoPilot 仅用于你自己拥有并控制的设备上的开发、测试和质量保证。
+
+位置模拟会影响 iPhone 上所有使用系统定位的 App。测试结束后请恢复真实位置，再进行导航、紧急求助、安全、交通或位置共享相关操作。请不要将本项目用于欺骗、规避访问控制、伪造行程或任何违法用途。
+
+## 许可证
+
+本仓库目前尚未声明开源许可证。在添加许可证之前，请默认保留所有权利。
+
+## 致谢
+
+- [Roam Control](https://github.com/seanhowarthdev/Roam-Control)：产品方向与交互灵感的来源
+- [idevice](https://crates.io/crates/idevice)：Remote Pairing、RSD/DVT 与 LocationSimulation 的 Rust 实现
+- Apple 的 SwiftUI、MapKit、NetworkExtension 与 CoreLocation 框架

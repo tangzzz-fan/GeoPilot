@@ -1,0 +1,566 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0450420E56E9EC617E8AB675 /* MainMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE0C81B8977C68177BC083A /* MainMapView.swift */; };
+		0CA4729348EEE9C2A175CD9F /* PairingSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6823744256ABEDF1DAF8197 /* PairingSetupView.swift */; };
+		201D80830207993E27F93E3B /* GeoPilotCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5199F0027A261F1219DBD186 /* GeoPilotCore.xcframework */; };
+		205AB107C30C72EAC8E2A881 /* JoystickOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322C52B17A336E64B47B93F4 /* JoystickOverlayView.swift */; };
+		2614E3301A3346E896AFC97A /* GeoModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FBB4CA903FADD375F2363DA /* GeoModels.swift */; };
+		7125E284CA84ED081E65D789 /* PacketTunnelProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18EFE8DCF6BD05D38A9365B /* PacketTunnelProvider.swift */; };
+		79783D30238B487C74B8AB22 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 474DD9B4343C8C56179DB1DE /* SettingsView.swift */; };
+		7EA3DD292F7BC9D827685184 /* CoordinateTransform.swift in Sources */ = {isa = PBXBuildFile; fileRef = F66DA63F3E1B8BCC5280E481 /* CoordinateTransform.swift */; };
+		7F9AC8D026D0D4D165C64304 /* GeoPilotBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC33F962EE2E9D75B53A1C33 /* GeoPilotBridge.swift */; };
+		81422CC65FB0A09A503C5E75 /* LocationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260AC8EC7DD844778B64E32C /* LocationEngine.swift */; };
+		C1A5DAA5B522C9CCCB434D31 /* BonjourDeviceDiscovery.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8669B4844B2F5CE4D74EB48 /* BonjourDeviceDiscovery.swift */; };
+		CA30CCFDF5D0B079DAA00FBF /* GeoPilotTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9C3EB56C6F8B9DD32690F33A /* GeoPilotTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		D19F9B7717CF1ED4A3222668 /* BonjourPairingHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2469E5E6339B7C856A588DEE /* BonjourPairingHost.swift */; };
+		DBAD4245949E979FF703ABDB /* SavedPlacesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80AEF119ACBA572B1B6A4878 /* SavedPlacesView.swift */; };
+		DCAC1EDABD8EA92AE7D85FD7 /* LocalTunnelManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61EEF4A9C4D7F82B257A0166 /* LocalTunnelManager.swift */; };
+		EEA2E6D39761AE0FF8356AE5 /* KeychainPairingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE3017535A671899D9CC26C3 /* KeychainPairingStore.swift */; };
+		EF50B5F7B0D772610906D7A8 /* GeoPilotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B557876205EB94448CF680 /* GeoPilotApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0408406AE75D8E49008482CE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 376CD5B03FF644E965A35323 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = D3858BCFB3A80F2F66F78E87;
+			remoteInfo = GeoPilotTunnel;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E70C1C521F6DD47F7F7AC614 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CA30CCFDF5D0B079DAA00FBF /* GeoPilotTunnel.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		2469E5E6339B7C856A588DEE /* BonjourPairingHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourPairingHost.swift; sourceTree = "<group>"; };
+		260AC8EC7DD844778B64E32C /* LocationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationEngine.swift; sourceTree = "<group>"; };
+		322C52B17A336E64B47B93F4 /* JoystickOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoystickOverlayView.swift; sourceTree = "<group>"; };
+		37D99806801B471213EC4FDC /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		474DD9B4343C8C56179DB1DE /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		5199F0027A261F1219DBD186 /* GeoPilotCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = GeoPilotCore.xcframework; path = Frameworks/GeoPilotCore.xcframework; sourceTree = "<group>"; };
+		607158170249B0EE1D5C8C4D /* GeoPilot.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GeoPilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		61EEF4A9C4D7F82B257A0166 /* LocalTunnelManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalTunnelManager.swift; sourceTree = "<group>"; };
+		73034A8907A97A771FE252CA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7FBB4CA903FADD375F2363DA /* GeoModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoModels.swift; sourceTree = "<group>"; };
+		80AEF119ACBA572B1B6A4878 /* SavedPlacesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedPlacesView.swift; sourceTree = "<group>"; };
+		9C3EB56C6F8B9DD32690F33A /* GeoPilotTunnel.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = GeoPilotTunnel.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A18EFE8DCF6BD05D38A9365B /* PacketTunnelProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PacketTunnelProvider.swift; sourceTree = "<group>"; };
+		AC33F962EE2E9D75B53A1C33 /* GeoPilotBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoPilotBridge.swift; sourceTree = "<group>"; };
+		B0B557876205EB94448CF680 /* GeoPilotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoPilotApp.swift; sourceTree = "<group>"; };
+		B6823744256ABEDF1DAF8197 /* PairingSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PairingSetupView.swift; sourceTree = "<group>"; };
+		D8669B4844B2F5CE4D74EB48 /* BonjourDeviceDiscovery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourDeviceDiscovery.swift; sourceTree = "<group>"; };
+		EE3017535A671899D9CC26C3 /* KeychainPairingStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainPairingStore.swift; sourceTree = "<group>"; };
+		F66DA63F3E1B8BCC5280E481 /* CoordinateTransform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoordinateTransform.swift; sourceTree = "<group>"; };
+		FDE0C81B8977C68177BC083A /* MainMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMapView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C84DDC221EC8999911738EBB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				201D80830207993E27F93E3B /* GeoPilotCore.xcframework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		03A387947B2D1CFB2C0A2A25 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				322C52B17A336E64B47B93F4 /* JoystickOverlayView.swift */,
+				FDE0C81B8977C68177BC083A /* MainMapView.swift */,
+				B6823744256ABEDF1DAF8197 /* PairingSetupView.swift */,
+				80AEF119ACBA572B1B6A4878 /* SavedPlacesView.swift */,
+				474DD9B4343C8C56179DB1DE /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		22B852B6EA334255EAB0AF4A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7FBB4CA903FADD375F2363DA /* GeoModels.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		5EE1D7F354A8148F3B34120F /* GeoPilot */ = {
+			isa = PBXGroup;
+			children = (
+				B0B557876205EB94448CF680 /* GeoPilotApp.swift */,
+				73034A8907A97A771FE252CA /* Info.plist */,
+				7F9386D212FBC2A26D30A52F /* Core */,
+				22B852B6EA334255EAB0AF4A /* Models */,
+				03A387947B2D1CFB2C0A2A25 /* Views */,
+			);
+			path = GeoPilot;
+			sourceTree = "<group>";
+		};
+		78F29B493ED68F19A07362FF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				5199F0027A261F1219DBD186 /* GeoPilotCore.xcframework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		7F9386D212FBC2A26D30A52F /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				D8669B4844B2F5CE4D74EB48 /* BonjourDeviceDiscovery.swift */,
+				2469E5E6339B7C856A588DEE /* BonjourPairingHost.swift */,
+				F66DA63F3E1B8BCC5280E481 /* CoordinateTransform.swift */,
+				AC33F962EE2E9D75B53A1C33 /* GeoPilotBridge.swift */,
+				EE3017535A671899D9CC26C3 /* KeychainPairingStore.swift */,
+				61EEF4A9C4D7F82B257A0166 /* LocalTunnelManager.swift */,
+				260AC8EC7DD844778B64E32C /* LocationEngine.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		CEFC0F95E6E861919E8BC896 /* GeoPilotTunnel */ = {
+			isa = PBXGroup;
+			children = (
+				37D99806801B471213EC4FDC /* Info.plist */,
+				A18EFE8DCF6BD05D38A9365B /* PacketTunnelProvider.swift */,
+			);
+			path = GeoPilotTunnel;
+			sourceTree = "<group>";
+		};
+		E9B5BDB1027FC678003D51DB = {
+			isa = PBXGroup;
+			children = (
+				5EE1D7F354A8148F3B34120F /* GeoPilot */,
+				CEFC0F95E6E861919E8BC896 /* GeoPilotTunnel */,
+				78F29B493ED68F19A07362FF /* Frameworks */,
+				FF1F11D9ADD4CF5473977DB8 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		FF1F11D9ADD4CF5473977DB8 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				607158170249B0EE1D5C8C4D /* GeoPilot.app */,
+				9C3EB56C6F8B9DD32690F33A /* GeoPilotTunnel.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		B99180206FF310908752FC21 /* GeoPilot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36B4010E9E37D78B4FD636CF /* Build configuration list for PBXNativeTarget "GeoPilot" */;
+			buildPhases = (
+				124A4F17D99231B31A60673B /* Sources */,
+				C84DDC221EC8999911738EBB /* Frameworks */,
+				E70C1C521F6DD47F7F7AC614 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0BF91FE9B76640E288873F13 /* PBXTargetDependency */,
+			);
+			name = GeoPilot;
+			packageProductDependencies = (
+			);
+			productName = GeoPilot;
+			productReference = 607158170249B0EE1D5C8C4D /* GeoPilot.app */;
+			productType = "com.apple.product-type.application";
+		};
+		D3858BCFB3A80F2F66F78E87 /* GeoPilotTunnel */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = EE4ED56D0373D832EB87AE90 /* Build configuration list for PBXNativeTarget "GeoPilotTunnel" */;
+			buildPhases = (
+				C9EBC4AA1F745D3F2F488E5A /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GeoPilotTunnel;
+			packageProductDependencies = (
+			);
+			productName = GeoPilotTunnel;
+			productReference = 9C3EB56C6F8B9DD32690F33A /* GeoPilotTunnel.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		376CD5B03FF644E965A35323 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					B99180206FF310908752FC21 = {
+						DevelopmentTeam = UKXWZ3FS84;
+						ProvisioningStyle = Automatic;
+					};
+					D3858BCFB3A80F2F66F78E87 = {
+						DevelopmentTeam = UKXWZ3FS84;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = CD982E92AABDEC06FBF5A214 /* Build configuration list for PBXProject "GeoPilot" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = E9B5BDB1027FC678003D51DB;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FF1F11D9ADD4CF5473977DB8 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B99180206FF310908752FC21 /* GeoPilot */,
+				D3858BCFB3A80F2F66F78E87 /* GeoPilotTunnel */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		124A4F17D99231B31A60673B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1A5DAA5B522C9CCCB434D31 /* BonjourDeviceDiscovery.swift in Sources */,
+				D19F9B7717CF1ED4A3222668 /* BonjourPairingHost.swift in Sources */,
+				7EA3DD292F7BC9D827685184 /* CoordinateTransform.swift in Sources */,
+				2614E3301A3346E896AFC97A /* GeoModels.swift in Sources */,
+				EF50B5F7B0D772610906D7A8 /* GeoPilotApp.swift in Sources */,
+				7F9AC8D026D0D4D165C64304 /* GeoPilotBridge.swift in Sources */,
+				205AB107C30C72EAC8E2A881 /* JoystickOverlayView.swift in Sources */,
+				EEA2E6D39761AE0FF8356AE5 /* KeychainPairingStore.swift in Sources */,
+				DCAC1EDABD8EA92AE7D85FD7 /* LocalTunnelManager.swift in Sources */,
+				81422CC65FB0A09A503C5E75 /* LocationEngine.swift in Sources */,
+				0450420E56E9EC617E8AB675 /* MainMapView.swift in Sources */,
+				0CA4729348EEE9C2A175CD9F /* PairingSetupView.swift in Sources */,
+				DBAD4245949E979FF703ABDB /* SavedPlacesView.swift in Sources */,
+				79783D30238B487C74B8AB22 /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C9EBC4AA1F745D3F2F488E5A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7125E284CA84ED081E65D789 /* PacketTunnelProvider.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0BF91FE9B76640E288873F13 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = D3858BCFB3A80F2F66F78E87 /* GeoPilotTunnel */;
+			targetProxy = 0408406AE75D8E49008482CE /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		129CCEF52735B7B10FD59DAE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		1AB41F2184CDB409282DC617 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = GeoPilotTunnel/GeoPilotTunnel.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UKXWZ3FS84;
+				INFOPLIST_FILE = GeoPilotTunnel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.geopilot.app.tunnel;
+				PRODUCT_NAME = GeoPilotTunnel;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		229F1E0DF49129EAC2467D9F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		31F128DD523472CDF69C96D0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = GeoPilotTunnel/GeoPilotTunnel.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UKXWZ3FS84;
+				INFOPLIST_FILE = GeoPilotTunnel/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.geopilot.app.tunnel;
+				PRODUCT_NAME = GeoPilotTunnel;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		9663776B87215F7FE9C151DC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GeoPilot/GeoPilot.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UKXWZ3FS84;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				INFOPLIST_FILE = GeoPilot/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Security,
+					"-framework",
+					Network,
+					"-framework",
+					NetworkExtension,
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.geopilot.app;
+				PRODUCT_NAME = GeoPilot;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		BA5DD38E2A3E426DB6A66441 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = GeoPilot/GeoPilot.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = UKXWZ3FS84;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"Frameworks\"",
+				);
+				INFOPLIST_FILE = GeoPilot/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Security,
+					"-framework",
+					Network,
+					"-framework",
+					NetworkExtension,
+					"-lresolv",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.geopilot.app;
+				PRODUCT_NAME = GeoPilot;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		36B4010E9E37D78B4FD636CF /* Build configuration list for PBXNativeTarget "GeoPilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9663776B87215F7FE9C151DC /* Debug */,
+				BA5DD38E2A3E426DB6A66441 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CD982E92AABDEC06FBF5A214 /* Build configuration list for PBXProject "GeoPilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				129CCEF52735B7B10FD59DAE /* Debug */,
+				229F1E0DF49129EAC2467D9F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		EE4ED56D0373D832EB87AE90 /* Build configuration list for PBXNativeTarget "GeoPilotTunnel" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31F128DD523472CDF69C96D0 /* Debug */,
+				1AB41F2184CDB409282DC617 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 376CD5B03FF644E965A35323 /* Project object */;
+}

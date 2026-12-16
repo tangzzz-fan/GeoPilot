@@ -1,0 +1,4 @@
+module GeoPilotCore {
+    header "geopilot_core.h"
+    export *
+}
