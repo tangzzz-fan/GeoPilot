@@ -73,6 +73,11 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 
 配对、隧道或连接失败时，先查看 **Device & Pairing → Diagnostics Log**。隧道首次连接会弹出系统 VPN 授权，必须等待用户完成授权，GeoPilot 会等到状态真正变为 `.connected` 后才继续发现设备。
 
+## 文档
+
+- [真机验收记录](docs/device-acceptance.md)：必须在真实 iPhone 上完成的配对、隧道、位置模拟和恢复验收项及记录表格。
+- [Rust + iOS 方向备忘](docs/rust-ios-ideas.md)
+
 ## 架构
 
 | 路径 | 作用 |
