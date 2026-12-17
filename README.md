@@ -118,6 +118,7 @@ geopilot://location?lat=37.7955&lon=-122.3937&name=Ferry%20Building
 - [产品需求文档（PRD）](docs/prd.md)：面向 UI/UX 改版的产品范围、核心流程、功能需求与验收标准。
 - [UI/UX 设计文档](docs/ui-ux.md)：Atlas Cockpit 设计方向、视觉系统、信息架构、组件与屏幕状态。
 - [应用场景、方向分类与改编机会](docs/use-cases.md)：技术/行业场景、地图类 App 近期趋势、产品形态与可改编方向。
+- [Apple Watch 地区配对与健康功能分析](docs/apple-watch-region-features.md)：GeoPilot 能否用于 Apple Watch 地区配对或解锁地区受限健康功能的可行性结论。
 - [UI/UX 设计源文件](design/geopilot-ui-ux/README.md)：OpenDesign 生成的交互原型、状态画廊与 iOS 27 Liquid Glass 材质示例；入口为 [index.html](design/geopilot-ui-ux/index.html)。
 - [真机验收记录](docs/device-acceptance.md)：必须在真实 iPhone 上完成的配对、隧道、位置模拟和恢复验收项及记录表格。
 - [Rust + iOS 方向备忘](docs/rust-ios-ideas.md)
