@@ -31,10 +31,10 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 手动路线与路线库：在顶部 Tools → Draw Route 点选地图添加点位，支持撤销、清空、命名和模式选择；Saved Routes 可保存当前 Apple Maps / GPX 路线预览、加载已保存路线，路线库数据跨启动持久化
 - App Icon：自定义蓝底导航箭头图标，包含浅色、深色和着色（tinted）变体，并提供首次引导使用的 AppMark 资产
 - 外观与可访问性：Settings → Appearance → Theme 支持 System / Light / Dark；VoiceOver 标签与 44pt 关键点击区；地图/摇杆遵循 Reduce Motion；RTL 方向图标翻转；已在辅助功能大号字体下检查主界面
+- CI：GitHub Actions 在 `xcode-27` runner 上构建 Rust XCFramework、生成 Xcode 工程并运行 iPhone Simulator 测试（测试时关闭代码签名）
 
 尚未实现（后续计划）：
 
-- CI（例如用 GitHub Actions 自动运行测试）
 - 多语言（本地化）
 - Shortcuts、备份与恢复
 
@@ -83,6 +83,8 @@ xcodebuild test \
 
 真机专属验收项见 [真机验收记录](docs/device-acceptance.md)。
 
+推送或提交 PR 时，GitHub Actions 会运行 [CI workflow](.github/workflows/ci.yml)：安装 Rust iOS 目标与 XcodeGen，构建 XCFramework，并动态选择一个可用的 iPhone Simulator 执行 `GeoPilotTests`。
+
 ## 使用流程
 
 1. 启动 GeoPilot。首次启动会出现设置引导，可点 **Open Device** 或 **Not now**；之后点顶部状态胶囊进入 **Device**。
@@ -124,6 +126,7 @@ xcodebuild test \
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
 | `Frameworks/` | 构建生成的 `GeoPilotCore.xcframework`（已忽略） |
 | `scripts/build_xcframework.sh` | 为真机和模拟器构建 Rust 静态库并合成 XCFramework |
+| `.github/workflows/ci.yml` | GitHub Actions：Rust XCFramework、XcodeGen 与 iPhone Simulator 测试 |
 | `docs/rust-ios-ideas.md` | 项目相关的 Rust + iOS 方向备忘 |
 
 核心调用链：
