@@ -524,6 +524,7 @@ Map（根）
 | 设计区域 | 代码依据 |
 | --- | --- |
 | 主地图、搜索、地点卡、Route 入口 | [MainMapView.swift](../GeoPilot/Views/MainMapView.swift) |
+| 手动路线绘制、路线库（后续功能） | [SavedRoute.swift](../GeoPilot/Models/SavedRoute.swift) · [RouteLibraryView.swift](../GeoPilot/Views/RouteLibraryView.swift) · [MainMapView.swift](../GeoPilot/Views/MainMapView.swift) |
 | 首次使用引导 | [OnboardingView.swift](../GeoPilot/Views/OnboardingView.swift) |
 | Device 分页与 Setup | [DeviceView.swift](../GeoPilot/Views/DeviceView.swift) · [DeviceSetupView.swift](../GeoPilot/Views/DeviceSetupView.swift) |
 | 连接健康 | [ConnectionHealthView.swift](../GeoPilot/Views/ConnectionHealthView.swift) |

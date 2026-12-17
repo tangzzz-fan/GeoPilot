@@ -28,11 +28,11 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、健康报告与诊断导出
 - iOS 27 Liquid Glass 主界面功能层：搜索、状态、地图工具按钮、Context Deck、摇杆与 Stop & Restore 使用原生 `glassEffect`、`GlassEffectContainer` 和 `glassProminent`；系统 Reduce Transparency / Increase Contrast 自动生效
 - UI/UX 结构改造：首次使用引导；Device 的 Setup / Health / Diagnostics 分页；顶部 Tools 菜单收纳 Saved Places、GPX 和 Settings；就绪/错误/恢复中 Context Deck 状态
+- 手动路线与路线库：在顶部 Tools → Draw Route 点选地图添加点位，支持撤销、清空、命名和模式选择；Saved Routes 可保存当前 Apple Maps / GPX 路线预览、加载已保存路线，路线库数据跨启动持久化
 
 尚未实现（后续计划）：
 
 - CI（例如用 GitHub Actions 自动运行测试）
-- 手动路线绘制与持久化路线库
 - 主题、多语言、无障碍与 RTL 完善
 - App Icon、Shortcuts、备份与恢复
 
@@ -87,7 +87,7 @@ xcodebuild test \
 2. 点 **Pair This iPhone**。App 会广播配对服务并显示 6 位配对码；按 iOS 提示在 **设置 → 隐私与安全性 → 开发者模式 → 与 GeoPilot 配对** 中输入配对码。
 3. 在 **Setup** 标签的 **Connect built-in tunnel** 中连接隧道，并允许系统添加 VPN 配置。等待状态变为 `Connected (10.7.0.1)`。
 4. 回到地图，搜索地点、输入 `纬度, 经度` 或点击地图选点，然后点 **Start Location**。
-5. 可以用 **Route** 预览并模拟路线，也可以打开摇杆自由移动。
+5. 可以用 **Route** 预览并模拟路线；通过顶部 **Tools → Draw Route** 点选地图绘制新路线，通过 **Tools → Saved Routes** 保存或加载路线；也可以打开摇杆自由移动。
 6. 结束测试时务必点 **Stop & Restore Real Location**，确认真实定位已恢复后再离开 App。
 
 **Device → Health** 可以查看各组件状态并导出诊断报告；**Device → Diagnostics** 显示最新优先的日志并导出报告。**GPX 路线**可通过顶部 **Tools** 菜单导入，或把当前路线导出为 `.gpx` 文件。GPX 导入的路线会替换当前路线预览，但不会跨 App 启动持久化。
@@ -111,8 +111,10 @@ xcodebuild test \
 | --- | --- |
 | `GeoPilot/` | SwiftUI App：地图、配对、摇杆、路线、设置、`LocationEngine` 状态机 |
 | `GeoPilot/Core/GPXRoute.swift` | GPX 路线解析、导出与临时文件生成 |
+| `GeoPilot/Models/SavedRoute.swift` | 持久化路线模型与路线库错误类型 |
+| `GeoPilot/Views/RouteLibraryView.swift` | 当前路线保存、路线库加载与删除 |
 | `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |
-| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、健康与诊断 |
+| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、路线库、健康与诊断 |
 | `design/geopilot-ui-ux/` | OpenDesign 生成的 UI/UX 交互原型与设计源文件（HTML/CSS/JS） |
 | `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |

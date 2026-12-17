@@ -22,6 +22,12 @@ struct MainMapView: View {
     @State private var showGPXImporter = false
     @State private var gpxExportURL: URL?
     @State private var showGPXExportShare = false
+    @State private var showRouteLibrary = false
+    @State private var isDrawingRoute = false
+    @State private var routeDraftCoordinates: [CLLocationCoordinate2D] = []
+    @State private var routeDraftName = ""
+    @State private var routeDraftMode: MovementMode = .walking
+    @State private var routeDraftError: String?
 
     var body: some View {
         ZStack(alignment: .top) {
@@ -56,6 +62,10 @@ struct MainMapView: View {
         }
         .sheet(isPresented: $showSettings) {
             SettingsView()
+                .environment(engine)
+        }
+        .sheet(isPresented: $showRouteLibrary) {
+            RouteLibraryView()
                 .environment(engine)
         }
         .sheet(isPresented: $showGPXExportShare) {
@@ -154,12 +164,41 @@ struct MainMapView: View {
 
                 if engine.previewedRouteCoordinates.count >= 2 {
                     MapPolyline(coordinates: engine.previewedRouteCoordinates)
-                        .stroke(.blue, style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round))
+                        .stroke(
+                            .blue.opacity(isDrawingRoute ? 0.22 : 1),
+                            style: StrokeStyle(lineWidth: 5, lineCap: .round, lineJoin: .round)
+                        )
+                }
+
+                if isDrawingRoute, routeDraftCoordinates.count >= 2 {
+                    MapPolyline(coordinates: routeDraftCoordinates)
+                        .stroke(
+                            .blue,
+                            style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round, dash: [8, 6])
+                        )
+                }
+
+                if isDrawingRoute {
+                    ForEach(Array(routeDraftCoordinates.enumerated()), id: \.offset) { index, coordinate in
+                        Annotation("", coordinate: coordinate) {
+                            Circle()
+                                .fill(Color.accentColor)
+                                .frame(width: 10, height: 10)
+                                .overlay(Circle().stroke(.white, lineWidth: 2))
+                                .shadow(radius: 2)
+                                .accessibilityLabel("Route point \(index + 1)")
+                        }
+                    }
                 }
             }
             .mapStyle(.standard(elevation: .realistic))
             .onTapGesture { screenPoint in
                 if let coord = proxy.convert(screenPoint, from: .local) {
+                    if isDrawingRoute {
+                        routeDraftCoordinates.append(coord)
+                        routeDraftError = nil
+                        return
+                    }
                     let place = SavedPlace(
                         name: "Dropped Pin",
                         subtitle: String(format: "%.5f, %.5f", coord.latitude, coord.longitude),
@@ -213,18 +252,35 @@ struct MainMapView: View {
                             Label("Saved Places", systemImage: "heart.fill")
                         }
 
+                        Divider()
+
+                        Button {
+                            beginRouteDrawing()
+                        } label: {
+                            Label("Draw Route", systemImage: "pencil.and.outline")
+                        }
+                        .disabled(engine.isRouteActive || engine.isJoystickPresented || isDrawingRoute)
+
+                        Button {
+                            showRouteLibrary = true
+                        } label: {
+                            Label("Saved Routes", systemImage: "point.topleft.down.curvedto.point.bottomright.up")
+                        }
+                        .disabled(isDrawingRoute)
+
                         Button {
                             showGPXImporter = true
                         } label: {
                             Label("Import GPX Route", systemImage: "square.and.arrow.down")
                         }
+                        .disabled(engine.isRouteActive || isDrawingRoute)
 
                         Button {
                             exportCurrentGPX()
                         } label: {
                             Label("Export Current Route", systemImage: "square.and.arrow.up")
                         }
-                        .disabled(engine.previewedRouteCoordinates.count < 2)
+                        .disabled(engine.previewedRouteCoordinates.count < 2 || isDrawingRoute)
 
                         Divider()
 
@@ -285,6 +341,7 @@ struct MainMapView: View {
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: Circle())
                     .accessibilityLabel("Joystick")
+                    .disabled(isDrawingRoute)
                 }
             }
         }
@@ -515,6 +572,79 @@ struct MainMapView: View {
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
+    private var routeDrawingDeck: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Label("Draw Route", systemImage: "pencil.and.outline")
+                    .font(.headline)
+                Spacer()
+                Text("\(routeDraftCoordinates.count) points")
+                    .font(.caption.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(.secondary)
+            }
+
+            Text("\(engine.unitSystem.formatDistance(meters: routeDraftDistanceMeters)) · Tap the map to add points")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+
+            TextField("Route name", text: $routeDraftName)
+                .textInputAutocapitalization(.words)
+                .textFieldStyle(.roundedBorder)
+
+            Picker("Route mode", selection: $routeDraftMode) {
+                ForEach(MovementMode.allCases) { mode in
+                    Text(mode.title).tag(mode)
+                }
+            }
+            .pickerStyle(.segmented)
+
+            if let routeDraftError {
+                Text(routeDraftError)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+            }
+
+            HStack(spacing: 8) {
+                Button {
+                    undoLastRouteDraftPoint()
+                } label: {
+                    Label("Undo", systemImage: "arrow.uturn.backward")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .disabled(routeDraftCoordinates.isEmpty)
+
+                Button {
+                    routeDraftCoordinates = []
+                    routeDraftError = nil
+                } label: {
+                    Label("Clear", systemImage: "trash")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+                .disabled(routeDraftCoordinates.isEmpty)
+            }
+
+            HStack(spacing: 8) {
+                Button("Cancel", role: .cancel) {
+                    cancelRouteDrawing()
+                }
+                .buttonStyle(.bordered)
+
+                Button {
+                    saveRouteDraft()
+                } label: {
+                    Label("Save Route", systemImage: "square.and.arrow.down")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(routeDraftCoordinates.count < 2)
+            }
+        }
+        .padding(14)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
     // MARK: - Bottom Overlay
     @ViewBuilder
     private var bottomOverlay: some View {
@@ -522,6 +652,8 @@ struct MainMapView: View {
             VStack(spacing: 10) {
                 if isRestoring {
                     restoringDeck
+                } else if isDrawingRoute {
+                    routeDrawingDeck
                 } else if engine.isJoystickPresented {
                     JoystickOverlayView()
                         .environment(engine)
@@ -628,7 +760,7 @@ struct MainMapView: View {
                     .foregroundStyle(.secondary)
                 if !engine.isRouteActive {
                     Button {
-                        engine.previewedRouteCoordinates = []
+                        engine.clearRoutePreview()
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
@@ -685,6 +817,61 @@ struct MainMapView: View {
         }
         .padding(14)
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    // MARK: - Route Drawing
+    private var routeDraftDistanceMeters: Double {
+        RouteProgressTracker(points: routeDraftCoordinates).totalDistance
+    }
+
+    private func beginRouteDrawing() {
+        guard !engine.isRouteActive else {
+            engine.lastError = "Stop the active route before drawing a new one."
+            return
+        }
+        guard !engine.isJoystickPresented else {
+            engine.lastError = "Close the joystick before drawing a route."
+            return
+        }
+
+        routeDraftCoordinates = []
+        routeDraftName = ""
+        routeDraftMode = engine.routeMode
+        routeDraftError = nil
+        searchResults = []
+        searchText = ""
+        isDrawingRoute = true
+    }
+
+    private func undoLastRouteDraftPoint() {
+        guard !routeDraftCoordinates.isEmpty else { return }
+        routeDraftCoordinates.removeLast()
+        routeDraftError = nil
+    }
+
+    private func cancelRouteDrawing() {
+        isDrawingRoute = false
+        routeDraftCoordinates = []
+        routeDraftName = ""
+        routeDraftError = nil
+    }
+
+    private func saveRouteDraft() {
+        do {
+            let route = try engine.saveRoute(
+                points: routeDraftCoordinates,
+                name: routeDraftName,
+                mode: routeDraftMode,
+                speedMPS: routeDraftMode.defaultSpeedMPS
+            )
+            try engine.loadSavedRoute(route)
+            isDrawingRoute = false
+            routeDraftCoordinates = []
+            routeDraftName = ""
+            routeDraftError = nil
+        } catch {
+            routeDraftError = error.localizedDescription
+        }
     }
 
     // MARK: - Search & Helpers

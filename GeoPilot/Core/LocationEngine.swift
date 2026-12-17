@@ -57,6 +57,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     var correctionMode: CoordinateCorrectionMode = .automatic
     var favorites: [SavedPlace] = []
     var history: [SavedPlace] = []
+    var savedRoutes: [SavedRoute] = []
 
     // MARK: - Built-in Local Loopback VPN Tunnel
     let tunnelManager = LocalTunnelManager()
@@ -73,6 +74,9 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
 
     private let favoritesKey = "geopilot.favorites.v1"
     private let historyKey = "geopilot.history.v1"
+    private let routesKey = "geopilot.routes.v1"
+    private let maximumSavedRouteCount = 50
+    private let maximumSavedRoutePoints = 20_000
 
     private var runtimeServicesEnabled = false
     private var activeSimulationWasManual = false
@@ -93,6 +97,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     private func bootstrap(runRuntimeServices: Bool) {
         pairingIdentity = KeychainPairingStore.load()
         loadSavedPlaces()
+        loadSavedRoutes()
 
         runtimeServicesEnabled = runRuntimeServices
         guard runRuntimeServices else { return }
@@ -936,6 +941,98 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         return route
     }
 
+    // MARK: - Route Library
+
+    @discardableResult
+    func saveRoute(
+        points: [CLLocationCoordinate2D],
+        name: String,
+        mode: MovementMode,
+        speedMPS: Double
+    ) throws -> SavedRoute {
+        guard points.count >= 2 else {
+            throw RouteLibraryError.notEnoughPoints
+        }
+        guard points.count <= maximumSavedRoutePoints else {
+            throw RouteLibraryError.tooManyPoints(maximum: maximumSavedRoutePoints)
+        }
+
+        let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        let finalName = trimmedName.isEmpty ? "Custom Route" : trimmedName
+        let clampedSpeed = min(max(speedMPS, 0.5), mode.maxSpeedMPS)
+        let route = SavedRoute(
+            name: finalName,
+            coordinates: points,
+            mode: mode,
+            speedMPS: clampedSpeed
+        )
+
+        savedRoutes.insert(route, at: 0)
+        if savedRoutes.count > maximumSavedRouteCount {
+            savedRoutes.removeLast(savedRoutes.count - maximumSavedRouteCount)
+        }
+        persistSavedRoutes()
+        log("Saved route '\(finalName)' (\(route.pointCount) points).")
+        return route
+    }
+
+    @discardableResult
+    func saveCurrentRouteToLibrary(name: String? = nil) throws -> SavedRoute {
+        guard previewedRouteCoordinates.count >= 2 else {
+            throw RouteLibraryError.notEnoughPoints
+        }
+        let candidateName = name ?? previewedRouteName
+        let cleanedName = candidateName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return try saveRoute(
+            points: previewedRouteCoordinates,
+            name: cleanedName.isEmpty ? "Saved Route" : cleanedName,
+            mode: routeMode,
+            speedMPS: routeSpeedMPS
+        )
+    }
+
+    func loadSavedRoute(_ route: SavedRoute) throws {
+        guard !isRouteActive else {
+            throw RouteLibraryError.routeActive
+        }
+        guard !isJoystickPresented else {
+            throw RouteLibraryError.movementActive
+        }
+        guard route.pointCount >= 2 else {
+            throw RouteLibraryError.notEnoughPoints
+        }
+
+        let points = route.coordinates
+        let tracker = RouteProgressTracker(points: points)
+        previewedRouteCoordinates = points
+        previewedRouteName = route.name
+        routeMode = route.mode
+        routeSpeedMPS = min(max(route.speedMPS, 0.5), route.mode.maxSpeedMPS)
+        routeTotalDistanceMeters = tracker.totalDistance
+        routeRemainingDistanceMeters = tracker.totalDistance
+        routeProgress = 0
+        isRoutePaused = false
+        lastError = nil
+        log("Loaded saved route '\(route.name)' (\(route.pointCount) points, \(unitSystem.formatDistance(meters: tracker.totalDistance))).")
+    }
+
+    func clearRoutePreview() {
+        guard !isRouteActive else { return }
+        previewedRouteCoordinates = []
+        previewedRouteName = "GeoPilot Route"
+        routeTotalDistanceMeters = 0
+        routeRemainingDistanceMeters = 0
+        routeProgress = 0
+        isRoutePaused = false
+    }
+
+    func deleteSavedRoute(id: UUID) {
+        guard let index = savedRoutes.firstIndex(where: { $0.id == id }) else { return }
+        let removed = savedRoutes.remove(at: index)
+        persistSavedRoutes()
+        log("Deleted saved route '\(removed.name)'.")
+    }
+
     func previewRoute(to destination: SavedPlace, mode: MovementMode) async {
         let origin = activeSimulatedCoordinate
             ?? realUserCoordinate
@@ -1103,6 +1200,19 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         }
         if let data = try? JSONEncoder().encode(history) {
             UserDefaults.standard.set(data, forKey: historyKey)
+        }
+    }
+
+    private func loadSavedRoutes() {
+        if let data = UserDefaults.standard.data(forKey: routesKey),
+           let decoded = try? JSONDecoder().decode([SavedRoute].self, from: data) {
+            savedRoutes = decoded
+        }
+    }
+
+    private func persistSavedRoutes() {
+        if let data = try? JSONEncoder().encode(savedRoutes) {
+            UserDefaults.standard.set(data, forKey: routesKey)
         }
     }
 

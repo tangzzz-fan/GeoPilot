@@ -64,6 +64,8 @@
 | FIX-01 | P0 | 固定位置与更新 | 连续选择两个不同地点并更新 | 每次更新都生效；最近历史增加；旧位置不会在另一个操作后被错误恢复 | 待测 | |
 | JOY-01 | P0 | 摇杆移动 | 打开摇杆，拖动、松手、关闭摇杆 | 位置按拖动方向平滑移动；速度显示合理；关闭后停止移动；**Stop & Restore** 始终可见 | 待测 | |
 | ROUTE-01 | P1 | 路线模拟 | 预览步行/骑行/驾车路线；开始、暂停、恢复、反向、等待完成 | 沿路线推进；暂停期间不前进；反向从终点/当前方向重新开始；结束后停在终点；状态展示正确 | 待测 | |
+| ROUTE-02 | P1 | 手动绘制路线 | 在 Tools → Draw Route 中于地图上添加至少 4 个点，使用 Undo/Clear，输入名称、切换模式并点 Save Route | 草稿以虚线和点位显示；Undo/Clear 生效；保存后进入路线卡，名称/模式/点数正确；路线库中出现该路线，重启后仍保留；路线模拟进行中不能开始绘制 | 待测 | |
+| ROUTE-03 | P1 | 路线库保存与加载 | 准备 Apple Maps 或 GPX 路线预览；在 Tools → Saved Routes 保存当前路线；重启 App 后打开路线库并加载；在路线模拟中再次尝试加载 | 当前预览可保存；路线库跨启动保留；加载后名称、模式、点数和距离正确；路线模拟中加载被禁用并提示；删除后重启不再出现 | 待测 | |
 | MAP-01 | P1 | 地图跟随 | 开启 Follow Simulated Location，分别进行南北向和东西向移动；再关闭跟随 | 开启时两个方向都会自动居中；关闭后不跟随；开关状态即时生效 | 待测 | |
 | CN-01 | P1 | 中国大陆坐标修正 | 分别用 Automatic、Off、Force GCJ-02 → WGS-84 选择大陆地点、境外地点，以及手动输入坐标 | 只有自动模式下的中国大陆非手选坐标被转换；手动坐标和境外坐标不转换；地图标记与发送坐标符合设置 | 待测 | |
 | SIM-01 | P1 | 并发操作稳定性 | 摇杆运行中执行 Start Location 或路线；快速连续点 Start / Update / Stop | 无崩溃、无 use-after-free；最终状态一致；诊断日志无无法解释的失败 | 待测 | |
@@ -99,7 +101,7 @@
 | UI-02 | P2 | 设置页信息 | 打开 Settings → About GeoPilot | Version 显示当前 Bundle 版本与 Build，不是写死的值 | 待测 | |
 | UI-03 | P1 | Liquid Glass 功能层与系统偏好 | 在 iOS 27 真机分别用浅色/深色、Reduce Transparency、Increase Contrast 打开主地图，检查搜索、状态、工具按钮、Context Deck、摇杆和 Stop & Restore | 功能层使用原生液态玻璃且有清晰的边缘与层次；内容列表/表单不使用玻璃；Reduce Transparency 回退为不透明；Increase Contrast 增强填充/描边；Stop 始终可见 | 待测 | |
 | UI-04 | P2 | 首次使用引导 | 清除 App 数据后首次启动，检查三步说明，分别点 **Open Device** 和 **Not now** | 引导最多一屏且可滚动；Open Device 关闭引导并打开 Device 的 Setup 分页；Not now 关闭引导且之后不再自动弹出；位置与安全说明完整 | 待测 | |
-| UI-05 | P2 | Device 分页与 Tools 菜单 | 从顶部状态胶囊打开 Device，切换 Setup / Health / Diagnostics；展开顶部 **Tools** 菜单和 Advanced · manual endpoint | 三个分页正常加载；Diagnostics 日志最新优先且可导出；Tools 菜单包含 Saved Places、Import GPX Route、Export Current Route、Settings；无回归 | 待测 | |
+| UI-05 | P2 | Device 分页与 Tools 菜单 | 从顶部状态胶囊打开 Device，切换 Setup / Health / Diagnostics；展开顶部 **Tools** 菜单和 Advanced · manual endpoint | 三个分页正常加载；Diagnostics 日志最新优先且可导出；Tools 菜单包含 Draw Route、Saved Routes、Saved Places、Import GPX Route、Export Current Route、Settings；无回归 | 待测 | |
 
 ### G. 连接健康与诊断导出
 
