@@ -82,8 +82,7 @@ struct ConnectionHealthView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .navigationTitle("Connection Health")
-        .navigationBarTitleDisplayMode(.inline)
+        .listStyle(.insetGrouped)
         .onAppear {
             refresh()
         }

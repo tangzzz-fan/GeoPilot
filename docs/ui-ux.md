@@ -524,8 +524,10 @@ Map（根）
 | 设计区域 | 代码依据 |
 | --- | --- |
 | 主地图、搜索、地点卡、Route 入口 | [MainMapView.swift](../GeoPilot/Views/MainMapView.swift) |
-| 配对、隧道、设备发现、健康入口 | [PairingSetupView.swift](../GeoPilot/Views/PairingSetupView.swift) |
-| 连接健康与诊断导出 | [ConnectionHealthView.swift](../GeoPilot/Views/ConnectionHealthView.swift) |
+| 首次使用引导 | [OnboardingView.swift](../GeoPilot/Views/OnboardingView.swift) |
+| Device 分页与 Setup | [DeviceView.swift](../GeoPilot/Views/DeviceView.swift) · [DeviceSetupView.swift](../GeoPilot/Views/DeviceSetupView.swift) |
+| 连接健康 | [ConnectionHealthView.swift](../GeoPilot/Views/ConnectionHealthView.swift) |
+| Diagnostics 日志与导出 | [DiagnosticsView.swift](../GeoPilot/Views/DiagnosticsView.swift) |
 | 设置、版本信息 | [SettingsView.swift](../GeoPilot/Views/SettingsView.swift) |
 | 收藏与历史 | [SavedPlacesView.swift](../GeoPilot/Views/SavedPlacesView.swift) |
 | 摇杆控制 | [JoystickOverlayView.swift](../GeoPilot/Views/JoystickOverlayView.swift) |

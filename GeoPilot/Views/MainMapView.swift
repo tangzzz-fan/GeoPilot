@@ -6,13 +6,16 @@ import UniformTypeIdentifiers
 struct MainMapView: View {
     @Environment(LocationEngine.self) private var engine
     @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("geopilot.onboarding.completed.v1") private var onboardingCompleted = false
 
     @State private var cameraPosition: MapCameraPosition = .userLocation(fallback: .automatic)
     @State private var searchText = ""
     @State private var searchResults: [MKMapItem] = []
     @State private var isSearching = false
 
-    @State private var showPairingSheet = false
+    @State private var showDeviceSheet = false
+    @State private var showOnboarding = false
+    @State private var pendingOpenDevice = false
     @State private var showSavedPlaces = false
     @State private var showSettings = false
     @State private var showStopConfirm = false
@@ -39,9 +42,11 @@ struct MainMapView: View {
             .padding(.top, 8)
             .padding(.bottom, 12)
         }
-        .sheet(isPresented: $showPairingSheet) {
-            PairingSetupView()
+        .sheet(isPresented: $showDeviceSheet) {
+            DeviceView()
                 .environment(engine)
+                .presentationDetents([.large])
+                .presentationDragIndicator(.visible)
         }
         .sheet(isPresented: $showSavedPlaces) {
             SavedPlacesView { place in
@@ -57,6 +62,24 @@ struct MainMapView: View {
             if let gpxExportURL {
                 ActivityShareSheet(activityItems: [gpxExportURL])
             }
+        }
+        .fullScreenCover(isPresented: $showOnboarding, onDismiss: {
+            if pendingOpenDevice {
+                pendingOpenDevice = false
+                showDeviceSheet = true
+            }
+        }) {
+            OnboardingView(
+                onOpenDevice: {
+                    onboardingCompleted = true
+                    pendingOpenDevice = true
+                    showOnboarding = false
+                },
+                onDismiss: {
+                    onboardingCompleted = true
+                    showOnboarding = false
+                }
+            )
         }
         .fileImporter(
             isPresented: $showGPXImporter,
@@ -96,6 +119,11 @@ struct MainMapView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             Task { await engine.handleAppBecameActive() }
+        }
+        .task {
+            if !onboardingCompleted, engine.pairingIdentity?.isPaired != true {
+                showOnboarding = true
+            }
         }
     }
 
@@ -178,37 +206,65 @@ struct MainMapView: View {
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous)
                     )
 
-                    Button {
-                        showPairingSheet = true
+                    Menu {
+                        Button {
+                            showSavedPlaces = true
+                        } label: {
+                            Label("Saved Places", systemImage: "heart.fill")
+                        }
+
+                        Button {
+                            showGPXImporter = true
+                        } label: {
+                            Label("Import GPX Route", systemImage: "square.and.arrow.down")
+                        }
+
+                        Button {
+                            exportCurrentGPX()
+                        } label: {
+                            Label("Export Current Route", systemImage: "square.and.arrow.up")
+                        }
+                        .disabled(engine.previewedRouteCoordinates.count < 2)
+
+                        Divider()
+
+                        Button {
+                            showSettings = true
+                        } label: {
+                            Label("Settings", systemImage: "gearshape.fill")
+                        }
                     } label: {
-                        Image(systemName: statusIconName)
+                        Image(systemName: "ellipsis")
                             .font(.headline)
-                            .foregroundStyle(statusColor)
                             .frame(width: 42, height: 42)
                     }
-                    .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: Circle())
+                    .accessibilityLabel("More tools")
                 }
             }
 
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
                     Button {
-                        showPairingSheet = true
+                        showDeviceSheet = true
                     } label: {
                         HStack(spacing: 6) {
                             Circle()
                                 .fill(statusColor)
                                 .frame(width: 8, height: 8)
-                            Text(engine.sessionStatus.shortLabel)
+                            Text(topStatusLabel)
                                 .font(.caption.weight(.semibold))
                                 .lineLimit(1)
+                            Image(systemName: "chevron.right")
+                                .font(.caption2.weight(.semibold))
+                                .foregroundStyle(.secondary)
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                     }
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: Capsule())
+                    .accessibilityLabel("\(topStatusLabel). Open Device.")
 
                     Spacer()
 
@@ -229,72 +285,80 @@ struct MainMapView: View {
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: Circle())
                     .accessibilityLabel("Joystick")
-
-                    Button {
-                        showSavedPlaces = true
-                    } label: {
-                        Image(systemName: "heart.fill")
-                            .font(.subheadline)
-                            .frame(width: 36, height: 36)
-                    }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: Circle())
-                    .accessibilityLabel("Saved Places")
-
-                    Menu {
-                        Button {
-                            showGPXImporter = true
-                        } label: {
-                            Label("Import GPX Route", systemImage: "square.and.arrow.down")
-                        }
-
-                        Button {
-                            exportCurrentGPX()
-                        } label: {
-                            Label("Export Current Route", systemImage: "square.and.arrow.up")
-                        }
-                        .disabled(engine.previewedRouteCoordinates.count < 2)
-                    } label: {
-                        Image(systemName: "map")
-                            .font(.subheadline)
-                            .frame(width: 36, height: 36)
-                    }
-                    .glassEffect(.regular.interactive(), in: Circle())
-                    .accessibilityLabel("GPX route import and export")
-
-                    Button {
-                        showSettings = true
-                    } label: {
-                        Image(systemName: "gearshape.fill")
-                            .font(.subheadline)
-                            .frame(width: 36, height: 36)
-                    }
-                    .buttonStyle(.plain)
-                    .glassEffect(.regular.interactive(), in: Circle())
-                    .accessibilityLabel("Settings")
                 }
             }
         }
     }
 
-    private var statusIconName: String {
-        if engine.isSimulationActive {
-            return "location.fill"
-        } else if engine.pairingIdentity?.isPaired == true {
-            return "checkmark.shield.fill"
-        } else {
-            return "antenna.radiowaves.left.and.right.slash"
+    private var isRestoring: Bool {
+        if case .restoring = engine.sessionStatus { return true }
+        return false
+    }
+
+    private var isConnecting: Bool {
+        if case .connecting = engine.sessionStatus { return true }
+        return false
+    }
+
+    private var hasActiveError: Bool {
+        if engine.lastError != nil { return true }
+        if case .error = engine.sessionStatus { return true }
+        return false
+    }
+
+    private var isManualEndpointConfigured: Bool {
+        let host = engine.manualHost.trimmingCharacters(in: .whitespacesAndNewlines)
+        let port = UInt16(engine.manualPort.trimmingCharacters(in: .whitespacesAndNewlines))
+        return !host.isEmpty && port != nil
+    }
+
+    private var isSetupComplete: Bool {
+        guard engine.pairingIdentity?.isPaired == true, engine.tunnelManager.isConnected else {
+            return false
         }
+        return engine.selectedDevice != nil
+            || !engine.discoveredDevices.isEmpty
+            || isManualEndpointConfigured
+    }
+
+    private var topStatusLabel: String {
+        if isRestoring {
+            return "Restoring real location…"
+        }
+        if engine.isSimulationActive {
+            if engine.isJoystickPresented {
+                return "Simulating · Joystick"
+            }
+            if engine.isRouteActive {
+                return engine.isRoutePaused
+                    ? "Route paused · simulating"
+                    : "Simulating · \(engine.routeMode.title)"
+            }
+            return "Simulating · Fixed"
+        }
+        if case .connecting(let message) = engine.sessionStatus {
+            return message
+        }
+        if hasActiveError {
+            return "Needs attention"
+        }
+        if isSetupComplete {
+            return "Ready"
+        }
+        return "Setup needed"
     }
 
     private var statusColor: Color {
+        if isRestoring || isConnecting {
+            return .blue
+        }
         if engine.isSimulationActive {
             return .green
-        } else if engine.pairingIdentity?.isPaired == true {
-            return .blue
-        } else {
+        }
+        if hasActiveError || !isSetupComplete {
             return .orange
         }
+        return .blue
     }
 
     private var searchResultsList: some View {
@@ -357,21 +421,119 @@ struct MainMapView: View {
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 
+    @ViewBuilder
+    private var idleDeck: some View {
+        if hasActiveError {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text("Needs attention")
+                        .font(.headline)
+                }
+                Text(engine.lastError ?? "Check connection health before continuing.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Button {
+                    showDeviceSheet = true
+                } label: {
+                    Label("Open Device", systemImage: "iphone")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .padding(14)
+            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        } else if isSetupComplete {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .foregroundStyle(.green)
+                    Text("Ready to simulate")
+                        .font(.headline)
+                }
+                Text("Choose a destination, or open the joystick.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                HStack(spacing: 8) {
+                    Button {
+                        Task { await engine.startJoystickSession() }
+                    } label: {
+                        Label("Joystick", systemImage: "gamecontroller.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+
+                    Button {
+                        showSavedPlaces = true
+                    } label: {
+                        Label("Saved Places", systemImage: "heart.fill")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                }
+            }
+            .padding(14)
+            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        } else {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text("Setup needed")
+                        .font(.headline)
+                }
+                Text("Pair this iPhone, connect the built-in tunnel, and find your device before simulating.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Button {
+                    showDeviceSheet = true
+                } label: {
+                    Label("Open Device", systemImage: "iphone")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+            }
+            .padding(14)
+            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+    }
+
+    private var restoringDeck: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                ProgressView()
+                Text("Restoring real location…")
+                    .font(.headline)
+            }
+            Text("Keep GeoPilot open for a few seconds while iOS reacquires your real GPS location.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(14)
+        .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
     // MARK: - Bottom Overlay
     @ViewBuilder
     private var bottomOverlay: some View {
         GlassEffectContainer(spacing: 12) {
             VStack(spacing: 10) {
-                if engine.isJoystickPresented {
+                if isRestoring {
+                    restoringDeck
+                } else if engine.isJoystickPresented {
                     JoystickOverlayView()
                         .environment(engine)
                 } else if !engine.previewedRouteCoordinates.isEmpty {
                     routeControlCard
                 } else if let place = engine.selectedPlace {
                     selectedPlaceCard(place)
+                } else if !engine.isSimulationActive, !isConnecting {
+                    idleDeck
                 }
 
-                if engine.isSimulationActive {
+                if engine.isSimulationActive, !isRestoring {
                     Button(role: .destructive) {
                         showStopConfirm = true
                     } label: {

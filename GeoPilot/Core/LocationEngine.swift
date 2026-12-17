@@ -219,7 +219,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
             id: "pairing",
             title: "On-device pairing",
             level: .warning,
-            detail: "Not paired yet. Open Device & Pairing to pair this iPhone."
+            detail: "Not paired yet. Open Device to pair this iPhone."
         )
     }
 

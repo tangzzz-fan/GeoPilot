@@ -39,7 +39,7 @@
 
 | 编号 | 级别 | 验收项 | 关键步骤 | 期望结果 | 结果 | 实际结果 / 证据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| PAIR-01 | P0 | 首次配对 | 打开 **Device & Pairing**，点 **Pair This iPhone**；按 iOS 提示在 **设置 → 隐私与安全性 → 开发者模式 → 与 GeoPilot 配对** 中输入 6 位码 | 能收到配对码通知；配对完成后显示已配对设备、保存到 Keychain；无崩溃 | 待测 | |
+| PAIR-01 | P0 | 首次配对 | 打开 **Device → Setup**，点 **Pair This iPhone**；按 iOS 提示在 **设置 → 隐私与安全性 → 开发者模式 → 与 GeoPilot 配对** 中输入 6 位码 | 能收到配对码通知；配对完成后显示已配对设备、保存到 Keychain；无崩溃 | 待测 | |
 | PAIR-02 | P1 | 配对期间切到系统设置 | 发起配对后切到设置页，再返回 GeoPilot | App 能恢复；配对流程不丢失；必要时可取消后重试 | 待测 | |
 | PAIR-03 | P1 | 取消配对后立即重试 | 发起配对 → 取消 → 立即再次发起，重复 3 次 | 旧请求的回调不会再触发；不会出现旧配对结果覆盖新状态；无卡死 | 待测 | |
 | PAIR-04 | P1 | 移除配对并重新配对 | 点击 **Remove Pairing**，再执行一次完整配对 | Keychain 配对信息清除；重新配对成功；旧设备会话失效 | 待测 | |
@@ -98,12 +98,14 @@
 | DATA-01 | P2 | 收藏与历史 | 添加收藏、产生历史后重启 App | 数据仍在；删除后同步移除 | 待测 | |
 | UI-02 | P2 | 设置页信息 | 打开 Settings → About GeoPilot | Version 显示当前 Bundle 版本与 Build，不是写死的值 | 待测 | |
 | UI-03 | P1 | Liquid Glass 功能层与系统偏好 | 在 iOS 27 真机分别用浅色/深色、Reduce Transparency、Increase Contrast 打开主地图，检查搜索、状态、工具按钮、Context Deck、摇杆和 Stop & Restore | 功能层使用原生液态玻璃且有清晰的边缘与层次；内容列表/表单不使用玻璃；Reduce Transparency 回退为不透明；Increase Contrast 增强填充/描边；Stop 始终可见 | 待测 | |
+| UI-04 | P2 | 首次使用引导 | 清除 App 数据后首次启动，检查三步说明，分别点 **Open Device** 和 **Not now** | 引导最多一屏且可滚动；Open Device 关闭引导并打开 Device 的 Setup 分页；Not now 关闭引导且之后不再自动弹出；位置与安全说明完整 | 待测 | |
+| UI-05 | P2 | Device 分页与 Tools 菜单 | 从顶部状态胶囊打开 Device，切换 Setup / Health / Diagnostics；展开顶部 **Tools** 菜单和 Advanced · manual endpoint | 三个分页正常加载；Diagnostics 日志最新优先且可导出；Tools 菜单包含 Saved Places、Import GPX Route、Export Current Route、Settings；无回归 | 待测 | |
 
 ### G. 连接健康与诊断导出
 
 | 编号 | 级别 | 验收项 | 关键步骤 | 期望结果 | 结果 | 实际结果 / 证据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| HEALTH-01 | P1 | 查看连接健康 | 打开 Device & Pairing → Connection Health & Diagnostics，点 Run Health Check；在配对、隧道、发现、模拟等不同状态重复查看 | 配对、定位权限、隧道、设备发现、DVT 会话、模拟状态、后台保活、最后错误各项与实际一致；刷新后状态和时间更新 | 待测 | |
+| HEALTH-01 | P1 | 查看连接健康 | 打开 **Device → Health**，点 Run Health Check；在配对、隧道、发现、模拟等不同状态重复查看 | 配对、定位权限、隧道、设备发现、DVT 会话、模拟状态、后台保活、最后错误各项与实际一致；刷新后状态和时间更新 | 待测 | |
 | HEALTH-02 | P1 | 导出诊断报告 | 点击 Export Diagnostics，通过系统分享保存到 Files 或发送到电脑；打开 `.txt` 报告 | 报告包含版本/设备信息、健康检查和诊断日志；不包含配对 XML、alt IRK 或 Keychain 配对密钥；可正常保存与打开 | 待测 | |
 | HEALTH-03 | P2 | 会话丢失时的健康提示 | 在模拟中使会话/隧道异常中断，再打开健康检查 | DVT 会话或隧道项显示 Error/Needs attention；后续自动恢复后再次刷新应回到 OK | 待测 | |
 
@@ -111,9 +113,9 @@
 
 | 编号 | 级别 | 验收项 | 关键步骤 | 期望结果 | 结果 | 实际结果 / 证据 |
 | --- | --- | --- | --- | --- | --- | --- |
-| GPX-01 | P1 | 导入 GPX 轨迹 | 准备包含 `trk` 和多个 `trkseg` 的 `.gpx`；从地图右上角地图菜单点 Import GPX Route，选择文件 | 文件选择器可选中 `.gpx`；地图显示路线并自动居中；路线标题显示 GPX 名称；距离与点数正确；可以开始路线模拟 | 待测 | |
+| GPX-01 | P1 | 导入 GPX 轨迹 | 准备包含 `trk` 和多个 `trkseg` 的 `.gpx`；从顶部 **Tools** 菜单点 Import GPX Route，选择文件 | 文件选择器可选中 `.gpx`；地图显示路线并自动居中；路线标题显示 GPX 名称；距离与点数正确；可以开始路线模拟 | 待测 | |
 | GPX-02 | P1 | 导入路线/航点回退 | 分别导入仅包含 `rte`、仅包含 `wpt` 的 `.gpx` 文件 | `rte` 优先于 `trk`；无 `rte`/`trk` 时使用 `wpt`；轨迹至少两个点；错误文件有明确提示 | 待测 | |
-| GPX-03 | P1 | 导出并重新导入 | 预览一条路线后从地图菜单点 Export Current Route，保存 `.gpx`；再导入该文件 | 分享面板可保存/发送 `.gpx`；重新导入后点数和形状一致，路线名称合理，无崩溃 | 待测 | |
+| GPX-03 | P1 | 导出并重新导入 | 预览一条路线后从顶部 **Tools** 菜单点 Export Current Route，保存 `.gpx`；再导入该文件 | 分享面板可保存/发送 `.gpx`；重新导入后点数和形状一致，路线名称合理，无崩溃 | 待测 | |
 | GPX-04 | P1 | GPX 错误与边界 | 尝试导入损坏 XML、少于两个点的 GPX、或正在运行路线模拟时导入 | 显示明确错误提示；当前路线/模拟不被破坏；导入活动路线时提示先停止当前路线 | 待测 | |
 | GPX-05 | P2 | 路线持久化边界 | 导入 GPX 后重启 App | 记录行为：当前实现不会把导入路线保存为路线库，重启后路线预览不保留 | 待测 | |
 

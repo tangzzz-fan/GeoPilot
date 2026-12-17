@@ -27,16 +27,16 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - GPX 路线导入导出：支持 `rte`、`trk`（含多个 `trkseg`）和 `wpt` 回退；导入后成为当前路线预览，可导出当前路线
 - 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、健康报告与诊断导出
 - iOS 27 Liquid Glass 主界面功能层：搜索、状态、地图工具按钮、Context Deck、摇杆与 Stop & Restore 使用原生 `glassEffect`、`GlassEffectContainer` 和 `glassProminent`；系统 Reduce Transparency / Increase Contrast 自动生效
+- UI/UX 结构改造：首次使用引导；Device 的 Setup / Health / Diagnostics 分页；顶部 Tools 菜单收纳 Saved Places、GPX 和 Settings；就绪/错误/恢复中 Context Deck 状态
 
 尚未实现（后续计划）：
 
 - CI（例如用 GitHub Actions 自动运行测试）
-- UI/UX 剩余结构改造：Device Setup / Health / Diagnostics 分页、首次使用引导、工具菜单与 Context Deck 的完整设计实现
 - 手动路线绘制与持久化路线库
 - 主题、多语言、无障碍与 RTL 完善
 - App Icon、Shortcuts、备份与恢复
 
-**UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**主界面 Liquid Glass 第一阶段已实装**，其余结构改造继续按节点推进。
+**UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**Liquid Glass 主界面与 Device / Onboarding / Tools / Context Deck 结构改造已实装**。
 
 ## 环境要求
 
@@ -83,18 +83,18 @@ xcodebuild test \
 
 ## 使用流程
 
-1. 启动 GeoPilot，点顶部状态胶囊或配对按钮进入 **Device & Pairing**。
+1. 启动 GeoPilot。首次启动会出现设置引导，可点 **Open Device** 或 **Not now**；之后点顶部状态胶囊进入 **Device**。
 2. 点 **Pair This iPhone**。App 会广播配对服务并显示 6 位配对码；按 iOS 提示在 **设置 → 隐私与安全性 → 开发者模式 → 与 GeoPilot 配对** 中输入配对码。
-3. 在 **Built-in Local Loopback Tunnel** 中连接隧道，并允许系统添加 VPN 配置。等待状态变为 `Connected (10.7.0.1)`。
+3. 在 **Setup** 标签的 **Connect built-in tunnel** 中连接隧道，并允许系统添加 VPN 配置。等待状态变为 `Connected (10.7.0.1)`。
 4. 回到地图，搜索地点、输入 `纬度, 经度` 或点击地图选点，然后点 **Start Location**。
 5. 可以用 **Route** 预览并模拟路线，也可以打开摇杆自由移动。
 6. 结束测试时务必点 **Stop & Restore Real Location**，确认真实定位已恢复后再离开 App。
 
-**Connection Health & Diagnostics**（在 Device & Pairing 内）可以查看各组件状态并导出诊断报告；**GPX 路线**可通过地图右上角的地图菜单导入，或把当前路线导出为 `.gpx` 文件。GPX 导入的路线会替换当前路线预览，但不会跨 App 启动持久化。
+**Device → Health** 可以查看各组件状态并导出诊断报告；**Device → Diagnostics** 显示最新优先的日志并导出报告。**GPX 路线**可通过顶部 **Tools** 菜单导入，或把当前路线导出为 `.gpx` 文件。GPX 导入的路线会替换当前路线预览，但不会跨 App 启动持久化。
 
 首次使用需要允许定位权限；否则前台位置显示仍可使用，但后台保活不可用。模拟激活后切到后台时，iOS 可能显示定位指示，App 会尝试保持 DVT 会话存活。
 
-配对、隧道或连接失败时，先查看 **Device & Pairing → Diagnostics Log**。隧道首次连接会弹出系统 VPN 授权，必须等待用户完成授权，GeoPilot 会等到状态真正变为 `.connected` 后才继续发现设备。
+配对、隧道或连接失败时，先查看 **Device → Diagnostics**。隧道首次连接会弹出系统 VPN 授权，必须等待用户完成授权，GeoPilot 会等到状态真正变为 `.connected` 后才继续发现设备。
 
 ## 文档
 
