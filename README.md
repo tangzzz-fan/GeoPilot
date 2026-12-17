@@ -32,11 +32,12 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - App Icon：自定义蓝底导航箭头图标，包含浅色、深色和着色（tinted）变体，并提供首次引导使用的 AppMark 资产
 - 外观与可访问性：Settings → Appearance → Theme 支持 System / Light / Dark；VoiceOver 标签与 44pt 关键点击区；地图/摇杆遵循 Reduce Motion；RTL 方向图标翻转；已在辅助功能大号字体下检查主界面
 - CI：GitHub Actions 在 `xcode-27` runner 上构建 Rust XCFramework、生成 Xcode 工程并运行 iPhone Simulator 测试（测试时关闭代码签名）
+- 备份与恢复：Settings → Backup & Restore 导出/导入 JSON，覆盖收藏、历史、路线库、单位、坐标修正、Follow 设置和外观；不包含配对密钥、配对 XML、隧道配置或诊断日志。单位和位置偏好也会跨启动持久化
 
 尚未实现（后续计划）：
 
 - 多语言（本地化）
-- Shortcuts、备份与恢复
+- Shortcuts
 
 **UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**Liquid Glass 主界面与 Device / Onboarding / Tools / Context Deck 结构改造已实装**。
 
@@ -116,6 +117,7 @@ xcodebuild test \
 | `GeoPilot/` | SwiftUI App：地图、配对、摇杆、路线、设置、`LocationEngine` 状态机 |
 | `GeoPilot/Core/GPXRoute.swift` | GPX 路线解析、导出与临时文件生成 |
 | `GeoPilot/Models/SavedRoute.swift` | 持久化路线模型与路线库错误类型 |
+| `GeoPilot/Models/AppBackup.swift` | JSON 备份模型、编解码和 schema 校验 |
 | `GeoPilot/Views/RouteLibraryView.swift` | 当前路线保存、路线库加载与删除 |
 | `GeoPilot/Assets.xcassets/` | App Icon（浅色/深色/着色）与首次引导使用的 AppMark |
 | `scripts/generate_app_icon.py` | App Icon 生成脚本（需要 Pillow） |

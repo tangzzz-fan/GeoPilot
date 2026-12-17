@@ -98,6 +98,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | UI-01 | P2 | 首次权限文案 | 首次启动时检查定位、本地网络权限提示 | 文案与实际用途一致；拒绝后不会崩溃，重新授权后可用 | 待测 | |
 | DATA-01 | P2 | 收藏与历史 | 添加收藏、产生历史后重启 App | 数据仍在；删除后同步移除 | 待测 | |
+| DATA-02 | P1 | 备份与恢复 | Settings → Backup & Restore 导出备份；修改收藏/路线/单位/外观后导入该备份并确认替换；重启 App | 备份包含收藏、历史、路线库、单位、坐标修正、Follow 设置和外观；恢复后这些数据正确且跨启动保留；报告/备份中不出现配对 XML、alt IRK、配对密钥或隧道配置；非法 JSON/schema 版本给出明确错误且不破坏现有数据 | 待测 | |
 | UI-02 | P2 | 设置页信息 | 打开 Settings → About GeoPilot | Version 显示当前 Bundle 版本与 Build，不是写死的值 | 待测 | |
 | UI-03 | P1 | Liquid Glass 功能层与系统偏好 | 在 iOS 27 真机分别用浅色/深色、Reduce Transparency、Increase Contrast 打开主地图，检查搜索、状态、工具按钮、Context Deck、摇杆和 Stop & Restore | 功能层使用原生液态玻璃且有清晰的边缘与层次；内容列表/表单不使用玻璃；Reduce Transparency 回退为不透明；Increase Contrast 增强填充/描边；Stop 始终可见 | 待测 | |
 | UI-04 | P2 | 首次使用引导 | 清除 App 数据后首次启动，检查三步说明，分别点 **Open Device** 和 **Not now** | 引导最多一屏且可滚动；Open Device 关闭引导并打开 Device 的 Setup 分页；Not now 关闭引导且之后不再自动弹出；位置与安全说明完整 | 待测 | |

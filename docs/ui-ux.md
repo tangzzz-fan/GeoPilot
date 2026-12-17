@@ -386,6 +386,7 @@ Map（根）
 - Units & Map：Distance & Speed、Follow Simulated Location。
 - 表单内容使用不透明系统分组背景；Sheet 顶部工具栏按钮使用系统玻璃。
 - Location Compatibility：Mainland China correction（Automatic / Off / Force GCJ-02 → WGS-84）及简短解释。
+- Backup & Restore：导出/导入包含收藏、历史、路线库和设置/外观的 JSON；不包含配对密钥、配对 XML、隧道配置或诊断日志。
 - About GeoPilot：Version（Bundle）、Protocol Core、Target OS。
 
 ### S14 · 错误、恢复与停止确认

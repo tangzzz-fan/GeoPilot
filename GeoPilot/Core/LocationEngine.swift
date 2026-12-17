@@ -75,6 +75,9 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     private let favoritesKey = "geopilot.favorites.v1"
     private let historyKey = "geopilot.history.v1"
     private let routesKey = "geopilot.routes.v1"
+    private let unitSystemKey = "geopilot.unitSystem.v1"
+    private let correctionModeKey = "geopilot.correctionMode.v1"
+    private let followSimulatedLocationKey = "geopilot.followSimulatedLocation.v1"
     private let maximumSavedRouteCount = 50
     private let maximumSavedRoutePoints = 20_000
 
@@ -98,6 +101,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         pairingIdentity = KeychainPairingStore.load()
         loadSavedPlaces()
         loadSavedRoutes()
+        loadPreferences()
 
         runtimeServicesEnabled = runRuntimeServices
         guard runRuntimeServices else { return }
@@ -1150,6 +1154,74 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         await startRouteSimulation()
     }
 
+    // MARK: - Preferences & Backup
+
+    func setUnitSystem(_ value: UnitSystem) {
+        unitSystem = value
+        persistPreferences()
+    }
+
+    func setCorrectionMode(_ value: CoordinateCorrectionMode) {
+        correctionMode = value
+        persistPreferences()
+    }
+
+    func setFollowSimulatedLocation(_ value: Bool) {
+        followSimulatedLocation = value
+        persistPreferences()
+    }
+
+    func makeAppBackup() -> AppBackup {
+        let appearance = UserDefaults.standard.string(forKey: AppAppearance.defaultsKey)
+            .flatMap(AppAppearance.init(rawValue:)) ?? .system
+        let info = Bundle.main.infoDictionary
+        let version = info?["CFBundleShortVersionString"] as? String ?? "Unknown"
+        let build = info?["CFBundleVersion"] as? String ?? "?"
+        return AppBackup(
+            schemaVersion: AppBackup.currentSchemaVersion,
+            exportedAt: Date(),
+            appVersion: "\(version) (\(build))",
+            favorites: favorites,
+            history: history,
+            savedRoutes: savedRoutes,
+            settings: AppBackupSettings(
+                unitSystem: unitSystem,
+                correctionMode: correctionMode,
+                followSimulatedLocation: followSimulatedLocation,
+                appearance: appearance
+            )
+        )
+    }
+
+    func restoreAppBackup(_ backup: AppBackup) throws {
+        guard backup.schemaVersion == AppBackup.currentSchemaVersion else {
+            throw BackupError.unsupportedSchemaVersion(backup.schemaVersion)
+        }
+
+        favorites = backup.favorites
+        history = Array(backup.history.prefix(30))
+        savedRoutes = Array(
+            backup.savedRoutes
+                .filter { $0.pointCount >= 2 }
+                .prefix(maximumSavedRouteCount)
+        )
+        unitSystem = backup.settings.unitSystem
+        correctionMode = backup.settings.correctionMode
+        followSimulatedLocation = backup.settings.followSimulatedLocation
+        UserDefaults.standard.set(
+            backup.settings.appearance.rawValue,
+            forKey: AppAppearance.defaultsKey
+        )
+        persistPreferences()
+        persistSavedPlaces()
+        persistSavedRoutes()
+        log(
+            "Restored backup from \(backup.exportedAt.formatted(date: .abbreviated, time: .shortened)): "
+                + "\(favorites.count) favourite(s), \(history.count) history item(s), "
+                + "\(savedRoutes.count) saved route(s)."
+        )
+    }
+
     // MARK: - Favorites & History
     func toggleFavorite(_ place: SavedPlace) {
         if let idx = favorites.firstIndex(where: {
@@ -1214,6 +1286,26 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         if let data = try? JSONEncoder().encode(savedRoutes) {
             UserDefaults.standard.set(data, forKey: routesKey)
         }
+    }
+
+    private func loadPreferences() {
+        if let raw = UserDefaults.standard.string(forKey: unitSystemKey),
+           let value = UnitSystem(rawValue: raw) {
+            unitSystem = value
+        }
+        if let raw = UserDefaults.standard.string(forKey: correctionModeKey),
+           let value = CoordinateCorrectionMode(rawValue: raw) {
+            correctionMode = value
+        }
+        if UserDefaults.standard.object(forKey: followSimulatedLocationKey) != nil {
+            followSimulatedLocation = UserDefaults.standard.bool(forKey: followSimulatedLocationKey)
+        }
+    }
+
+    private func persistPreferences() {
+        UserDefaults.standard.set(unitSystem.rawValue, forKey: unitSystemKey)
+        UserDefaults.standard.set(correctionMode.rawValue, forKey: correctionModeKey)
+        UserDefaults.standard.set(followSimulatedLocation, forKey: followSimulatedLocationKey)
     }
 
     // MARK: - Geodesic Helpers

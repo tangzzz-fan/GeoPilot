@@ -5,6 +5,8 @@ enum AppAppearance: String, CaseIterable, Identifiable, Codable {
     case light
     case dark
 
+    static let defaultsKey = "geopilot.appearance.v1"
+
     var id: String { rawValue }
 
     var title: String {
