@@ -124,6 +124,13 @@
 | GPX-04 | P1 | GPX 错误与边界 | 尝试导入损坏 XML、少于两个点的 GPX、或正在运行路线模拟时导入 | 显示明确错误提示；当前路线/模拟不被破坏；导入活动路线时提示先停止当前路线 | 待测 | |
 | GPX-05 | P2 | 路线持久化边界 | 导入 GPX 后重启 App | 记录行为：当前实现不会把导入路线保存为路线库，重启后路线预览不保留 | 待测 | |
 
+### I. Shortcuts 与深链
+
+| 编号 | 级别 | 验收项 | 关键步骤 | 期望结果 | 结果 | 实际结果 / 证据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| SH-01 | P2 | App Intents | 在 Shortcuts App 中查找 GeoPilot 的 Open Device Setup、Open Saved Routes、Set GeoPilot Location、Stop GeoPilot Simulation；逐一运行 | 对应页面正确打开；带坐标的 intent 打开地图并选中地点，不自动开始模拟；Stop intent 仅在有活跃模拟时显示确认框；非法经纬度给出错误 | 待测 | |
+| SH-02 | P2 | URL scheme | 用 Shortcuts 的 Open URLs 或 `xcrun simctl openurl` 打开 `geopilot://device`、`routes`、`stop`、`location?lat=...&lon=...`；再测试非法经纬度和错误 scheme | 合法 URL 打开对应界面；`location` 选中地点但不自动开始模拟；`stop` 不静默恢复；非法参数被忽略且不崩溃；系统“Open in GeoPilot?”确认后能进入 App | 待测 | |
+
 ## 本轮缺陷记录
 
 | 缺陷 ID | 关联验收项 | 现象与复现步骤 | 严重级别 | 状态 |

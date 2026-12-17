@@ -33,11 +33,11 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 外观与可访问性：Settings → Appearance → Theme 支持 System / Light / Dark；VoiceOver 标签与 44pt 关键点击区；地图/摇杆遵循 Reduce Motion；RTL 方向图标翻转；已在辅助功能大号字体下检查主界面
 - CI：GitHub Actions 在 `xcode-27` runner 上构建 Rust XCFramework、生成 Xcode 工程并运行 iPhone Simulator 测试（测试时关闭代码签名）
 - 备份与恢复：Settings → Backup & Restore 导出/导入 JSON，覆盖收藏、历史、路线库、单位、坐标修正、Follow 设置和外观；不包含配对密钥、配对 XML、隧道配置或诊断日志。单位和位置偏好也会跨启动持久化
+- Shortcuts / App Intents：Open Device Setup、Open Saved Routes、Set GeoPilot Location（经纬度/名称）和 Stop GeoPilot Simulation；同时提供 `geopilot://device`、`routes`、`stop`、`location` URL scheme 供 Shortcuts/自动化使用。Set Location 只打开并选中地点，不会静默开始模拟；Stop 只打开确认框
 
 尚未实现（后续计划）：
 
 - 多语言（本地化）
-- Shortcuts
 
 **UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**Liquid Glass 主界面与 Device / Onboarding / Tools / Context Deck 结构改造已实装**。
 
@@ -101,6 +101,19 @@ xcodebuild test \
 
 配对、隧道或连接失败时，先查看 **Device → Diagnostics**。隧道首次连接会弹出系统 VPN 授权，必须等待用户完成授权，GeoPilot 会等到状态真正变为 `.connected` 后才继续发现设备。
 
+## Shortcuts 与 URL 自动化
+
+GeoPilot 提供 App Intents 和以下 URL scheme，可用于 iOS 快捷指令或自动化：
+
+```text
+geopilot://device
+geopilot://routes
+geopilot://stop
+geopilot://location?lat=37.7955&lon=-122.3937&name=Ferry%20Building
+```
+
+`Set GeoPilot Location` / `geopilot://location` 只会打开 App、选好地点并把地图移过去；需要用户再点 **Start Location**。`Stop` intent / `geopilot://stop` 只会在有模拟进行时打开 **Stop & Restore** 确认框，不会在后台静默恢复位置。系统首次从外部 URL 打开 App 时可能显示“Open in GeoPilot?”确认。
+
 ## 文档
 
 - [产品需求文档（PRD）](docs/prd.md)：面向 UI/UX 改版的产品范围、核心流程、功能需求与验收标准。
@@ -119,6 +132,8 @@ xcodebuild test \
 | `GeoPilot/Models/SavedRoute.swift` | 持久化路线模型与路线库错误类型 |
 | `GeoPilot/Models/AppBackup.swift` | JSON 备份模型、编解码和 schema 校验 |
 | `GeoPilot/Views/RouteLibraryView.swift` | 当前路线保存、路线库加载与删除 |
+| `GeoPilot/Intents/GeoPilotIntents.swift` | App Intents 与 App Shortcuts 定义 |
+| `GeoPilot/Intents/GeoPilotIntentBridge.swift` | 待处理 intent 队列与 `geopilot://` URL 解析 |
 | `GeoPilot/Assets.xcassets/` | App Icon（浅色/深色/着色）与首次引导使用的 AppMark |
 | `scripts/generate_app_icon.py` | App Icon 生成脚本（需要 Pillow） |
 | `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |

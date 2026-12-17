@@ -1,4 +1,5 @@
 import CoreLocation
+import Combine
 import MapKit
 import SwiftUI
 import UniformTypeIdentifiers
@@ -17,6 +18,7 @@ struct MainMapView: View {
     @State private var showDeviceSheet = false
     @State private var showOnboarding = false
     @State private var pendingOpenDevice = false
+    @State private var suppressOnboardingForIntent = false
     @State private var showSavedPlaces = false
     @State private var showSettings = false
     @State private var showStopConfirm = false
@@ -128,11 +130,27 @@ struct MainMapView: View {
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }
             Task { await engine.handleAppBecameActive() }
+            _ = consumePendingIntentIfNeeded()
         }
         .task {
-            if !onboardingCompleted, engine.pairingIdentity?.isPaired != true {
+            let handledAtLaunch = consumePendingIntentIfNeeded()
+            if !handledAtLaunch,
+               !suppressOnboardingForIntent,
+               !onboardingCompleted,
+               engine.pairingIdentity?.isPaired != true {
                 showOnboarding = true
             }
+            try? await Task.sleep(for: .milliseconds(350))
+            _ = consumePendingIntentIfNeeded()
+        }
+        .onOpenURL { url in
+            handleIncomingURL(url)
+        }
+        .onReceive(
+            NotificationCenter.default.publisher(for: GeoPilotIntentStore.notification)
+                .receive(on: RunLoop.main)
+        ) { _ in
+            _ = consumePendingIntentIfNeeded()
         }
     }
 
@@ -886,6 +904,51 @@ struct MainMapView: View {
             routeDraftError = nil
         } catch {
             routeDraftError = error.localizedDescription
+        }
+    }
+
+    // MARK: - Shortcuts & Deep Links
+    @discardableResult
+    private func consumePendingIntentIfNeeded() -> Bool {
+        guard let request = GeoPilotIntentStore.consume() else { return false }
+        handleIntentRequest(request)
+        return true
+    }
+
+    private func handleIncomingURL(_ url: URL) {
+        guard let request = GeoPilotURLScheme.parse(url) else { return }
+        handleIntentRequest(request)
+    }
+
+    private func handleIntentRequest(_ request: GeoPilotIntentRequest) {
+        suppressOnboardingForIntent = true
+        showOnboarding = false
+
+        switch request {
+        case .openDevice:
+            showDeviceSheet = true
+        case .openSavedRoutes:
+            showRouteLibrary = true
+        case .setLocation(let latitude, let longitude, let name):
+            guard (-90...90).contains(latitude), (-180...180).contains(longitude) else {
+                engine.lastError = "The shortcut location is outside the valid coordinate range."
+                return
+            }
+            let trimmedName = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+            let place = SavedPlace(
+                name: trimmedName.isEmpty ? "Shortcut Location" : trimmedName,
+                subtitle: String(format: "%.5f, %.5f", latitude, longitude),
+                latitude: latitude,
+                longitude: longitude,
+                isManualCoordinate: true
+            )
+            searchResults = []
+            searchText = ""
+            selectPlace(place, recenter: true)
+        case .stopSimulation:
+            if engine.isSimulationActive {
+                showStopConfirm = true
+            }
         }
     }
 

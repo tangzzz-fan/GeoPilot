@@ -533,6 +533,7 @@ Map（根）
 | Diagnostics 日志与导出 | [DiagnosticsView.swift](../GeoPilot/Views/DiagnosticsView.swift) |
 | 设置、版本信息 | [SettingsView.swift](../GeoPilot/Views/SettingsView.swift) |
 | 收藏与历史 | [SavedPlacesView.swift](../GeoPilot/Views/SavedPlacesView.swift) |
+| Shortcuts / URL 深链（后续功能） | [GeoPilotIntents.swift](../GeoPilot/Intents/GeoPilotIntents.swift) · [GeoPilotIntentBridge.swift](../GeoPilot/Intents/GeoPilotIntentBridge.swift) |
 | 摇杆控制 | [JoystickOverlayView.swift](../GeoPilot/Views/JoystickOverlayView.swift) |
 | 状态、路线、后台、GPX、诊断方法 | [LocationEngine.swift](../GeoPilot/Core/LocationEngine.swift) |
 | 模型与显示文案 | [GeoModels.swift](../GeoPilot/Models/GeoModels.swift) |
