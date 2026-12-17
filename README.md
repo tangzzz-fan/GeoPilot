@@ -25,7 +25,7 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 后台定位保活与会话自动恢复：模拟期间启用后台定位更新，会话丢失后自动重连并重新应用最后位置
 - 连接健康检查与诊断导出：查看配对、定位权限、隧道、设备发现、DVT 会话、模拟状态和后台保活；导出文本报告（不包含配对密钥或配对 XML）
 - GPX 路线导入导出：支持 `rte`、`trk`（含多个 `trkseg`）和 `wpt` 回退；导入后成为当前路线预览，可导出当前路线
-- 基础 XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、健康报告与诊断导出
+- XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、路线库、健康报告与诊断导出、备份恢复、Shortcuts/URL 解析与本地化资源
 - iOS 27 Liquid Glass 主界面功能层：搜索、状态、地图工具按钮、Context Deck、摇杆与 Stop & Restore 使用原生 `glassEffect`、`GlassEffectContainer` 和 `glassProminent`；系统 Reduce Transparency / Increase Contrast 自动生效
 - UI/UX 结构改造：首次使用引导；Device 的 Setup / Health / Diagnostics 分页；顶部 Tools 菜单收纳 Saved Places、GPX 和 Settings；就绪/错误/恢复中 Context Deck 状态
 - 手动路线与路线库：在顶部 Tools → Draw Route 点选地图添加点位，支持撤销、清空、命名和模式选择；Saved Routes 可保存当前 Apple Maps / GPX 路线预览、加载已保存路线，路线库数据跨启动持久化
