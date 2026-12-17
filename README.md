@@ -34,10 +34,9 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - CI：GitHub Actions 在 `xcode-27` runner 上构建 Rust XCFramework、生成 Xcode 工程并运行 iPhone Simulator 测试（测试时关闭代码签名）
 - 备份与恢复：Settings → Backup & Restore 导出/导入 JSON，覆盖收藏、历史、路线库、单位、坐标修正、Follow 设置和外观；不包含配对密钥、配对 XML、隧道配置或诊断日志。单位和位置偏好也会跨启动持久化
 - Shortcuts / App Intents：Open Device Setup、Open Saved Routes、Set GeoPilot Location（经纬度/名称）和 Stop GeoPilot Simulation；同时提供 `geopilot://device`、`routes`、`stop`、`location` URL scheme 供 Shortcuts/自动化使用。Set Location 只打开并选中地点，不会静默开始模拟；Stop 只打开确认框
+- 本地化：界面跟随系统语言，支持 English / 简体中文；`Localizable.xcstrings` 覆盖引导、主界面、设备/健康/诊断、设置、备份恢复、路线库、App Intents 标题和主要错误文案，并补充中文 `InfoPlist.strings` 权限说明。诊断日志、底层 NetworkExtension/协议错误仍保留英文
 
-尚未实现（后续计划）：
-
-- 多语言（本地化）
+本轮计划的应用层功能已完成。真机专属验证（Developer Mode 配对、隧道、DVT 会话、后台保活、Shortcuts 真机行为等）仍需按[真机验收记录](docs/device-acceptance.md)逐项完成。
 
 **UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**Liquid Glass 主界面与 Device / Onboarding / Tools / Context Deck 结构改造已实装**。
 
@@ -134,10 +133,12 @@ geopilot://location?lat=37.7955&lon=-122.3937&name=Ferry%20Building
 | `GeoPilot/Views/RouteLibraryView.swift` | 当前路线保存、路线库加载与删除 |
 | `GeoPilot/Intents/GeoPilotIntents.swift` | App Intents 与 App Shortcuts 定义 |
 | `GeoPilot/Intents/GeoPilotIntentBridge.swift` | 待处理 intent 队列与 `geopilot://` URL 解析 |
+| `GeoPilot/Localizable.xcstrings` | English / 简体中文 String Catalog（含 App Intents 与主要错误文案） |
+| `GeoPilot/en.lproj/InfoPlist.strings` · `GeoPilot/zh-Hans.lproj/InfoPlist.strings` | 权限说明与类型描述本地化 |
 | `GeoPilot/Assets.xcassets/` | App Icon（浅色/深色/着色）与首次引导使用的 AppMark |
 | `scripts/generate_app_icon.py` | App Icon 生成脚本（需要 Pillow） |
 | `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |
-| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、路线库、健康与诊断 |
+| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、路线库、健康与诊断、备份、Shortcuts/URL、本地化 |
 | `design/geopilot-ui-ux/` | OpenDesign 生成的 UI/UX 交互原型与设计源文件（HTML/CSS/JS） |
 | `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
@@ -173,8 +174,8 @@ NETunnelProviderManager ──► GeoPilotTunnel (10.7.0.1/24 回环)
 - 连接建立会合并并发请求，摇杆、路线和恢复流程不会同时创建多个 DVT 会话。
 - 后台保活依赖系统定位权限和 `UIBackgroundModes: location`。如果用户强制结束 App、重启设备，或系统限制后台定位，无法保证会话持续；重新打开 App 后会根据当前状态尝试恢复。
 - 连接健康检查基于当前运行时状态，不会主动重建会话；诊断导出包含设备信息、健康项和诊断日志（日志可能包含坐标与设备名），但明确排除配对密钥与配对 XML。
-- GPX 文件只保留在当前路线预览中，没有持久化路线库；导入时会拒绝覆盖正在进行的路线模拟。
-- 自动化测试目前覆盖纯逻辑（坐标转换、路线推进、模拟状态机、GPX 编解码、健康/诊断报告）；连接与真机流程仍需按 [真机验收记录](docs/device-acceptance.md) 人工验证。
+- GPX 文件导入后只会进入当前路线预览，不会自动入库；可通过 Saved Routes 手动保存到路线库。导入时会拒绝覆盖正在进行的路线模拟。
+- 自动化测试目前覆盖纯逻辑与本地化资源（坐标转换、路线推进、模拟状态机、GPX 编解码、路线库、健康/诊断报告、备份恢复、Shortcuts/URL 与本地化）；连接与真机流程仍需按 [真机验收记录](docs/device-acceptance.md) 人工验证。
 - 项目当前只针对 iPhone（非 iPad）和 iOS 27+。
 
 ## 责任使用

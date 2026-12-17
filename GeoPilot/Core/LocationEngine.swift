@@ -44,7 +44,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     var routeMode: MovementMode = .walking
     var routeSpeedMPS: Double = MovementMode.walking.defaultSpeedMPS
     var previewedRouteCoordinates: [CLLocationCoordinate2D] = []
-    var previewedRouteName: String = "GeoPilot Route"
+    var previewedRouteName: String = String(localized: "GeoPilot Route")
     var routeTotalDistanceMeters: Double = 0
     var routeRemainingDistanceMeters: Double = 0
     var routeProgress: Double = 0
@@ -212,66 +212,90 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     }
 
     private func pairingHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.pairing.title", defaultValue: "On-device pairing")
         if let identity = pairingIdentity, identity.isPaired {
-            let device = identity.pairedDeviceName ?? "This iPhone"
+            let device = identity.pairedDeviceName ?? String(localized: "This iPhone")
             let dateText = identity.pairedAt.map {
                 $0.formatted(date: .abbreviated, time: .shortened)
-            } ?? "unknown date"
+            } ?? String(localized: "unknown date")
             return ConnectionHealthItem(
                 id: "pairing",
-                title: "On-device pairing",
+                title: title,
                 level: .ok,
-                detail: "Paired with \(device) (saved \(dateText))."
+                detail: String(
+                    localized: "health.pairing.paired",
+                    defaultValue: "Paired with \(device) (saved \(dateText))."
+                )
             )
         }
         return ConnectionHealthItem(
             id: "pairing",
-            title: "On-device pairing",
+            title: title,
             level: .warning,
-            detail: "Not paired yet. Open Device to pair this iPhone."
+            detail: String(
+                localized: "health.pairing.unpaired",
+                defaultValue: "Not paired yet. Open Device to pair this iPhone."
+            )
         )
     }
 
     private func locationPermissionHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.location.title", defaultValue: "Location permission")
         switch clManager.authorizationStatus {
         case .authorizedAlways, .authorizedWhenInUse:
             return ConnectionHealthItem(
                 id: "location-permission",
-                title: "Location permission",
+                title: title,
                 level: .ok,
-                detail: "Authorized; available for real-position display and background keep-alive."
+                detail: String(
+                    localized: "health.location.authorized",
+                    defaultValue: "Authorized; available for real-position display and background keep-alive."
+                )
             )
         case .notDetermined:
             return ConnectionHealthItem(
                 id: "location-permission",
-                title: "Location permission",
+                title: title,
                 level: .warning,
-                detail: "Not determined yet. Allow location access for map centering and background keep-alive."
+                detail: String(
+                    localized: "health.location.notDetermined",
+                    defaultValue: "Not determined yet. Allow location access for map centering and background keep-alive."
+                )
             )
         case .denied, .restricted:
             return ConnectionHealthItem(
                 id: "location-permission",
-                title: "Location permission",
+                title: title,
                 level: .error,
-                detail: "Denied or restricted. Map centering and background keep-alive are unavailable."
+                detail: String(
+                    localized: "health.location.denied",
+                    defaultValue: "Denied or restricted. Map centering and background keep-alive are unavailable."
+                )
             )
         @unknown default:
             return ConnectionHealthItem(
                 id: "location-permission",
-                title: "Location permission",
+                title: title,
                 level: .warning,
-                detail: "Unknown authorization status."
+                detail: String(
+                    localized: "health.location.unknown",
+                    defaultValue: "Unknown authorization status."
+                )
             )
         }
     }
 
     private func tunnelHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.tunnel.title", defaultValue: "Built-in Local Tunnel")
         if tunnelManager.isConnected {
             return ConnectionHealthItem(
                 id: "tunnel",
-                title: "Built-in Local Tunnel",
+                title: title,
                 level: .ok,
-                detail: "Connected (10.7.0.1)."
+                detail: String(
+                    localized: "health.tunnel.connected",
+                    defaultValue: "Connected (10.7.0.1)."
+                )
             )
         }
         let detail = tunnelManager.lastError.map {
@@ -279,96 +303,131 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         } ?? tunnelManager.statusText
         return ConnectionHealthItem(
             id: "tunnel",
-            title: "Built-in Local Tunnel",
+            title: title,
             level: .warning,
             detail: detail
         )
     }
 
     private func discoveryHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.discovery.title", defaultValue: "Device discovery")
         let count = discoveredDevices.count
+        let countText = String(count)
         let manual = manualHost.trimmingCharacters(in: .whitespacesAndNewlines)
         if !manual.isEmpty, let port = UInt16(manualPort.trimmingCharacters(in: .whitespacesAndNewlines)) {
             return ConnectionHealthItem(
                 id: "discovery",
-                title: "Device discovery",
+                title: title,
                 level: .ok,
-                detail: "Manual endpoint \(manual):\(port) enabled; \(count) discovered service(s)."
+                detail: String(
+                    localized: "health.discovery.manual",
+                    defaultValue: "Manual endpoint \(manual):\(String(port)) enabled; \(countText) discovered service(s)."
+                )
             )
         }
         if let device = selectedDevice ?? discoveredDevices.first {
             return ConnectionHealthItem(
                 id: "discovery",
-                title: "Device discovery",
+                title: title,
                 level: .ok,
-                detail: "\(count) service(s); \(device.serviceName) at \(device.host):\(device.port)."
+                detail: String(
+                    localized: "health.discovery.service",
+                    defaultValue: "\(countText) service(s); \(device.serviceName) at \(device.host):\(String(device.port))."
+                )
             )
         }
         return ConnectionHealthItem(
             id: "discovery",
-            title: "Device discovery",
+            title: title,
             level: .warning,
-            detail: "No _remotepairing._tcp service discovered yet. Connect the built-in tunnel and refresh discovery."
+            detail: String(
+                localized: "health.discovery.none",
+                defaultValue: "No _remotepairing._tcp service discovered yet. Connect the built-in tunnel and refresh discovery."
+            )
         )
     }
 
     private func sessionHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.session.title", defaultValue: "DVT session")
         if let session, session.isAlive {
             return ConnectionHealthItem(
                 id: "session",
-                title: "DVT session",
+                title: title,
                 level: .ok,
-                detail: "Connected LocationSimulation session."
+                detail: String(
+                    localized: "health.session.connected",
+                    defaultValue: "Connected LocationSimulation session."
+                )
             )
         }
         if isSimulationActive {
             return ConnectionHealthItem(
                 id: "session",
-                title: "DVT session",
+                title: title,
                 level: .error,
-                detail: "Simulation is active but the native session is not alive. Automatic recovery will retry."
+                detail: String(
+                    localized: "health.session.lost",
+                    defaultValue: "Simulation is active but the native session is not alive. Automatic recovery will retry."
+                )
             )
         }
         if session != nil {
             return ConnectionHealthItem(
                 id: "session",
-                title: "DVT session",
+                title: title,
                 level: .warning,
-                detail: "A stale session is still attached; it will be replaced on the next connection."
+                detail: String(
+                    localized: "health.session.stale",
+                    defaultValue: "A stale session is still attached; it will be replaced on the next connection."
+                )
             )
         }
         return ConnectionHealthItem(
             id: "session",
-            title: "DVT session",
+            title: title,
             level: .info,
-            detail: "No active DVT session."
+            detail: String(
+                localized: "health.session.none",
+                defaultValue: "No active DVT session."
+            )
         )
     }
 
     private func simulationHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.simulation.title", defaultValue: "Location simulation")
         if isSimulationActive, let coordinate = activeSimulatedCoordinate {
             return ConnectionHealthItem(
                 id: "simulation",
-                title: "Location simulation",
+                title: title,
                 level: .ok,
-                detail: "\(sessionStatus.shortLabel) at \(String(format: "%.5f, %.5f", coordinate.latitude, coordinate.longitude))."
+                detail: String(
+                    localized: "health.simulation.active",
+                    defaultValue: "\(sessionStatus.shortLabel) at \(String(format: "%.5f, %.5f", coordinate.latitude, coordinate.longitude))."
+                )
             )
         }
         return ConnectionHealthItem(
             id: "simulation",
-            title: "Location simulation",
+            title: title,
             level: .info,
-            detail: "Simulation is not active."
+            detail: String(
+                localized: "health.simulation.inactive",
+                defaultValue: "Simulation is not active."
+            )
         )
     }
 
     private func backgroundHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.background.title", defaultValue: "Background keep-alive")
         guard isSimulationActive else {
             return ConnectionHealthItem(
                 id: "background",
-                title: "Background keep-alive",
+                title: title,
                 level: .info,
-                detail: "Not required while simulation is inactive."
+                detail: String(
+                    localized: "health.background.notRequired",
+                    defaultValue: "Not required while simulation is inactive."
+                )
             )
         }
         let authorization = clManager.authorizationStatus
@@ -376,41 +435,54 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         if runtimeServicesEnabled, clManager.allowsBackgroundLocationUpdates, authorized {
             return ConnectionHealthItem(
                 id: "background",
-                title: "Background keep-alive",
+                title: title,
                 level: .ok,
-                detail: "Background location updates are enabled; iOS may show the location indicator."
+                detail: String(
+                    localized: "health.background.enabled",
+                    defaultValue: "Background location updates are enabled; iOS may show the location indicator."
+                )
             )
         }
         if !authorized {
             return ConnectionHealthItem(
                 id: "background",
-                title: "Background keep-alive",
+                title: title,
                 level: .warning,
-                detail: "Location permission is missing or denied, so the app may be suspended in the background."
+                detail: String(
+                    localized: "health.background.permissionMissing",
+                    defaultValue: "Location permission is missing or denied, so the app may be suspended in the background."
+                )
             )
         }
         return ConnectionHealthItem(
             id: "background",
-            title: "Background keep-alive",
+            title: title,
             level: .warning,
-            detail: "Background location updates are not enabled."
+            detail: String(
+                localized: "health.background.disabled",
+                defaultValue: "Background location updates are not enabled."
+            )
         )
     }
 
     private func errorHealthItem() -> ConnectionHealthItem {
+        let title = String(localized: "health.lastError.title", defaultValue: "Last error")
         if let lastError {
             return ConnectionHealthItem(
                 id: "last-error",
-                title: "Last error",
+                title: title,
                 level: .warning,
                 detail: lastError
             )
         }
         return ConnectionHealthItem(
             id: "last-error",
-            title: "Last error",
+            title: title,
             level: .ok,
-            detail: "No current error."
+            detail: String(
+                localized: "health.lastError.none",
+                defaultValue: "No current error."
+            )
         )
     }
 
@@ -443,7 +515,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
             )
             isPairingInProgress = true
             pairingPinCode = nil
-            pairingStatusMessage = "Advertising GeoPilot over Bonjour. Open Settings -> Privacy & Security -> Developer Mode -> Pair with GeoPilot."
+            pairingStatusMessage = String(
+                localized: "pairing.advertising",
+                defaultValue: "Advertising GeoPilot over Bonjour. Open Settings -> Privacy & Security -> Developer Mode -> Pair with GeoPilot."
+            )
 
             pairingHost.onPublished = { [weak self] port in
                 Task { @MainActor in
@@ -465,7 +540,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
                 onPin: { [weak self] pin in
                     Task { @MainActor in
                         self?.pairingPinCode = pin
-                        self?.pairingStatusMessage = "Enter this 6-digit code in iOS Settings:"
+                        self?.pairingStatusMessage = String(
+                            localized: "pairing.enterCode",
+                            defaultValue: "Enter this 6-digit code in iOS Settings:"
+                        )
                         self?.log("Received pairing PIN from iOS")
                     }
                 },
@@ -483,11 +561,17 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
                                 try KeychainPairingStore.save(saved)
                                 self.pairingIdentity = saved
                                 self.pairingPinCode = nil
-                                self.pairingStatusMessage = "Paired with \(peerName)!"
+                                self.pairingStatusMessage = String(
+                                    localized: "pairing.paired",
+                                    defaultValue: "Paired with \(peerName)!"
+                                )
                                 self.log("Pairing completed with \(peerName)")
                                 self.refreshDiscovery()
                             } catch {
-                                self.pairingStatusMessage = "Failed to save pairing to Keychain: \(error.localizedDescription)"
+                                self.pairingStatusMessage = String(
+                                    localized: "pairing.keychainFailed",
+                                    defaultValue: "Failed to save pairing to Keychain: \(error.localizedDescription)"
+                                )
                             }
                         case .failure(let error):
                             self.pairingStatusMessage = error.localizedDescription
@@ -514,7 +598,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         disconnectSessionOnly()
         KeychainPairingStore.delete()
         pairingIdentity = nil
-        pairingStatusMessage = "Pairing removed."
+        pairingStatusMessage = String(
+            localized: "pairing.removed",
+            defaultValue: "Pairing removed."
+        )
         log("Pairing removed from Keychain")
     }
 
@@ -557,17 +644,30 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         }
 
         guard let identity = pairingIdentity, identity.isPaired else {
-            throw GeoPilotBridgeError.nativeError("This iPhone is not paired yet. Open Pairing Setup first.")
+            throw GeoPilotBridgeError.nativeError(
+                String(
+                    localized: "error.notPaired",
+                    defaultValue: "This iPhone is not paired yet. Open Device first."
+                )
+            )
         }
 
         var tunnelWasStarted = false
         if !tunnelManager.isConnected {
-            sessionStatus = .connecting("Starting built-in Local Tunnel...")
+            sessionStatus = .connecting(
+                String(
+                    localized: "status.connecting.tunnel",
+                    defaultValue: "Starting built-in Local Tunnel..."
+                )
+            )
             log("Starting built-in Local Tunnel...")
             let connected = await tunnelManager.startTunnel()
             guard connected else {
                 throw GeoPilotBridgeError.nativeError(
-                    tunnelManager.lastError ?? "The built-in Local Tunnel did not connect."
+                    tunnelManager.lastError ?? String(
+                        localized: "error.tunnel.notConnected",
+                        defaultValue: "The built-in Local Tunnel did not connect."
+                    )
                 )
             }
             tunnelWasStarted = true
@@ -591,7 +691,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
             }
             guard let device else {
                 throw GeoPilotBridgeError.nativeError(
-                    "No _remotepairing._tcp service found. Make sure the built-in Local Tunnel is connected and try Refresh Discovery."
+                    String(
+                        localized: "error.noDevice",
+                        defaultValue: "No _remotepairing._tcp service found. Make sure the built-in Local Tunnel is connected and try Refresh Discovery."
+                    )
                 )
             }
             // When our built-in loopback tunnel (10.7.0.1/24) is active, connect to the
@@ -602,7 +705,12 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
             log("Resolved \(device.serviceName) (\(device.host):\(device.port)) -> connecting via \(targetHost):\(targetPort)")
         }
 
-        sessionStatus = .connecting("Connecting to \(targetHost):\(targetPort)...")
+        sessionStatus = .connecting(
+            String(
+                localized: "status.connecting.session",
+                defaultValue: "Connecting to \(targetHost):\(String(targetPort))..."
+            )
+        )
         log("Connecting session to \(targetHost):\(targetPort)")
 
         let handle = try await GeoPilotSessionHandle.connect(
@@ -747,7 +855,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         } catch SimulationOperationError.superseded {
             return false
         } catch {
-            let message = "Automatic recovery failed: \(error.localizedDescription)"
+            let message = String(
+                localized: "error.recovery.failed",
+                defaultValue: "Automatic recovery failed: \(error.localizedDescription)"
+            )
             lastError = message
             sessionStatus = .error(message)
             log(message)
@@ -807,7 +918,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
                 session = nil
             } catch {
                 if !handle.isAlive {
-                    let message = "The location session ended before GeoPilot could confirm restoring your real location. Check your position in Maps before relying on location."
+                    let message = String(
+                        localized: "error.restore.deadSession",
+                        defaultValue: "The location session ended before GeoPilot could confirm restoring your real location. Check your position in Maps before relying on location."
+                    )
                     handle.disconnect()
                     session = nil
                     markSimulationStopped()
@@ -818,7 +932,10 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
                     log("Clear location failed on a dead session; session disconnected: \(error.localizedDescription)")
                     return
                 }
-                let message = "Failed to restore the real location: \(error.localizedDescription)"
+                let message = String(
+                    localized: "error.restore.failed",
+                    defaultValue: "Failed to restore the real location: \(error.localizedDescription)"
+                )
                 lastError = message
                 sessionStatus = .error(message)
                 log("Clear location failed; keeping the session for retry: \(error.localizedDescription)")
@@ -933,7 +1050,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         } else if !fallback.isEmpty {
             previewedRouteName = fallback
         } else {
-            previewedRouteName = "Imported Route"
+            previewedRouteName = String(localized: "Imported Route")
         }
 
         routeTotalDistanceMeters = tracker.totalDistance
@@ -962,7 +1079,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         }
 
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        let finalName = trimmedName.isEmpty ? "Custom Route" : trimmedName
+        let finalName = trimmedName.isEmpty ? String(localized: "Custom Route") : trimmedName
         let clampedSpeed = min(max(speedMPS, 0.5), mode.maxSpeedMPS)
         let route = SavedRoute(
             name: finalName,
@@ -989,7 +1106,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         let cleanedName = candidateName.trimmingCharacters(in: .whitespacesAndNewlines)
         return try saveRoute(
             points: previewedRouteCoordinates,
-            name: cleanedName.isEmpty ? "Saved Route" : cleanedName,
+            name: cleanedName.isEmpty ? String(localized: "Saved Route") : cleanedName,
             mode: routeMode,
             speedMPS: routeSpeedMPS
         )
@@ -1023,7 +1140,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
     func clearRoutePreview() {
         guard !isRouteActive else { return }
         previewedRouteCoordinates = []
-        previewedRouteName = "GeoPilot Route"
+        previewedRouteName = String(localized: "GeoPilot Route")
         routeTotalDistanceMeters = 0
         routeRemainingDistanceMeters = 0
         routeProgress = 0
@@ -1045,7 +1162,7 @@ final class LocationEngine: NSObject, CLLocationManagerDelegate {
         routeMode = mode
         routeSpeedMPS = mode.defaultSpeedMPS
         let destinationName = destination.name.trimmingCharacters(in: .whitespacesAndNewlines)
-        previewedRouteName = destinationName.isEmpty ? "Apple Maps Route" : destinationName
+        previewedRouteName = destinationName.isEmpty ? String(localized: "Apple Maps Route") : destinationName
 
         let request = MKDirections.Request()
         request.source = MKMapItem(placemark: MKPlacemark(coordinate: origin))

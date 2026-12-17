@@ -388,6 +388,7 @@ Map（根）
 - Location Compatibility：Mainland China correction（Automatic / Off / Force GCJ-02 → WGS-84）及简短解释。
 - Backup & Restore：导出/导入包含收藏、历史、路线库和设置/外观的 JSON；不包含配对密钥、配对 XML、隧道配置或诊断日志。
 - About GeoPilot：Version（Bundle）、Protocol Core、Target OS。
+- 本地化：界面跟随系统语言（English / 简体中文）；诊断日志与底层协议/网络错误保持英文。
 
 ### S14 · 错误、恢复与停止确认
 
@@ -533,7 +534,8 @@ Map（根）
 | Diagnostics 日志与导出 | [DiagnosticsView.swift](../GeoPilot/Views/DiagnosticsView.swift) |
 | 设置、版本信息 | [SettingsView.swift](../GeoPilot/Views/SettingsView.swift) |
 | 收藏与历史 | [SavedPlacesView.swift](../GeoPilot/Views/SavedPlacesView.swift) |
-| Shortcuts / URL 深链（后续功能） | [GeoPilotIntents.swift](../GeoPilot/Intents/GeoPilotIntents.swift) · [GeoPilotIntentBridge.swift](../GeoPilot/Intents/GeoPilotIntentBridge.swift) |
+| Shortcuts / URL 深链 | [GeoPilotIntents.swift](../GeoPilot/Intents/GeoPilotIntents.swift) · [GeoPilotIntentBridge.swift](../GeoPilot/Intents/GeoPilotIntentBridge.swift) |
+| 本地化 | [Localizable.xcstrings](../GeoPilot/Localizable.xcstrings) · [zh-Hans/InfoPlist.strings](../GeoPilot/zh-Hans.lproj/InfoPlist.strings) |
 | 摇杆控制 | [JoystickOverlayView.swift](../GeoPilot/Views/JoystickOverlayView.swift) |
 | 状态、路线、后台、GPX、诊断方法 | [LocationEngine.swift](../GeoPilot/Core/LocationEngine.swift) |
 | 模型与显示文案 | [GeoModels.swift](../GeoPilot/Models/GeoModels.swift) |

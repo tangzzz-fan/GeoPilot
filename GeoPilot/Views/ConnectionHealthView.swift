@@ -106,7 +106,10 @@ struct ConnectionHealthView: View {
             exportError = nil
             showShareSheet = true
         } catch {
-            exportError = "Failed to export diagnostics: \(error.localizedDescription)"
+            exportError = String(
+                localized: "diagnostics.export.failed",
+                defaultValue: "Failed to export diagnostics: \(error.localizedDescription)"
+            )
         }
     }
 

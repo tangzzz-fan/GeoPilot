@@ -217,7 +217,7 @@ struct MainMapView: View {
                         return
                     }
                     let place = SavedPlace(
-                        name: "Dropped Pin",
+                        name: String(localized: "Dropped Pin"),
                         subtitle: String(format: "%.5f, %.5f", coord.latitude, coord.longitude),
                         latitude: coord.latitude,
                         longitude: coord.longitude,
@@ -404,29 +404,32 @@ struct MainMapView: View {
 
     private var topStatusLabel: String {
         if isRestoring {
-            return "Restoring real location…"
+            return String(localized: "Restoring real location…")
         }
         if engine.isSimulationActive {
             if engine.isJoystickPresented {
-                return "Simulating · Joystick"
+                return String(localized: "Simulating · Joystick")
             }
             if engine.isRouteActive {
                 return engine.isRoutePaused
-                    ? "Route paused · simulating"
-                    : "Simulating · \(engine.routeMode.title)"
+                    ? String(localized: "Route paused · simulating")
+                    : String(
+                        localized: "status.simulating.mode",
+                        defaultValue: "Simulating · \(engine.routeMode.title)"
+                    )
             }
-            return "Simulating · Fixed"
+            return String(localized: "Simulating · Fixed")
         }
         if case .connecting(let message) = engine.sessionStatus {
             return message
         }
         if hasActiveError {
-            return "Needs attention"
+            return String(localized: "Needs attention")
         }
         if isSetupComplete {
-            return "Ready"
+            return String(localized: "Ready")
         }
-        return "Setup needed"
+        return String(localized: "Setup needed")
     }
 
     private var statusColor: Color {
@@ -449,7 +452,7 @@ struct MainMapView: View {
                     Button {
                         let coord = item.placemark.coordinate
                         let place = SavedPlace(
-                            name: item.name ?? "Selected Place",
+                            name: item.name ?? String(localized: "Selected Place"),
                             subtitle: item.placemark.title ?? String(format: "%.5f, %.5f", coord.latitude, coord.longitude),
                             latitude: coord.latitude,
                             longitude: coord.longitude,
@@ -460,7 +463,7 @@ struct MainMapView: View {
                         selectPlace(place, recenter: true)
                     } label: {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(item.name ?? "Place")
+                            Text(item.name ?? String(localized: "Place"))
                                 .font(.subheadline.weight(.medium))
                                 .foregroundStyle(.primary)
                             if let title = item.placemark.title {
@@ -859,11 +862,11 @@ struct MainMapView: View {
 
     private func beginRouteDrawing() {
         guard !engine.isRouteActive else {
-            engine.lastError = "Stop the active route before drawing a new one."
+            engine.lastError = String(localized: "Stop the active route before drawing a new one.")
             return
         }
         guard !engine.isJoystickPresented else {
-            engine.lastError = "Close the joystick before drawing a route."
+            engine.lastError = String(localized: "Close the joystick before drawing a route.")
             return
         }
 
@@ -931,12 +934,12 @@ struct MainMapView: View {
             showRouteLibrary = true
         case .setLocation(let latitude, let longitude, let name):
             guard (-90...90).contains(latitude), (-180...180).contains(longitude) else {
-                engine.lastError = "The shortcut location is outside the valid coordinate range."
+                engine.lastError = String(localized: "The shortcut location is outside the valid coordinate range.")
                 return
             }
             let trimmedName = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
             let place = SavedPlace(
-                name: trimmedName.isEmpty ? "Shortcut Location" : trimmedName,
+                name: trimmedName.isEmpty ? String(localized: "Shortcut Location") : trimmedName,
                 subtitle: String(format: "%.5f, %.5f", latitude, longitude),
                 latitude: latitude,
                 longitude: longitude,
@@ -985,7 +988,7 @@ struct MainMapView: View {
         if parts.count == 2, let lat = Double(parts[0]), let lon = Double(parts[1]),
            abs(lat) <= 90, abs(lon) <= 180 {
             let place = SavedPlace(
-                name: "Coordinates",
+                name: String(localized: "Coordinates"),
                 subtitle: String(format: "%.5f, %.5f", lat, lon),
                 latitude: lat,
                 longitude: lon,
@@ -1005,7 +1008,10 @@ struct MainMapView: View {
             let resp = try await MKLocalSearch(request: req).start()
             searchResults = Array(resp.mapItems.prefix(6))
         } catch {
-            engine.lastError = "Search failed: \(error.localizedDescription)"
+            engine.lastError = String(
+                localized: "search.failed",
+                defaultValue: "Search failed: \(error.localizedDescription)"
+            )
         }
     }
 

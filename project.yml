@@ -4,6 +4,11 @@ options:
   deploymentTarget:
     iOS: "27.0"
   xcodeVersion: "27.0"
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - Base
+    - zh-Hans
 settings:
   base:
     SWIFT_VERSION: "6.0"

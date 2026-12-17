@@ -119,8 +119,8 @@ struct OnboardingView: View {
 
 private struct OnboardingStep: View {
     let number: Int
-    let title: String
-    let detail: String
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
@@ -144,7 +144,7 @@ private struct OnboardingStep: View {
 private struct OnboardingNotice: View {
     let icon: String
     let tint: Color
-    let text: String
+    let text: LocalizedStringKey
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {

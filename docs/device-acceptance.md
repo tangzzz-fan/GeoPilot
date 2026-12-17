@@ -131,6 +131,12 @@
 | SH-01 | P2 | App Intents | 在 Shortcuts App 中查找 GeoPilot 的 Open Device Setup、Open Saved Routes、Set GeoPilot Location、Stop GeoPilot Simulation；逐一运行 | 对应页面正确打开；带坐标的 intent 打开地图并选中地点，不自动开始模拟；Stop intent 仅在有活跃模拟时显示确认框；非法经纬度给出错误 | 待测 | |
 | SH-02 | P2 | URL scheme | 用 Shortcuts 的 Open URLs 或 `xcrun simctl openurl` 打开 `geopilot://device`、`routes`、`stop`、`location?lat=...&lon=...`；再测试非法经纬度和错误 scheme | 合法 URL 打开对应界面；`location` 选中地点但不自动开始模拟；`stop` 不静默恢复；非法参数被忽略且不崩溃；系统“Open in GeoPilot?”确认后能进入 App | 待测 | |
 
+### J. 本地化
+
+| 编号 | 级别 | 验收项 | 关键步骤 | 期望结果 | 结果 | 实际结果 / 证据 |
+| --- | --- | --- | --- | --- | --- | --- |
+| LOC-01 | P2 | 简体中文本地化 | 将系统语言设为简体中文并重启 App，走查引导、主界面、Device/健康/诊断、设置、路线库、备份恢复与权限提示；再切回 English | 主要界面、模型/状态文案、健康项、错误提示和权限说明为中文；英文界面不回归；App Intents 标题为中文；诊断日志与底层协议/网络错误允许保留英文；切换语言后不崩溃 | 待测 | |
+
 ## 本轮缺陷记录
 
 | 缺陷 ID | 关联验收项 | 现象与复现步骤 | 严重级别 | 状态 |

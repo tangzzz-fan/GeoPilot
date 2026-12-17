@@ -17,15 +17,18 @@ enum GPXRouteError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .fileTooLarge:
-            return "The GPX file is too large."
+            return String(localized: "The GPX file is too large.")
         case .invalidXML(let message):
-            return "The GPX file is not valid XML: \(message)"
+            return String(
+                localized: "error.gpx.invalidXML",
+                defaultValue: "The GPX file is not valid XML: \(message)"
+            )
         case .noRoutePoints:
-            return "No route, track, or waypoint coordinates were found in the GPX file."
+            return String(localized: "No route, track, or waypoint coordinates were found in the GPX file.")
         case .notEnoughPoints:
-            return "The GPX route needs at least two points."
+            return String(localized: "The GPX route needs at least two points.")
         case .routeActive:
-            return "Stop the active route before importing another GPX file."
+            return String(localized: "Stop the active route before importing another GPX file.")
         }
     }
 }

@@ -25,13 +25,13 @@ final class LocalTunnelManager {
 
     var statusText: String {
         switch status {
-        case .invalid: return "Not Configured"
-        case .disconnected: return "Disconnected"
-        case .connecting: return "Connecting..."
-        case .connected: return "Connected (10.7.0.1)"
-        case .reasserting: return "Reconnecting..."
-        case .disconnecting: return "Disconnecting..."
-        @unknown default: return "Unknown"
+        case .invalid: return String(localized: "Not Configured")
+        case .disconnected: return String(localized: "Disconnected")
+        case .connecting: return String(localized: "Connecting...")
+        case .connected: return String(localized: "Connected (10.7.0.1)")
+        case .reasserting: return String(localized: "Reconnecting...")
+        case .disconnecting: return String(localized: "Disconnecting...")
+        @unknown default: return String(localized: "Unknown")
         }
     }
 
@@ -163,12 +163,15 @@ final class LocalTunnelManager {
             do {
                 try await Task.sleep(for: .milliseconds(200))
             } catch {
-                lastError = "Stopped waiting for the local tunnel to connect."
+                lastError = String(localized: "Stopped waiting for the local tunnel to connect.")
                 return false
             }
         }
         self.status = connection.status
-        lastError = "Timed out waiting for the local tunnel to connect (status: \(statusText))."
+        lastError = String(
+            localized: "tunnel.timeout",
+            defaultValue: "Timed out waiting for the local tunnel to connect (status: \(statusText))."
+        )
         return false
     }
 

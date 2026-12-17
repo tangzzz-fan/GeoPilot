@@ -27,11 +27,14 @@ enum BackupError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .invalidFormat:
-            return "The selected file is not a valid GeoPilot backup."
+            return String(localized: "The selected file is not a valid GeoPilot backup.")
         case .fileTooLarge:
-            return "The backup file is too large."
+            return String(localized: "The backup file is too large.")
         case .unsupportedSchemaVersion(let version):
-            return "Backup schema version \(version) is not supported by this version of GeoPilot."
+            return String(
+                localized: "error.backup.unsupportedSchema",
+                defaultValue: "Backup schema version \(version) is not supported by this version of GeoPilot."
+            )
         }
     }
 }

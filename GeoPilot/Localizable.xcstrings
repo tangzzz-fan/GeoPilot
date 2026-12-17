@@ -1,0 +1,2754 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@路线"
+          }
+        }
+      }
+    },
+    "%@ · %lld points · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$lld points · %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · %2$lld 个点 · %3$@"
+          }
+        }
+      }
+    },
+    "%@ · Tap the map to add points": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ · 轻点地图添加点"
+          }
+        }
+      }
+    },
+    "%@. Open Device.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@。打开设备。"
+          }
+        }
+      }
+    },
+    "%@:%u": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@:%2$u"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@:%2$u"
+          }
+        }
+      }
+    },
+    "%lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld"
+          }
+        }
+      }
+    },
+    "%lld points": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个点"
+          }
+        }
+      }
+    },
+    "%lld points · %@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$lld points · %2$@ · %3$@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld 个点 · %2$@ · %3$@"
+          }
+        }
+      }
+    },
+    "6-Digit Pairing Code": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "6 位配对码"
+          }
+        }
+      }
+    },
+    "A local loopback connection links GeoPilot to your device. No remote service is involved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地回环连接将 GeoPilot 与设备相连，不涉及任何远程服务。"
+          }
+        }
+      }
+    },
+    "A saved route needs at least two points.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存路线至少需要两个点。"
+          }
+        }
+      }
+    },
+    "About GeoPilot": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关于 GeoPilot"
+          }
+        }
+      }
+    },
+    "Actions": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "操作"
+          }
+        }
+      }
+    },
+    "Add to favorites": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加到收藏"
+          }
+        }
+      }
+    },
+    "Advanced · manual endpoint": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级 · 手动端点"
+          }
+        }
+      }
+    },
+    "Advertising GeoPilot (port %u)…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在广播 GeoPilot（端口 %u）…"
+          }
+        }
+      }
+    },
+    "Appearance": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外观"
+          }
+        }
+      }
+    },
+    "Apple Maps Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 地图路线"
+          }
+        }
+      }
+    },
+    "Automatic (Mainland China)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动（中国大陆）"
+          }
+        }
+      }
+    },
+    "Automatic converts GCJ-02 Apple Maps selections in Mainland China to WGS-84 before sending to iOS LocationSimulation, while leaving manually entered coordinates unchanged.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动模式会将中国大陆 Apple 地图中选取的 GCJ-02 坐标转换为 WGS-84 后再发送给 iOS LocationSimulation，手动输入的坐标保持不变。"
+          }
+        }
+      }
+    },
+    "Backup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份"
+          }
+        }
+      }
+    },
+    "Backup & Restore": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份与恢复"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        }
+      }
+    },
+    "Centered": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已居中"
+          }
+        }
+      }
+    },
+    "Checked %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查于 %@"
+          }
+        }
+      }
+    },
+    "Checks": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查项"
+          }
+        }
+      }
+    },
+    "Choose a destination, or open the joystick.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择目的地，或打开摇杆。"
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除"
+          }
+        }
+      }
+    },
+    "Clear search": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除搜索"
+          }
+        }
+      }
+    },
+    "Clear selected place": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "清除所选地点"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        }
+      }
+    },
+    "Close joystick": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭摇杆"
+          }
+        }
+      }
+    },
+    "Close route preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭路线预览"
+          }
+        }
+      }
+    },
+    "Close the joystick before drawing a route.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘制路线前，请先关闭摇杆。"
+          }
+        }
+      }
+    },
+    "Close the joystick before loading a saved route.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载已保存路线前，请先关闭摇杆。"
+          }
+        }
+      }
+    },
+    "Connect": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接"
+          }
+        }
+      }
+    },
+    "Connect built-in tunnel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接内置隧道"
+          }
+        }
+      }
+    },
+    "Connect the built-in tunnel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接内置隧道"
+          }
+        }
+      }
+    },
+    "Connected (10.7.0.1)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接（10.7.0.1）"
+          }
+        }
+      }
+    },
+    "Connecting...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接中…"
+          }
+        }
+      }
+    },
+    "Coordinates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "坐标"
+          }
+        }
+      }
+    },
+    "Current Preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前预览"
+          }
+        }
+      }
+    },
+    "Custom Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义路线"
+          }
+        }
+      }
+    },
+    "Cycling": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "骑行"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "深色"
+          }
+        }
+      }
+    },
+    "Decimal degrees from -180 to 180.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十进制度，范围 -180 到 180。"
+          }
+        }
+      }
+    },
+    "Decimal degrees from -90 to 90.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "十进制度，范围 -90 到 90。"
+          }
+        }
+      }
+    },
+    "Device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备"
+          }
+        }
+      }
+    },
+    "Device section": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备分页"
+          }
+        }
+      }
+    },
+    "Diagnostics": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "诊断"
+          }
+        }
+      }
+    },
+    "Disconnect": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "断开连接"
+          }
+        }
+      }
+    },
+    "Disconnected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接"
+          }
+        }
+      }
+    },
+    "Disconnecting...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在断开…"
+          }
+        }
+      }
+    },
+    "Distance & Speed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距离与速度"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        }
+      }
+    },
+    "Drag to move the simulated location. Release to stop.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖动以移动模拟位置，松开即停止。"
+          }
+        }
+      }
+    },
+    "Draw Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘制路线"
+          }
+        }
+      }
+    },
+    "Driving": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "驾车"
+          }
+        }
+      }
+    },
+    "Dropped Pin": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放置的大头针"
+          }
+        }
+      }
+    },
+    "Enable Developer Mode, then pair GeoPilot with this iPhone using a 6-digit PIN.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启开发者模式，然后使用 6 位 PIN 将 GeoPilot 与此 iPhone 配对。"
+          }
+        }
+      }
+    },
+    "Error": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误"
+          }
+        }
+      }
+    },
+    "Error: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%@"
+          }
+        }
+      }
+    },
+    "Export Backup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出备份"
+          }
+        }
+      }
+    },
+    "Export Current Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出当前路线"
+          }
+        }
+      }
+    },
+    "Export Diagnostics": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出诊断"
+          }
+        }
+      }
+    },
+    "Failed to clear simulated location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法清除模拟位置。"
+          }
+        }
+      }
+    },
+    "Failed to generate TXT records.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法生成 TXT 记录。"
+          }
+        }
+      }
+    },
+    "Failed to generate pairing identity.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法生成配对标识。"
+          }
+        }
+      }
+    },
+    "Failed to set simulated location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法设置模拟位置。"
+          }
+        }
+      }
+    },
+    "Failed to start pairable listener.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法启动可配对监听。"
+          }
+        }
+      }
+    },
+    "Favourites": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收藏"
+          }
+        }
+      }
+    },
+    "Find your device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找设备"
+          }
+        }
+      }
+    },
+    "Fixed Location Active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定位置生效中"
+          }
+        }
+      }
+    },
+    "Follow Simulated Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随模拟位置"
+          }
+        }
+      }
+    },
+    "Force GCJ-02 -> WGS-84": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "强制 GCJ-02 → WGS-84"
+          }
+        }
+      }
+    },
+    "GeoPilot": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GeoPilot"
+          }
+        }
+      }
+    },
+    "GeoPilot Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GeoPilot 路线"
+          }
+        }
+      }
+    },
+    "GeoPilot discovers your iPhone automatically and reports when it's ready to simulate.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GeoPilot 会自动发现你的 iPhone，并在可以模拟时通知你。"
+          }
+        }
+      }
+    },
+    "GeoPilot discovers your iPhone automatically. Use the manual endpoint only when automatic discovery is unavailable.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GeoPilot 会自动发现你的 iPhone。仅在无法自动发现时使用手动端点。"
+          }
+        }
+      }
+    },
+    "Health": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "健康"
+          }
+        }
+      }
+    },
+    "Healthy": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        }
+      }
+    },
+    "Host IP (e.g. 10.7.0.1)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主机 IP（例如 10.7.0.1）"
+          }
+        }
+      }
+    },
+    "Idle": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "空闲"
+          }
+        }
+      }
+    },
+    "Import Backup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入备份"
+          }
+        }
+      }
+    },
+    "Import GPX Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入 GPX 路线"
+          }
+        }
+      }
+    },
+    "Imported Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入的路线"
+          }
+        }
+      }
+    },
+    "Includes favorites, history, saved routes, units, correction mode, follow setting, and appearance. Pairing keys, pairing XML, tunnel setup, and diagnostics logs are never included.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "包含收藏、历史、已保存路线、单位、坐标修正、跟随设置和外观。不包含配对密钥、配对 XML、隧道设置或诊断日志。"
+          }
+        }
+      }
+    },
+    "Joystick": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摇杆"
+          }
+        }
+      }
+    },
+    "Joystick Active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摇杆生效中"
+          }
+        }
+      }
+    },
+    "Keep GeoPilot open for a few seconds while iOS reacquires your real GPS location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请保持 GeoPilot 打开几秒钟，等待 iOS 重新获取真实 GPS 位置。"
+          }
+        }
+      }
+    },
+    "Kilometres (km/h)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公里（km/h）"
+          }
+        }
+      }
+    },
+    "Latitude": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "纬度"
+          }
+        }
+      }
+    },
+    "Latitude must be between -90 and 90, and longitude between -180 and 180.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "纬度必须在 -90 到 90 之间，经度必须在 -180 到 180 之间。"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "浅色"
+          }
+        }
+      }
+    },
+    "Loads this route for preview": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载此路线以预览"
+          }
+        }
+      }
+    },
+    "Location Compatibility": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置兼容性"
+          }
+        }
+      }
+    },
+    "Location access lets GeoPilot simulate your position and keep the session alive while the app is in the background.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置访问权限可让 GeoPilot 模拟你的位置，并在 App 位于后台时保持会话运行。"
+          }
+        }
+      }
+    },
+    "Longitude": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "经度"
+          }
+        }
+      }
+    },
+    "Mainland China Correction": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中国大陆坐标修正"
+          }
+        }
+      }
+    },
+    "Miles (mph)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英里（mph）"
+          }
+        }
+      }
+    },
+    "Mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模式"
+          }
+        }
+      }
+    },
+    "More tools": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更多工具"
+          }
+        }
+      }
+    },
+    "Moving at %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移动中，速度 %@"
+          }
+        }
+      }
+    },
+    "Name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
+          }
+        }
+      }
+    },
+    "Needs attention": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要检查"
+          }
+        }
+      }
+    },
+    "No events recorded yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无事件记录。"
+          }
+        }
+      }
+    },
+    "No favourites saved yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未保存收藏。"
+          }
+        }
+      }
+    },
+    "No recent simulated locations.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无最近模拟的位置。"
+          }
+        }
+      }
+    },
+    "No route preview. Import a GPX route, draw one on the map, or choose an Apple Maps route first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无路线预览。请先导入 GPX 路线、在地图上绘制路线，或选择 Apple 地图路线。"
+          }
+        }
+      }
+    },
+    "No route, track, or waypoint coordinates were found in the GPX file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPX 文件中未找到路线、轨迹或航点坐标。"
+          }
+        }
+      }
+    },
+    "No saved routes yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未保存路线。"
+          }
+        }
+      }
+    },
+    "No services discovered yet. Connect the built-in tunnel, make sure this iPhone is unlocked, and tap Refresh.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未发现 _remotepairing._tcp 服务。请连接内置隧道、确保此 iPhone 已解锁，然后轻点刷新。"
+          }
+        }
+      }
+    },
+    "Not Configured": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未配置"
+          }
+        }
+      }
+    },
+    "Not Connected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接"
+          }
+        }
+      }
+    },
+    "Not now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以后再说"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        }
+      }
+    },
+    "Off (Raw Coordinates)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭（原始坐标）"
+          }
+        }
+      }
+    },
+    "Open Device": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设备"
+          }
+        }
+      }
+    },
+    "Open Device Setup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设备配置"
+          }
+        }
+      }
+    },
+    "Open GeoPilot": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 GeoPilot"
+          }
+        }
+      }
+    },
+    "Open GeoPilot and ask to restore the real location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 GeoPilot 并请求恢复真实位置。"
+          }
+        }
+      }
+    },
+    "Open GeoPilot to its Device setup screen.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 GeoPilot 的设备配置页面。"
+          }
+        }
+      }
+    },
+    "Open GeoPilot with a fixed location selected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 GeoPilot 并选中一个固定位置。"
+          }
+        }
+      }
+    },
+    "Open GeoPilot's saved route library.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开 GeoPilot 的已保存路线库。"
+          }
+        }
+      }
+    },
+    "Open Saved Routes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开已保存路线"
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        }
+      }
+    },
+    "Opens the system share panel. Nothing is sent automatically.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开系统共享面板，不会自动发送任何内容。"
+          }
+        }
+      }
+    },
+    "Optional label for the location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可选的该地点名称。"
+          }
+        }
+      }
+    },
+    "Pair GeoPilot with this iPhone to enable location simulation. Turn on Developer Mode first: Settings → Privacy & Security → Developer Mode.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先将此 iPhone 与 GeoPilot 配对以启用位置模拟。请先打开开发者模式：设置 → 隐私与安全性 → 开发者模式。"
+          }
+        }
+      }
+    },
+    "Pair This iPhone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对此 iPhone"
+          }
+        }
+      }
+    },
+    "Pair once using Developer Mode. Keep Local Network access allowed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用开发者模式配对一次，并允许访问本地网络。"
+          }
+        }
+      }
+    },
+    "Pair this iPhone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对此 iPhone"
+          }
+        }
+      }
+    },
+    "Pair this iPhone, connect the built-in tunnel, and find your device before simulating.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始模拟前，请先配对此 iPhone、连接内置隧道并查找设备。"
+          }
+        }
+      }
+    },
+    "Paired %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配对于 %@"
+          }
+        }
+      }
+    },
+    "Paired with %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已与 %@ 配对"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停"
+          }
+        }
+      }
+    },
+    "Place": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "地点"
+          }
+        }
+      }
+    },
+    "Port (e.g. 49152)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "端口（例如 49152）"
+          }
+        }
+      }
+    },
+    "Preview %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "预览 %@"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐私"
+          }
+        }
+      }
+    },
+    "Protocol Core": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "协议核心"
+          }
+        }
+      }
+    },
+    "Ready": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就绪"
+          }
+        }
+      }
+    },
+    "Ready to simulate": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以开始模拟"
+          }
+        }
+      }
+    },
+    "Recent History": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近历史"
+          }
+        }
+      }
+    },
+    "Recent logs · newest first": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近日志 · 最新在前"
+          }
+        }
+      }
+    },
+    "Reconnecting...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在重新连接…"
+          }
+        }
+      }
+    },
+    "Refresh Device Discovery": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新设备发现"
+          }
+        }
+      }
+    },
+    "Refresh Discovery": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新发现"
+          }
+        }
+      }
+    },
+    "Remove Pairing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除配对"
+          }
+        }
+      }
+    },
+    "Remove from favorites": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从收藏中移除"
+          }
+        }
+      }
+    },
+    "Replace": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替换"
+          }
+        }
+      }
+    },
+    "Replace Saved Data?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "替换已保存的数据？"
+          }
+        }
+      }
+    },
+    "Restored %lld favorite(s), %lld history item(s), and %lld saved route(s).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复收藏 %1$lld 个、历史 %2$lld 条、已保存路线 %3$lld 条。"
+          }
+        }
+      }
+    },
+    "Restoring Real Location...": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在恢复真实位置…"
+          }
+        }
+      }
+    },
+    "Restoring real location…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在恢复真实位置…"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        }
+      }
+    },
+    "Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路线"
+          }
+        }
+      }
+    },
+    "Route mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路线模式"
+          }
+        }
+      }
+    },
+    "Route name": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路线名称"
+          }
+        }
+      }
+    },
+    "Route paused · simulating": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路线已暂停 · 模拟中"
+          }
+        }
+      }
+    },
+    "Route point %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路线点 %lld"
+          }
+        }
+      }
+    },
+    "Run Health Check": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行健康检查"
+          }
+        }
+      }
+    },
+    "Save Current Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存当前路线"
+          }
+        }
+      }
+    },
+    "Save Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存路线"
+          }
+        }
+      }
+    },
+    "Saved %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存于 %@"
+          }
+        }
+      }
+    },
+    "Saved Places": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存地点"
+          }
+        }
+      }
+    },
+    "Saved Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存路线"
+          }
+        }
+      }
+    },
+    "Saved Routes": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已保存路线"
+          }
+        }
+      }
+    },
+    "Search place or coordinates": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索地点或坐标"
+          }
+        }
+      }
+    },
+    "Search place or lat, lon": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索地点或纬度, 经度"
+          }
+        }
+      }
+    },
+    "Selected Place": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选地点"
+          }
+        }
+      }
+    },
+    "Set GeoPilot Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置 GeoPilot 位置"
+          }
+        }
+      }
+    },
+    "Set up GeoPilot": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置 GeoPilot"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        }
+      }
+    },
+    "Setup": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置"
+          }
+        }
+      }
+    },
+    "Setup needed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要配置"
+          }
+        }
+      }
+    },
+    "Shortcut Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷指令位置"
+          }
+        }
+      }
+    },
+    "Simulate your iPhone's location for development and testing — entirely on this device.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在本机上模拟 iPhone 的位置，用于开发和测试。"
+          }
+        }
+      }
+    },
+    "Simulating · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模拟中 · %1$@"
+          }
+        }
+      }
+    },
+    "Simulating · Fixed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模拟中 · 固定位置"
+          }
+        }
+      }
+    },
+    "Simulating · Joystick": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模拟中 · 摇杆"
+          }
+        }
+      }
+    },
+    "Speed: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "速度：%@"
+          }
+        }
+      }
+    },
+    "Start %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始 %@"
+          }
+        }
+      }
+    },
+    "Start Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始位置模拟"
+          }
+        }
+      }
+    },
+    "Stop & Restore Real Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止并恢复真实位置"
+          }
+        }
+      }
+    },
+    "Stop GeoPilot Simulation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止 GeoPilot 模拟"
+          }
+        }
+      }
+    },
+    "Stop Location Simulation?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止位置模拟？"
+          }
+        }
+      }
+    },
+    "Stop the active route before drawing a new one.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "绘制新路线前，请先停止当前路线。"
+          }
+        }
+      }
+    },
+    "Stop the active route before importing another GPX file.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入其他 GPX 文件前，请先停止当前路线。"
+          }
+        }
+      }
+    },
+    "Stop the active route before loading another saved route.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载其他已保存路线前，请先停止当前路线。"
+          }
+        }
+      }
+    },
+    "Stop the active route or close the joystick before loading another saved route.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加载其他已保存路线前，请先停止当前路线或关闭摇杆。"
+          }
+        }
+      }
+    },
+    "Stopped waiting for the local tunnel to connect.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已停止等待本地隧道连接。"
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
+          }
+        }
+      }
+    },
+    "System follows your iPhone's light or dark appearance. The map, controls, and sheets adapt automatically.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“系统”会跟随 iPhone 的浅色或深色外观，地图、控件和面板会自动调整。"
+          }
+        }
+      }
+    },
+    "Tap a route to preview it. Swipe left to delete. Stop the active route or close the joystick before loading another route.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点路线以预览，向左轻扫可删除。加载其他路线前，请先停止当前路线或关闭摇杆。"
+          }
+        }
+      }
+    },
+    "Target OS": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标系统"
+          }
+        }
+      }
+    },
+    "The GPX file is too large.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPX 文件过大。"
+          }
+        }
+      }
+    },
+    "The GPX route needs at least two points.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPX 路线至少需要两个点。"
+          }
+        }
+      }
+    },
+    "The backup file is too large.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "备份文件过大。"
+          }
+        }
+      }
+    },
+    "The built-in tunnel connects GeoPilot to this iPhone over a local loopback network (10.7.0.0/24). No remote service is involved.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置隧道通过本地回环网络（10.7.0.0/24）将 GeoPilot 连接到此 iPhone，不涉及任何远程服务。"
+          }
+        }
+      }
+    },
+    "The exported report contains app/device information, connection health, and the diagnostics log. Pairing keys, pairing XML, and other pairing secrets are excluded. Logs may still contain location coordinates and device names.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出的报告包含 App/设备信息、连接健康状况和诊断日志。配对密钥、配对 XML 及其他配对秘密信息不会包含在内。日志仍可能包含位置坐标和设备名称。"
+          }
+        }
+      }
+    },
+    "The exported report includes app version, device information, health results, and recent logs. It never includes pairing records or keys. Logs may contain coordinates and the device name.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出的报告包含 App 版本、设备信息、健康检查结果和最近的日志，绝不包含配对记录或密钥。日志可能包含坐标和设备名称。"
+          }
+        }
+      }
+    },
+    "The selected file is not a valid GeoPilot backup.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选文件不是有效的 GeoPilot 备份。"
+          }
+        }
+      }
+    },
+    "The shortcut location is outside the valid coordinate range.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快捷指令位置超出有效坐标范围。"
+          }
+        }
+      }
+    },
+    "Theme": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主题"
+          }
+        }
+      }
+    },
+    "This iPhone": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 iPhone"
+          }
+        }
+      }
+    },
+    "This replaces favorites (%lld), history (%lld), saved routes (%lld), and settings. Pairing and tunnel setup are unchanged.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这会替换收藏（%1$lld）、历史（%2$lld）、已保存路线（%3$lld）和设置。配对和隧道设置保持不变。"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销"
+          }
+        }
+      }
+    },
+    "Units & Map": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "单位与地图"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知"
+          }
+        }
+      }
+    },
+    "Update Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新位置"
+          }
+        }
+      }
+    },
+    "Use GeoPilot on a device you own and control. Location simulation affects every app on this iPhone — restore your real location when you finish testing.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在你自己拥有并控制的设备上使用 GeoPilot。位置模拟会影响此 iPhone 上的所有 App——测试结束后请恢复真实位置。"
+          }
+        }
+      }
+    },
+    "Version": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本"
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
+          }
+        }
+      }
+    },
+    "Walking": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步行"
+          }
+        }
+      }
+    },
+    "backup.error.export": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出备份失败：%1$@"
+          }
+        }
+      }
+    },
+    "backup.error.import": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入备份失败：%1$@"
+          }
+        }
+      }
+    },
+    "backup.restore.confirmation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这会替换收藏（%1$lld）、历史（%2$lld）、已保存路线（%3$lld）和设置。配对和隧道设置保持不变。"
+          }
+        }
+      }
+    },
+    "backup.restore.success": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已恢复收藏 %1$lld 个、历史 %2$lld 条、已保存路线 %3$lld 条。"
+          }
+        }
+      }
+    },
+    "diagnostics.export.failed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出诊断失败：%1$@"
+          }
+        }
+      }
+    },
+    "error.backup.unsupportedSchema": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本的 GeoPilot 不支持备份架构版本 %lld。"
+          }
+        }
+      }
+    },
+    "error.gpx.invalidXML": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GPX 文件不是有效的 XML：%1$@"
+          }
+        }
+      }
+    },
+    "error.invalidJSON": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法解析来自 GeoPilotCore 的响应。"
+          }
+        }
+      }
+    },
+    "error.noDevice": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到 _remotepairing._tcp 服务。请确保内置本地隧道已连接，然后尝试“刷新发现”。"
+          }
+        }
+      }
+    },
+    "error.notPaired": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此 iPhone 尚未配对。请先打开“设备”。"
+          }
+        }
+      }
+    },
+    "error.recovery.failed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动恢复失败：%1$@"
+          }
+        }
+      }
+    },
+    "error.restore.deadSession": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置会话在 GeoPilot 确认恢复真实位置前已结束。依赖定位前，请先在“地图”中确认你的位置。"
+          }
+        }
+      }
+    },
+    "error.restore.failed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复真实位置失败：%1$@"
+          }
+        }
+      }
+    },
+    "error.route.tooManyPoints": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此路线点数过多，无法保存（最多 %lld 个）。"
+          }
+        }
+      }
+    },
+    "error.tunnel.notConnected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置本地隧道未连接。"
+          }
+        }
+      }
+    },
+    "health.background.disabled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后台位置更新未启用。"
+          }
+        }
+      }
+    },
+    "health.background.enabled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后台位置更新已启用；iOS 可能会显示位置指示器。"
+          }
+        }
+      }
+    },
+    "health.background.notRequired": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置模拟未运行时无需后台保活。"
+          }
+        }
+      }
+    },
+    "health.background.permissionMissing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少位置权限或权限被拒绝，App 可能在后台被挂起。"
+          }
+        }
+      }
+    },
+    "health.background.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "后台保活"
+          }
+        }
+      }
+    },
+    "health.discovery.manual": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已启用手动端点 %1$@:%2$@；已发现 %3$@ 个服务。"
+          }
+        }
+      }
+    },
+    "health.discovery.none": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未发现 _remotepairing._tcp 服务。请连接内置隧道并刷新发现。"
+          }
+        }
+      }
+    },
+    "health.discovery.service": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已发现 %1$@ 个服务；%2$@ 位于 %3$@:%4$@。"
+          }
+        }
+      }
+    },
+    "health.discovery.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备发现"
+          }
+        }
+      }
+    },
+    "health.lastError.none": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前没有错误。"
+          }
+        }
+      }
+    },
+    "health.lastError.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近错误"
+          }
+        }
+      }
+    },
+    "health.location.authorized": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已授权；可用于显示真实位置和后台保活。"
+          }
+        }
+      }
+    },
+    "health.location.denied": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拒绝或受限。无法居中地图，也无法后台保活。"
+          }
+        }
+      }
+    },
+    "health.location.notDetermined": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未请求授权。请允许位置访问，以便居中地图并支持后台保活。"
+          }
+        }
+      }
+    },
+    "health.location.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置权限"
+          }
+        }
+      }
+    },
+    "health.location.unknown": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知授权状态。"
+          }
+        }
+      }
+    },
+    "health.pairing.paired": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已与 %1$@ 配对（保存于 %2$@）。"
+          }
+        }
+      }
+    },
+    "health.pairing.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本机配对"
+          }
+        }
+      }
+    },
+    "health.pairing.unpaired": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未配对。打开“设备”配对此 iPhone。"
+          }
+        }
+      }
+    },
+    "health.session.connected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接 LocationSimulation 会话。"
+          }
+        }
+      }
+    },
+    "health.session.lost": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模拟正在运行，但原生会话已断开。将自动重试恢复。"
+          }
+        }
+      }
+    },
+    "health.session.none": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有活动的 DVT 会话。"
+          }
+        }
+      }
+    },
+    "health.session.stale": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仍残留旧会话，将在下次连接时替换。"
+          }
+        }
+      }
+    },
+    "health.session.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DVT 会话"
+          }
+        }
+      }
+    },
+    "health.simulation.active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@，坐标 %2$@。"
+          }
+        }
+      }
+    },
+    "health.simulation.inactive": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置模拟未运行。"
+          }
+        }
+      }
+    },
+    "health.simulation.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "位置模拟"
+          }
+        }
+      }
+    },
+    "health.tunnel.connected": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接（10.7.0.1）。"
+          }
+        }
+      }
+    },
+    "health.tunnel.title": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置本地隧道"
+          }
+        }
+      }
+    },
+    "pairing.advertising": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在通过 Bonjour 广播 GeoPilot。打开“设置”→“隐私与安全性”→“开发者模式”→“Pair with GeoPilot”进行配对。"
+          }
+        }
+      }
+    },
+    "pairing.enterCode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 iOS 设置中输入此 6 位配对码："
+          }
+        }
+      }
+    },
+    "pairing.keychainFailed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法将配对信息保存到钥匙串：%1$@"
+          }
+        }
+      }
+    },
+    "pairing.paired": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已与 %1$@ 配对！"
+          }
+        }
+      }
+    },
+    "pairing.removed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已移除配对。"
+          }
+        }
+      }
+    },
+    "search.failed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索失败：%1$@"
+          }
+        }
+      }
+    },
+    "session.error": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错误：%1$@"
+          }
+        }
+      }
+    },
+    "session.route.active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@进行中"
+          }
+        }
+      }
+    },
+    "session.route.paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@已暂停"
+          }
+        }
+      }
+    },
+    "status.connecting.session": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在连接 %1$@:%2$@…"
+          }
+        }
+      }
+    },
+    "status.connecting.tunnel": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在启动内置本地隧道…"
+          }
+        }
+      }
+    },
+    "status.simulating.mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "模拟中 · %1$@"
+          }
+        }
+      }
+    },
+    "tunnel.timeout": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待本地隧道连接超时（状态：%1$@）。"
+          }
+        }
+      }
+    },
+    "unknown date": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知日期"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.3"
+}

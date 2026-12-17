@@ -8,10 +8,10 @@ enum ConnectionHealthLevel: String, Equatable, Sendable {
 
     var title: String {
         switch self {
-        case .ok: return "OK"
-        case .info: return "Idle"
-        case .warning: return "Needs attention"
-        case .error: return "Error"
+        case .ok: return String(localized: "Healthy")
+        case .info: return String(localized: "Idle")
+        case .warning: return String(localized: "Needs attention")
+        case .error: return String(localized: "Error")
         }
     }
 

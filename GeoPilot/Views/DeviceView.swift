@@ -9,9 +9,9 @@ enum DeviceTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .setup: return "Setup"
-        case .health: return "Health"
-        case .diagnostics: return "Diagnostics"
+        case .setup: return String(localized: "Setup")
+        case .health: return String(localized: "Health")
+        case .diagnostics: return String(localized: "Diagnostics")
         }
     }
 }

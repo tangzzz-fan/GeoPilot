@@ -84,13 +84,16 @@ enum RouteLibraryError: LocalizedError, Equatable {
     var errorDescription: String? {
         switch self {
         case .notEnoughPoints:
-            return "A saved route needs at least two points."
+            return String(localized: "A saved route needs at least two points.")
         case .tooManyPoints(let maximum):
-            return "This route has too many points to save (maximum \(maximum))."
+            return String(
+                localized: "error.route.tooManyPoints",
+                defaultValue: "This route has too many points to save (maximum \(maximum))."
+            )
         case .routeActive:
-            return "Stop the active route before loading another saved route."
+            return String(localized: "Stop the active route before loading another saved route.")
         case .movementActive:
-            return "Close the joystick before loading a saved route."
+            return String(localized: "Close the joystick before loading a saved route.")
         }
     }
 }

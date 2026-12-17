@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "GeoPilot 使用本地网络及其内置回环隧道，与处于开发者模式的此 iPhone 配对并发送模拟位置。";
+"NSLocationWhenInUseUsageDescription" = "GeoPilot 在未模拟时使用你的位置居中地图，并在后台保持 App 与模拟会话运行。";
+"GPS Exchange Format" = "GPS 交换格式";

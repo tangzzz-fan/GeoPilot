@@ -18,7 +18,7 @@ struct DeviceSetupView: View {
                         Image(systemName: "checkmark.seal.fill")
                             .foregroundStyle(.green)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Paired with \(identity.pairedDeviceName ?? "This iPhone")")
+                            Text("Paired with \(identity.pairedDeviceName ?? String(localized: "This iPhone"))")
                                 .font(.headline)
                             if let date = identity.pairedAt {
                                 Text("Paired \(date.formatted(date: .abbreviated, time: .shortened))")
@@ -185,7 +185,7 @@ struct DeviceSetupView: View {
         return !host.isEmpty && port != nil
     }
 
-    private func stepHeader(number: Int, title: String, isComplete: Bool) -> some View {
+    private func stepHeader(number: Int, title: LocalizedStringKey, isComplete: Bool) -> some View {
         HStack(spacing: 8) {
             ZStack {
                 Circle()

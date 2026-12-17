@@ -8,7 +8,11 @@ enum GeoPilotBridgeError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .nativeError(let msg): return msg
-        case .invalidJSON: return "Failed to decode response from GeoPilotCore."
+        case .invalidJSON:
+            return String(
+                localized: "error.invalidJSON",
+                defaultValue: "Failed to decode response from GeoPilotCore."
+            )
         }
     }
 }
@@ -116,7 +120,9 @@ final class GeoPilotPairingListenerHandle {
         }
 
         guard let handle else {
-            throw GeoPilotBridgeError.nativeError("Failed to start pairable listener.")
+            throw GeoPilotBridgeError.nativeError(
+                String(localized: "Failed to start pairable listener.")
+            )
         }
         self.raw = handle
     }
@@ -228,7 +234,9 @@ final class GeoPilotSessionHandle: LocationSession, @unchecked Sendable {
                     throw GeoPilotBridgeError.nativeError(msg)
                 }
                 if !ok {
-                    throw GeoPilotBridgeError.nativeError("Failed to set simulated location.")
+                    throw GeoPilotBridgeError.nativeError(
+                        String(localized: "Failed to set simulated location.")
+                    )
                 }
             }
         }.value
@@ -245,7 +253,9 @@ final class GeoPilotSessionHandle: LocationSession, @unchecked Sendable {
                     throw GeoPilotBridgeError.nativeError(msg)
                 }
                 if !ok {
-                    throw GeoPilotBridgeError.nativeError("Failed to clear simulated location.")
+                    throw GeoPilotBridgeError.nativeError(
+                        String(localized: "Failed to clear simulated location.")
+                    )
                 }
             }
         }.value
@@ -289,7 +299,9 @@ enum GeoPilotBridge {
             throw GeoPilotBridgeError.nativeError(msg)
         }
         guard let jsonPtr else {
-            throw GeoPilotBridgeError.nativeError("Failed to generate pairing identity.")
+            throw GeoPilotBridgeError.nativeError(
+                String(localized: "Failed to generate pairing identity.")
+            )
         }
         defer { gp_free_string(jsonPtr) }
         let jsonString = String(cString: jsonPtr)
@@ -318,7 +330,9 @@ enum GeoPilotBridge {
             throw GeoPilotBridgeError.nativeError(msg)
         }
         guard let jsonPtr else {
-            throw GeoPilotBridgeError.nativeError("Failed to generate TXT records.")
+            throw GeoPilotBridgeError.nativeError(
+                String(localized: "Failed to generate TXT records.")
+            )
         }
         defer { gp_free_string(jsonPtr) }
         let jsonString = String(cString: jsonPtr)

@@ -11,9 +11,9 @@ enum MovementMode: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .walking: return "Walking"
-        case .cycling: return "Cycling"
-        case .driving: return "Driving"
+        case .walking: return String(localized: "Walking")
+        case .cycling: return String(localized: "Cycling")
+        case .driving: return String(localized: "Driving")
         }
     }
 
@@ -60,9 +60,9 @@ enum CoordinateCorrectionMode: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .automatic: return "Automatic (Mainland China)"
-        case .off: return "Off (Raw Coordinates)"
-        case .forceGCJ02ToWGS84: return "Force GCJ-02 -> WGS-84"
+        case .automatic: return String(localized: "Automatic (Mainland China)")
+        case .off: return String(localized: "Off (Raw Coordinates)")
+        case .forceGCJ02ToWGS84: return String(localized: "Force GCJ-02 -> WGS-84")
         }
     }
 }
@@ -75,8 +75,8 @@ enum UnitSystem: String, CaseIterable, Identifiable, Codable {
 
     var title: String {
         switch self {
-        case .metric: return "Kilometres (km/h)"
-        case .imperial: return "Miles (mph)"
+        case .metric: return String(localized: "Kilometres (km/h)")
+        case .imperial: return String(localized: "Miles (mph)")
         }
     }
 
@@ -153,14 +153,24 @@ enum SessionStatus: Equatable {
 
     var shortLabel: String {
         switch self {
-        case .disconnected: return "Not Connected"
+        case .disconnected: return String(localized: "Not Connected")
         case .connecting(let msg): return msg
-        case .connectedFixed: return "Fixed Location Active"
-        case .connectedJoystick: return "Joystick Active"
+        case .connectedFixed: return String(localized: "Fixed Location Active")
+        case .connectedJoystick: return String(localized: "Joystick Active")
         case .connectedRoute(_, let mode, let paused):
-            return paused ? "\(mode.title) Paused" : "\(mode.title) Active"
-        case .restoring: return "Restoring Real Location..."
-        case .error(let msg): return "Error: \(msg)"
+            if paused {
+                return String(
+                    localized: "session.route.paused",
+                    defaultValue: "\(mode.title) Paused"
+                )
+            }
+            return String(
+                localized: "session.route.active",
+                defaultValue: "\(mode.title) Active"
+            )
+        case .restoring: return String(localized: "Restoring Real Location...")
+        case .error(let msg):
+            return String(localized: "session.error", defaultValue: "Error: \(msg)")
         }
     }
 

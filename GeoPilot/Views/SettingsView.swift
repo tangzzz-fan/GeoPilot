@@ -134,7 +134,10 @@ struct SettingsView: View {
 
     private var restoreConfirmationMessage: String {
         guard let pendingBackup else { return "" }
-        return "This replaces favorites (\(pendingBackup.favorites.count)), history (\(pendingBackup.history.count)), saved routes (\(pendingBackup.savedRoutes.count)), and settings. Pairing and tunnel setup are unchanged."
+        return String(
+            localized: "backup.restore.confirmation",
+            defaultValue: "This replaces favorites (\(pendingBackup.favorites.count)), history (\(pendingBackup.history.count)), saved routes (\(pendingBackup.savedRoutes.count)), and settings. Pairing and tunnel setup are unchanged."
+        )
     }
 
     private func exportBackup() {
@@ -143,14 +146,24 @@ struct SettingsView: View {
             backupShareURL = try AppBackupCodec.writeTemporaryFile(backup)
             showBackupShare = true
         } catch {
-            showBackupError("Failed to export backup: \(error.localizedDescription)")
+            showBackupError(
+                String(
+                    localized: "backup.error.export",
+                    defaultValue: "Failed to export backup: \(error.localizedDescription)"
+                )
+            )
         }
     }
 
     private func handleBackupImport(_ result: Result<[URL], Error>) {
         switch result {
         case .failure(let error):
-            showBackupError("Failed to import backup: \(error.localizedDescription)")
+            showBackupError(
+                String(
+                    localized: "backup.error.import",
+                    defaultValue: "Failed to import backup: \(error.localizedDescription)"
+                )
+            )
         case .success(let urls):
             guard let url = urls.first else { return }
             let accessing = url.startAccessingSecurityScopedResource()
@@ -177,7 +190,10 @@ struct SettingsView: View {
             appearanceRaw = pendingBackup.settings.appearance.rawValue
             self.pendingBackup = nil
             showBackupAlert = true
-            backupAlertMessage = "Restored \(pendingBackup.favorites.count) favorite(s), \(pendingBackup.history.count) history item(s), and \(pendingBackup.savedRoutes.count) saved route(s)."
+            backupAlertMessage = String(
+                localized: "backup.restore.success",
+                defaultValue: "Restored \(pendingBackup.favorites.count) favorite(s), \(pendingBackup.history.count) history item(s), and \(pendingBackup.savedRoutes.count) saved route(s)."
+            )
         } catch {
             self.pendingBackup = nil
             showBackupError(error.localizedDescription)

@@ -1,0 +1,3 @@
+"NSLocalNetworkUsageDescription" = "GeoPilot uses the local network and its built-in loopback tunnel to pair with this iPhone in Developer Mode and send simulated locations.";
+"NSLocationWhenInUseUsageDescription" = "GeoPilot uses your location to center the map on your real position when simulation is not active, and to keep the app and the active simulation session running while in the background.";
+"GPS Exchange Format" = "GPS Exchange Format";
