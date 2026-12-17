@@ -102,6 +102,7 @@
 | UI-03 | P1 | Liquid Glass 功能层与系统偏好 | 在 iOS 27 真机分别用浅色/深色、Reduce Transparency、Increase Contrast 打开主地图，检查搜索、状态、工具按钮、Context Deck、摇杆和 Stop & Restore | 功能层使用原生液态玻璃且有清晰的边缘与层次；内容列表/表单不使用玻璃；Reduce Transparency 回退为不透明；Increase Contrast 增强填充/描边；Stop 始终可见 | 待测 | |
 | UI-04 | P2 | 首次使用引导 | 清除 App 数据后首次启动，检查三步说明，分别点 **Open Device** 和 **Not now** | 引导最多一屏且可滚动；Open Device 关闭引导并打开 Device 的 Setup 分页；Not now 关闭引导且之后不再自动弹出；位置与安全说明完整 | 待测 | |
 | UI-05 | P2 | Device 分页与 Tools 菜单 | 从顶部状态胶囊打开 Device，切换 Setup / Health / Diagnostics；展开顶部 **Tools** 菜单和 Advanced · manual endpoint | 三个分页正常加载；Diagnostics 日志最新优先且可导出；Tools 菜单包含 Draw Route、Saved Routes、Saved Places、Import GPX Route、Export Current Route、Settings；无回归 | 待测 | |
+| UI-06 | P3 | App Icon | 在真机主屏幕确认 GeoPilot 图标；打开 Device 外的首次引导查看 AppMark | 主屏幕图标清晰、无透明边或异常裁切；引导页图标与 App Icon 一致；如系统支持深色/着色图标则检查变体 | 待测 | |
 
 ### G. 连接健康与诊断导出
 

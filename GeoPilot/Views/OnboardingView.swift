@@ -46,16 +46,13 @@ struct OnboardingView: View {
 
     private var header: some View {
         HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color.accentColor)
-                Image(systemName: "location.north.fill")
-                    .font(.title2.weight(.semibold))
-                    .foregroundStyle(.white)
-                    .rotationEffect(.degrees(45))
-            }
-            .frame(width: 56, height: 56)
-            .accessibilityHidden(true)
+            Image("AppMark")
+                .resizable()
+                .interpolation(.high)
+                .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .shadow(color: .black.opacity(0.16), radius: 8, y: 3)
+                .frame(width: 56, height: 56)
+                .accessibilityHidden(true)
 
             VStack(alignment: .leading, spacing: 3) {
                 Text("GeoPilot")

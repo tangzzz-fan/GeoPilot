@@ -29,12 +29,13 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - iOS 27 Liquid Glass 主界面功能层：搜索、状态、地图工具按钮、Context Deck、摇杆与 Stop & Restore 使用原生 `glassEffect`、`GlassEffectContainer` 和 `glassProminent`；系统 Reduce Transparency / Increase Contrast 自动生效
 - UI/UX 结构改造：首次使用引导；Device 的 Setup / Health / Diagnostics 分页；顶部 Tools 菜单收纳 Saved Places、GPX 和 Settings；就绪/错误/恢复中 Context Deck 状态
 - 手动路线与路线库：在顶部 Tools → Draw Route 点选地图添加点位，支持撤销、清空、命名和模式选择；Saved Routes 可保存当前 Apple Maps / GPX 路线预览、加载已保存路线，路线库数据跨启动持久化
+- App Icon：自定义蓝底导航箭头图标，包含浅色、深色和着色（tinted）变体，并提供首次引导使用的 AppMark 资产
 
 尚未实现（后续计划）：
 
 - CI（例如用 GitHub Actions 自动运行测试）
 - 主题、多语言、无障碍与 RTL 完善
-- App Icon、Shortcuts、备份与恢复
+- Shortcuts、备份与恢复
 
 **UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**Liquid Glass 主界面与 Device / Onboarding / Tools / Context Deck 结构改造已实装**。
 
@@ -113,6 +114,8 @@ xcodebuild test \
 | `GeoPilot/Core/GPXRoute.swift` | GPX 路线解析、导出与临时文件生成 |
 | `GeoPilot/Models/SavedRoute.swift` | 持久化路线模型与路线库错误类型 |
 | `GeoPilot/Views/RouteLibraryView.swift` | 当前路线保存、路线库加载与删除 |
+| `GeoPilot/Assets.xcassets/` | App Icon（浅色/深色/着色）与首次引导使用的 AppMark |
+| `scripts/generate_app_icon.py` | App Icon 生成脚本（需要 Pillow） |
 | `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |
 | `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、路线库、健康与诊断 |
 | `design/geopilot-ui-ux/` | OpenDesign 生成的 UI/UX 交互原型与设计源文件（HTML/CSS/JS） |
