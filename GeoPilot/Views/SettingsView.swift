@@ -3,11 +3,24 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(LocationEngine.self) private var engine
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("geopilot.appearance.v1") private var appearanceRaw = AppAppearance.system.rawValue
 
     var body: some View {
         @Bindable var bindableEngine = engine
         NavigationStack {
             Form {
+                Section {
+                    Picker("Theme", selection: $appearanceRaw) {
+                        ForEach(AppAppearance.allCases) { appearance in
+                            Text(appearance.title).tag(appearance.rawValue)
+                        }
+                    }
+                } header: {
+                    Text("Appearance")
+                } footer: {
+                    Text("System follows your iPhone's light or dark appearance. The map, controls, and sheets adapt automatically.")
+                }
+
                 Section("Units & Map") {
                     Picker("Distance & Speed", selection: $bindableEngine.unitSystem) {
                         ForEach(UnitSystem.allCases) { unit in

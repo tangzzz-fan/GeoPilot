@@ -2,6 +2,7 @@ import SwiftUI
 
 struct JoystickOverlayView: View {
     @Environment(LocationEngine.self) private var engine
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var knobOffset: CGSize = .zero
 
     private let outerRadius: CGFloat = 58
@@ -23,7 +24,10 @@ struct JoystickOverlayView: View {
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
+                .accessibilityLabel("Close joystick")
             }
 
             Picker("Mode", selection: $bindableEngine.joystickMode) {
@@ -76,14 +80,26 @@ struct JoystickOverlayView: View {
                             )
                         }
                         .onEnded { _ in
-                            withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
+                            if reduceMotion {
                                 knobOffset = .zero
+                            } else {
+                                withAnimation(.spring(response: 0.25, dampingFraction: 0.7)) {
+                                    knobOffset = .zero
+                                }
                             }
                             engine.updateJoystickVector(.zero)
                         }
                 )
             }
             .padding(.vertical, 4)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel("Joystick")
+            .accessibilityValue(
+                engine.joystickCurrentSpeedMPS > 0.01
+                    ? "Moving at \(engine.unitSystem.formatSpeed(mps: engine.joystickCurrentSpeedMPS))"
+                    : "Centered"
+            )
+            .accessibilityHint("Drag to move the simulated location. Release to stop.")
         }
         .padding(14)
         .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 18, style: .continuous))

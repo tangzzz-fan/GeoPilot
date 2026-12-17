@@ -6,6 +6,7 @@ import UniformTypeIdentifiers
 struct MainMapView: View {
     @Environment(LocationEngine.self) private var engine
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @AppStorage("geopilot.onboarding.completed.v1") private var onboardingCompleted = false
 
     @State private var cameraPosition: MapCameraPosition = .userLocation(fallback: .automatic)
@@ -115,15 +116,13 @@ struct MainMapView: View {
                let latitude = followed.latitude,
                let longitude = followed.longitude {
                 let coord = CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-                withAnimation(.easeInOut(duration: 0.2)) {
-                    cameraPosition = .region(
-                        MKCoordinateRegion(
-                            center: coord,
-                            latitudinalMeters: 600,
-                            longitudinalMeters: 600
-                        )
+                setCameraRegion(
+                    MKCoordinateRegion(
+                        center: coord,
+                        latitudinalMeters: 600,
+                        longitudinalMeters: 600
                     )
-                }
+                )
             }
         }
         .onChange(of: scenePhase) { _, phase in
@@ -225,6 +224,7 @@ struct MainMapView: View {
                             .textInputAutocapitalization(.never)
                             .autocorrectionDisabled()
                             .submitLabel(.search)
+                            .accessibilityLabel("Search place or coordinates")
                             .onSubmit {
                                 Task { await performSearch() }
                             }
@@ -236,10 +236,11 @@ struct MainMapView: View {
                                 Image(systemName: "xmark.circle.fill")
                                     .foregroundStyle(.secondary)
                             }
+                            .accessibilityLabel("Clear search")
                         }
                     }
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 10)
+                    .padding(.vertical, 12)
                     .glassEffect(
                         .regular.interactive(),
                         in: RoundedRectangle(cornerRadius: 14, style: .continuous)
@@ -292,7 +293,7 @@ struct MainMapView: View {
                     } label: {
                         Image(systemName: "ellipsis")
                             .font(.headline)
-                            .frame(width: 42, height: 42)
+                            .frame(width: 44, height: 44)
                     }
                     .glassEffect(.regular.interactive(), in: Circle())
                     .accessibilityLabel("More tools")
@@ -314,12 +315,15 @@ struct MainMapView: View {
                             Image(systemName: "chevron.right")
                                 .font(.caption2.weight(.semibold))
                                 .foregroundStyle(.secondary)
+                                .flipsForRightToLeftLayoutDirection(true)
                         }
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                     }
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: Capsule())
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
                     .accessibilityLabel("\(topStatusLabel). Open Device.")
 
                     Spacer()
@@ -340,6 +344,8 @@ struct MainMapView: View {
                     }
                     .buttonStyle(.plain)
                     .glassEffect(.regular.interactive(), in: Circle())
+                    .frame(width: 44, height: 44)
+                    .contentShape(Circle())
                     .accessibilityLabel("Joystick")
                     .disabled(isDrawingRoute)
                 }
@@ -698,13 +704,19 @@ struct MainMapView: View {
                 } label: {
                     Image(systemName: engine.isFavorite(place) ? "heart.fill" : "heart")
                         .foregroundStyle(engine.isFavorite(place) ? .pink : .secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
+                .accessibilityLabel(engine.isFavorite(place) ? "Remove from favorites" : "Add to favorites")
                 Button {
                     engine.selectedPlace = nil
                 } label: {
                     Image(systemName: "xmark.circle.fill")
                         .foregroundStyle(.secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
+                .accessibilityLabel("Clear selected place")
             }
 
             HStack(spacing: 8) {
@@ -764,7 +776,10 @@ struct MainMapView: View {
                     } label: {
                         Image(systemName: "xmark.circle.fill")
                             .foregroundStyle(.secondary)
+                            .frame(width: 44, height: 44)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityLabel("Close route preview")
                 }
             }
 
@@ -878,15 +893,23 @@ struct MainMapView: View {
     private func selectPlace(_ place: SavedPlace, recenter: Bool) {
         engine.selectedPlace = place
         if recenter {
-            withAnimation {
-                cameraPosition = .region(
-                    MKCoordinateRegion(
-                        center: place.coordinate,
-                        latitudinalMeters: 1500,
-                        longitudinalMeters: 1500
-                    )
+            setCameraRegion(
+                MKCoordinateRegion(
+                    center: place.coordinate,
+                    latitudinalMeters: 1500,
+                    longitudinalMeters: 1500
                 )
+            )
+        }
+    }
+
+    private func setCameraRegion(_ region: MKCoordinateRegion, animated: Bool = true) {
+        if animated, !reduceMotion {
+            withAnimation(.easeInOut(duration: 0.22)) {
+                cameraPosition = .region(region)
             }
+        } else {
+            cameraPosition = .region(region)
         }
     }
 
@@ -998,14 +1021,12 @@ struct MainMapView: View {
         )
         let latitudeDelta = min(180, max((maxLatitude - minLatitude) * 1.3, 0.002))
         let longitudeDelta = min(360, max((maxLongitude - minLongitude) * 1.3, 0.002))
-        withAnimation {
-            cameraPosition = .region(
-                MKCoordinateRegion(
-                    center: center,
-                    span: MKCoordinateSpan(latitudeDelta: latitudeDelta, longitudeDelta: longitudeDelta)
-                )
+        setCameraRegion(
+            MKCoordinateRegion(
+                center: center,
+                span: MKCoordinateSpan(latitudeDelta: latitudeDelta, longitudeDelta: longitudeDelta)
             )
-        }
+        )
     }
 }
 

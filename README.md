@@ -30,11 +30,12 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - UI/UX 结构改造：首次使用引导；Device 的 Setup / Health / Diagnostics 分页；顶部 Tools 菜单收纳 Saved Places、GPX 和 Settings；就绪/错误/恢复中 Context Deck 状态
 - 手动路线与路线库：在顶部 Tools → Draw Route 点选地图添加点位，支持撤销、清空、命名和模式选择；Saved Routes 可保存当前 Apple Maps / GPX 路线预览、加载已保存路线，路线库数据跨启动持久化
 - App Icon：自定义蓝底导航箭头图标，包含浅色、深色和着色（tinted）变体，并提供首次引导使用的 AppMark 资产
+- 外观与可访问性：Settings → Appearance → Theme 支持 System / Light / Dark；VoiceOver 标签与 44pt 关键点击区；地图/摇杆遵循 Reduce Motion；RTL 方向图标翻转；已在辅助功能大号字体下检查主界面
 
 尚未实现（后续计划）：
 
 - CI（例如用 GitHub Actions 自动运行测试）
-- 主题、多语言、无障碍与 RTL 完善
+- 多语言（本地化）
 - Shortcuts、备份与恢复
 
 **UI/UX 改版状态**：设计基线（[PRD](docs/prd.md)、[UI/UX 设计文档](docs/ui-ux.md)）与 OpenDesign 设计源文件（[design/geopilot-ui-ux](design/geopilot-ui-ux/README.md)，含 iOS 27 Liquid Glass 修订）已完成；**Liquid Glass 主界面与 Device / Onboarding / Tools / Context Deck 结构改造已实装**。

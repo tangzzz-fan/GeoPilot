@@ -382,6 +382,7 @@ Map（根）
 
 ### S13 · Settings
 
+- Appearance：Theme（System / Light / Dark）；默认跟随系统。
 - Units & Map：Distance & Speed、Follow Simulated Location。
 - 表单内容使用不透明系统分组背景；Sheet 顶部工具栏按钮使用系统玻璃。
 - Location Compatibility：Mainland China correction（Automatic / Off / Force GCJ-02 → WGS-84）及简短解释。

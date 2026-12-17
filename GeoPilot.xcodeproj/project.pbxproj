@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		030BCDE64753FF7EB1705535 /* RouteLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC3D6DEE7E1AC3C838BC70E4 /* RouteLibraryView.swift */; };
 		0450420E56E9EC617E8AB675 /* MainMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE0C81B8977C68177BC083A /* MainMapView.swift */; };
+		171979FD5DB476229ADAACBF /* AppAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18C8CB7076FF72B01CC12C6C /* AppAppearance.swift */; };
 		1ABEF82E7076C329F392C978 /* RouteProgressTrackerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3281A11607422A0888849D9F /* RouteProgressTrackerTests.swift */; };
 		1D0BEB13066724E1B13CA3CD /* DiagnosticsExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A4CEACE098F99B2A0E0C0E5 /* DiagnosticsExporter.swift */; };
 		1F68D97D000F3CFE78064DAF /* RouteLibraryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 003C088D2448A542119FD20E /* RouteLibraryTests.swift */; };
@@ -83,6 +84,7 @@
 		0AB72DD728E423C6210300A5 /* DeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceView.swift; sourceTree = "<group>"; };
 		10B8F942E644F6D5FA299A62 /* LocationEngineStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationEngineStateTests.swift; sourceTree = "<group>"; };
 		11A1FE6C206D4C1BF296EF98 /* GPXRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPXRoute.swift; sourceTree = "<group>"; };
+		18C8CB7076FF72B01CC12C6C /* AppAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAppearance.swift; sourceTree = "<group>"; };
 		1950FA639E4CA06B066A485D /* SavedRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedRoute.swift; sourceTree = "<group>"; };
 		22DB314A9E2FE39D6CD1C4E1 /* ActivityShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityShareSheet.swift; sourceTree = "<group>"; };
 		2469E5E6339B7C856A588DEE /* BonjourPairingHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourPairingHost.swift; sourceTree = "<group>"; };
@@ -152,6 +154,7 @@
 		22B852B6EA334255EAB0AF4A /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				18C8CB7076FF72B01CC12C6C /* AppAppearance.swift */,
 				825021CC3F6F6C48620E397B /* ConnectionHealth.swift */,
 				7FBB4CA903FADD375F2363DA /* GeoModels.swift */,
 				1950FA639E4CA06B066A485D /* SavedRoute.swift */,
@@ -360,6 +363,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BF4C3EF1EA4645BC72652408 /* ActivityShareSheet.swift in Sources */,
+				171979FD5DB476229ADAACBF /* AppAppearance.swift in Sources */,
 				C1A5DAA5B522C9CCCB434D31 /* BonjourDeviceDiscovery.swift in Sources */,
 				D19F9B7717CF1ED4A3222668 /* BonjourPairingHost.swift in Sources */,
 				D7E1FFD70FF2DA9E94E738FC /* ConnectionHealth.swift in Sources */,

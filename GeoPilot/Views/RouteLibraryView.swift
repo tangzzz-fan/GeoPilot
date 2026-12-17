@@ -86,9 +86,11 @@ struct RouteLibraryView: View {
                                     Image(systemName: "chevron.right")
                                         .font(.caption.weight(.semibold))
                                         .foregroundStyle(.tertiary)
+                                        .flipsForRightToLeftLayoutDirection(true)
                                 }
                             }
                             .buttonStyle(.plain)
+                            .accessibilityHint("Loads this route for preview")
                             .disabled(engine.isRouteActive || engine.isJoystickPresented)
                         }
                         .onDelete(perform: deleteRoutes)
