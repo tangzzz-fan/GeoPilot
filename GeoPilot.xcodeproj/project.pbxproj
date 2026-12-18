@@ -41,6 +41,7 @@
 		C48CEF95EB8E91935210BD15 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 6895ABB3E066BE3B31B146AB /* InfoPlist.strings */; };
 		C9522F1E94B921F1E304368B /* CoordinateTransformTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39929D86DBAE4440B32E451E /* CoordinateTransformTests.swift */; };
 		CA30CCFDF5D0B079DAA00FBF /* GeoPilotTunnel.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9C3EB56C6F8B9DD32690F33A /* GeoPilotTunnel.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CE61CCAA71BE5254AB5EDF64 /* ScenarioCodecTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C93E5B8FEA6BBEAD6459A7 /* ScenarioCodecTests.swift */; };
 		D116F7707381BF170ABA1D51 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 15DD50C353013E72C15EF451 /* Localizable.xcstrings */; };
 		D19F9B7717CF1ED4A3222668 /* BonjourPairingHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2469E5E6339B7C856A588DEE /* BonjourPairingHost.swift */; };
 		D1C82A9E610E612B8E7A0939 /* ConnectionHealthTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081033B23064E429D3703EE1 /* ConnectionHealthTests.swift */; };
@@ -52,6 +53,7 @@
 		E59CB4E69A3F72203A631B5B /* LocationSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E80F9693C01A0BF5351FBBF /* LocationSession.swift */; };
 		EEA2E6D39761AE0FF8356AE5 /* KeychainPairingStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE3017535A671899D9CC26C3 /* KeychainPairingStore.swift */; };
 		EF50B5F7B0D772610906D7A8 /* GeoPilotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0B557876205EB94448CF680 /* GeoPilotApp.swift */; };
+		F98213B7058CB639C7866C26 /* LocationScenario.swift in Sources */ = {isa = PBXBuildFile; fileRef = 207071258787F51D209B05C1 /* LocationScenario.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -92,9 +94,11 @@
 		0AB72DD728E423C6210300A5 /* DeviceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceView.swift; sourceTree = "<group>"; };
 		10B8F942E644F6D5FA299A62 /* LocationEngineStateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationEngineStateTests.swift; sourceTree = "<group>"; };
 		11A1FE6C206D4C1BF296EF98 /* GPXRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPXRoute.swift; sourceTree = "<group>"; };
+		15C93E5B8FEA6BBEAD6459A7 /* ScenarioCodecTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScenarioCodecTests.swift; sourceTree = "<group>"; };
 		15DD50C353013E72C15EF451 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		18C8CB7076FF72B01CC12C6C /* AppAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppAppearance.swift; sourceTree = "<group>"; };
 		1950FA639E4CA06B066A485D /* SavedRoute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavedRoute.swift; sourceTree = "<group>"; };
+		207071258787F51D209B05C1 /* LocationScenario.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationScenario.swift; sourceTree = "<group>"; };
 		22DB314A9E2FE39D6CD1C4E1 /* ActivityShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityShareSheet.swift; sourceTree = "<group>"; };
 		2469E5E6339B7C856A588DEE /* BonjourPairingHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BonjourPairingHost.swift; sourceTree = "<group>"; };
 		260AC8EC7DD844778B64E32C /* LocationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationEngine.swift; sourceTree = "<group>"; };
@@ -184,6 +188,7 @@
 				8162B9A2F695E8A488A5EBA8 /* AppBackup.swift */,
 				825021CC3F6F6C48620E397B /* ConnectionHealth.swift */,
 				7FBB4CA903FADD375F2363DA /* GeoModels.swift */,
+				207071258787F51D209B05C1 /* LocationScenario.swift */,
 				1950FA639E4CA06B066A485D /* SavedRoute.swift */,
 			);
 			path = Models;
@@ -243,6 +248,7 @@
 				10B8F942E644F6D5FA299A62 /* LocationEngineStateTests.swift */,
 				003C088D2448A542119FD20E /* RouteLibraryTests.swift */,
 				3281A11607422A0888849D9F /* RouteProgressTrackerTests.swift */,
+				15C93E5B8FEA6BBEAD6459A7 /* ScenarioCodecTests.swift */,
 			);
 			path = GeoPilotTests;
 			sourceTree = "<group>";
@@ -420,6 +426,7 @@
 				EEA2E6D39761AE0FF8356AE5 /* KeychainPairingStore.swift in Sources */,
 				DCAC1EDABD8EA92AE7D85FD7 /* LocalTunnelManager.swift in Sources */,
 				81422CC65FB0A09A503C5E75 /* LocationEngine.swift in Sources */,
+				F98213B7058CB639C7866C26 /* LocationScenario.swift in Sources */,
 				E59CB4E69A3F72203A631B5B /* LocationSession.swift in Sources */,
 				0450420E56E9EC617E8AB675 /* MainMapView.swift in Sources */,
 				8E1F7C045E09916153A79A2B /* OnboardingView.swift in Sources */,
@@ -444,6 +451,7 @@
 				D97432310485A6E61EEA2445 /* LocationEngineStateTests.swift in Sources */,
 				1F68D97D000F3CFE78064DAF /* RouteLibraryTests.swift in Sources */,
 				1ABEF82E7076C329F392C978 /* RouteProgressTrackerTests.swift in Sources */,
+				CE61CCAA71BE5254AB5EDF64 /* ScenarioCodecTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
