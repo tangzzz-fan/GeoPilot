@@ -26,6 +26,9 @@ struct MainMapView: View {
     @State private var gpxExportURL: URL?
     @State private var showGPXExportShare = false
     @State private var showRouteLibrary = false
+    @State private var showScenarioSheet = false
+    @State private var loadedScenario: LocationScenario?
+    @State private var scenarioRunReport: ScenarioRunReport?
     @State private var isDrawingRoute = false
     @State private var routeDraftCoordinates: [CLLocationCoordinate2D] = []
     @State private var routeDraftName = ""
@@ -69,6 +72,10 @@ struct MainMapView: View {
         }
         .sheet(isPresented: $showRouteLibrary) {
             RouteLibraryView()
+                .environment(engine)
+        }
+        .sheet(isPresented: $showScenarioSheet) {
+            ScenarioView(scenario: $loadedScenario, report: $scenarioRunReport)
                 .environment(engine)
         }
         .sheet(isPresented: $showGPXExportShare) {
@@ -302,6 +309,13 @@ struct MainMapView: View {
                         .disabled(engine.previewedRouteCoordinates.count < 2 || isDrawingRoute)
 
                         Divider()
+
+                        Button {
+                            showScenarioSheet = true
+                        } label: {
+                            Label("Run Scenario", systemImage: "play.rectangle")
+                        }
+                        .disabled(isDrawingRoute)
 
                         Button {
                             showSettings = true

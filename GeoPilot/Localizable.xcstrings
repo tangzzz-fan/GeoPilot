@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    " · ": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " · "
+          }
+        }
+      }
+    },
     "%@ Route": {
       "localizations": {
         "zh-Hans": {
@@ -99,6 +109,16 @@
         }
       }
     },
+    "%lld steps": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld 个步骤"
+          }
+        }
+      }
+    },
     "6-Digit Pairing Code": {
       "localizations": {
         "zh-Hans": {
@@ -145,6 +165,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "操作"
+          }
+        }
+      }
+    },
+    "Active": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行中"
           }
         }
       }
@@ -245,6 +275,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "取消"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消"
           }
         }
       }
@@ -365,6 +405,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "加载已保存路线前，请先关闭摇杆。"
+          }
+        }
+      }
+    },
+    "Completed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已完成"
           }
         }
       }
@@ -669,6 +719,26 @@
         }
       }
     },
+    "Export Report": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出报告"
+          }
+        }
+      }
+    },
+    "Failed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败"
+          }
+        }
+      }
+    },
     "Failed to clear simulated location.": {
       "localizations": {
         "zh-Hans": {
@@ -729,12 +799,42 @@
         }
       }
     },
+    "Final coordinate": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最终坐标"
+          }
+        }
+      }
+    },
+    "Final simulation": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束时模拟状态"
+          }
+        }
+      }
+    },
     "Find your device": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "查找设备"
+          }
+        }
+      }
+    },
+    "Finished": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "结束"
           }
         }
       }
@@ -869,12 +969,32 @@
         }
       }
     },
+    "Import Scenario": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导入场景"
+          }
+        }
+      }
+    },
     "Imported Route": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "导入的路线"
+          }
+        }
+      }
+    },
+    "Inactive": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未运行"
           }
         }
       }
@@ -1125,6 +1245,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "尚未保存路线。"
+          }
+        }
+      }
+    },
+    "No scenario loaded. Import a JSON scenario file to replay locations and routes.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未加载场景。请导入 JSON 场景文件，以回放位置和路线。"
           }
         }
       }
@@ -1639,6 +1769,56 @@
         }
       }
     },
+    "Run Report": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行报告"
+          }
+        }
+      }
+    },
+    "Run Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行路线"
+          }
+        }
+      }
+    },
+    "Run Scenario": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行场景"
+          }
+        }
+      }
+    },
+    "Run Scenario?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行场景？"
+          }
+        }
+      }
+    },
+    "Running scenario…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在运行场景…"
+          }
+        }
+      }
+    },
     "Save Current Route": {
       "localizations": {
         "zh-Hans": {
@@ -1699,6 +1879,36 @@
         }
       }
     },
+    "Scenario": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景"
+          }
+        }
+      }
+    },
+    "Scenario Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景位置"
+          }
+        }
+      }
+    },
+    "Scenario Route": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景路线"
+          }
+        }
+      }
+    },
     "Search place or coordinates": {
       "localizations": {
         "zh-Hans": {
@@ -1735,6 +1945,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "设置 GeoPilot 位置"
+          }
+        }
+      }
+    },
+    "Set Location": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置位置"
           }
         }
       }
@@ -1829,6 +2049,16 @@
         }
       }
     },
+    "Skipped": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已跳过"
+          }
+        }
+      }
+    },
     "Speed: %@": {
       "localizations": {
         "zh-Hans": {
@@ -1859,12 +2089,72 @@
         }
       }
     },
+    "Started": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始"
+          }
+        }
+      }
+    },
+    "Starting a scenario stops the current simulation and restores your real location first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行场景会先停止当前模拟并恢复真实位置。"
+          }
+        }
+      }
+    },
+    "Starting a scenario stops the current simulation. Use Stop Scenario to cancel playback and restore your real location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运行场景会停止当前模拟。若要取消回放并恢复真实位置，请使用“停止场景”。"
+          }
+        }
+      }
+    },
+    "Step Results": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步骤结果"
+          }
+        }
+      }
+    },
+    "Steps": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步骤"
+          }
+        }
+      }
+    },
     "Stop & Restore Real Location": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "停止并恢复真实位置"
+          }
+        }
+      }
+    },
+    "Stop Current Simulation & Run": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止当前模拟并运行"
           }
         }
       }
@@ -1885,6 +2175,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "停止位置模拟？"
+          }
+        }
+      }
+    },
+    "Stop Scenario": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止场景"
           }
         }
       }
@@ -2039,6 +2339,56 @@
         }
       }
     },
+    "The scenario could not apply the simulated location.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景无法应用模拟位置。"
+          }
+        }
+      }
+    },
+    "The scenario file is too large.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景文件过大。"
+          }
+        }
+      }
+    },
+    "The scenario must contain at least one step.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景必须至少包含一个步骤。"
+          }
+        }
+      }
+    },
+    "The scenario name can't be empty.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景名称不能为空。"
+          }
+        }
+      }
+    },
+    "The scenario route did not start.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景路线未启动。"
+          }
+        }
+      }
+    },
     "The selected file is not a valid GeoPilot backup.": {
       "localizations": {
         "zh-Hans": {
@@ -2049,12 +2399,32 @@
         }
       }
     },
+    "The selected file is not a valid GeoPilot scenario.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所选文件不是有效的 GeoPilot 场景。"
+          }
+        }
+      }
+    },
     "The shortcut location is outside the valid coordinate range.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "快捷指令位置超出有效坐标范围。"
+          }
+        }
+      }
+    },
+    "The simulated location is still active after stopping the scenario.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "停止场景后，模拟位置仍处于活动状态。"
           }
         }
       }
@@ -2155,6 +2525,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "版本 %@"
+          }
+        }
+      }
+    },
+    "Wait": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待"
           }
         }
       }
@@ -2305,6 +2685,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "此路线点数过多，无法保存（最多 %lld 个）。"
+          }
+        }
+      }
+    },
+    "error.scenario.invalidCoordinate": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步包含无效坐标。"
+          }
+        }
+      }
+    },
+    "error.scenario.invalidRoute": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步的路线无效。"
+          }
+        }
+      }
+    },
+    "error.scenario.invalidSpeed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步的路线速度无效。"
+          }
+        }
+      }
+    },
+    "error.scenario.invalidWait": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %lld 步的等待时长无效。"
+          }
+        }
+      }
+    },
+    "error.scenario.tooManySteps": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "场景最多只能包含 %lld 个步骤。"
+          }
+        }
+      }
+    },
+    "error.scenario.unsupportedSchema": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本的 GeoPilot 不支持场景架构版本 %lld。"
           }
         }
       }

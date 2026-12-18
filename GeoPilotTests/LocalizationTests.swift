@@ -103,4 +103,34 @@ final class LocalizationTests: XCTestCase {
             "Simulating · Walking"
         )
     }
+
+    func testScenarioStringsAreLocalized() {
+        let bundle = simplifiedChineseBundle
+        XCTAssertEqual(
+            String(localized: "Run Scenario", bundle: bundle, locale: simplifiedChinese),
+            "运行场景"
+        )
+        XCTAssertEqual(
+            String(localized: "%lld steps", bundle: bundle, locale: simplifiedChinese),
+            "%lld 个步骤"
+        )
+        XCTAssertEqual(
+            String(
+                localized: "error.scenario.invalidWait",
+                defaultValue: "Step \(2) has an invalid wait duration.",
+                bundle: bundle,
+                locale: simplifiedChinese
+            ),
+            "第 2 步的等待时长无效。"
+        )
+        XCTAssertEqual(
+            String(
+                localized: "error.scenario.unsupportedSchema",
+                defaultValue: "Scenario schema version \(2) is not supported by this version of GeoPilot.",
+                bundle: bundle,
+                locale: simplifiedChinese
+            ),
+            "此版本的 GeoPilot 不支持场景架构版本 2。"
+        )
+    }
 }

@@ -185,4 +185,17 @@ final class ScenarioCodecTests: XCTestCase {
             XCTAssertEqual(error as? ScenarioError, .invalidRoute(step: 1))
         }
     }
+
+    func testRepositoryExampleScenarioIsValid() throws {
+        let repositoryRoot = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent()
+            .deletingLastPathComponent()
+        let url = repositoryRoot
+            .appendingPathComponent("docs/examples/ferry-building-walk.json")
+
+        let scenario = try ScenarioCodec.decode(Data(contentsOf: url))
+
+        XCTAssertEqual(scenario.name, "Ferry Building Walk")
+        XCTAssertEqual(scenario.steps.count, 4)
+    }
 }

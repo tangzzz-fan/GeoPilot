@@ -398,6 +398,15 @@ Map（根）
 - **恢复失败**：可重试；会话已结束时提示检查 Maps 中的实际位置；停止入口不能「消失」。
 - **后台保活不可用**：Health 中给出原因与修复入口；主界面以轻量提示表达，不弹强制模态。
 
+### S15 · Scenario Playback
+
+- 入口：Tools → **Run Scenario**。使用 sheet，标题栏提供 Done。
+- 场景区：场景名称与步骤数、Import Scenario、Run Scenario；无场景时显示导入说明。footer 说明开始场景会停止当前模拟、可用 Stop Scenario 取消并恢复真实位置。
+- 步骤区：运行前显示步骤类型与摘要；运行后由报告替换，避免重复。
+- 运行中：显示进度；底部 safe-area 固定显示 **Stop Scenario**，运行期间禁用 Done、Import、Run 与下滑关闭，避免丢失停止入口。
+- 报告区：总体状态、开始/结束时间、结束时模拟状态、可导出 JSON；Step Results 显示每一步状态与错误。模拟仍在生效时，底部固定显示 **Stop & Restore Real Location**。
+- 停止确认：停止场景或停止模拟前使用系统确认弹层；“Stop & Restore”为明确的破坏性动作。
+
 ## 6. 组件规范
 
 - **Search Field**：高 48–52 pt，圆角 14–16 pt，**regular Liquid Glass**；左侧放大镜，右侧清除；不遮挡地图版权。
@@ -535,6 +544,7 @@ Map（根）
 | 设置、版本信息 | [SettingsView.swift](../GeoPilot/Views/SettingsView.swift) |
 | 收藏与历史 | [SavedPlacesView.swift](../GeoPilot/Views/SavedPlacesView.swift) |
 | Shortcuts / URL 深链 | [GeoPilotIntents.swift](../GeoPilot/Intents/GeoPilotIntents.swift) · [GeoPilotIntentBridge.swift](../GeoPilot/Intents/GeoPilotIntentBridge.swift) |
+| 场景导入、回放与报告 | [ScenarioView.swift](../GeoPilot/Views/ScenarioView.swift) · [ScenarioExecutor.swift](../GeoPilot/Core/ScenarioExecutor.swift) |
 | 本地化 | [Localizable.xcstrings](../GeoPilot/Localizable.xcstrings) · [zh-Hans/InfoPlist.strings](../GeoPilot/zh-Hans.lproj/InfoPlist.strings) |
 | 摇杆控制 | [JoystickOverlayView.swift](../GeoPilot/Views/JoystickOverlayView.swift) |
 | 状态、路线、后台、GPX、诊断方法 | [LocationEngine.swift](../GeoPilot/Core/LocationEngine.swift) |

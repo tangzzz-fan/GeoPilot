@@ -25,7 +25,7 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 后台定位保活与会话自动恢复：模拟期间启用后台定位更新，会话丢失后自动重连并重新应用最后位置
 - 连接健康检查与诊断导出：查看配对、定位权限、隧道、设备发现、DVT 会话、模拟状态和后台保活；导出文本报告（不包含配对密钥或配对 XML）
 - GPX 路线导入导出：支持 `rte`、`trk`（含多个 `trkseg`）和 `wpt` 回退；导入后成为当前路线预览，可导出当前路线
-- XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、路线库、健康报告与诊断导出、备份恢复、Shortcuts/URL 解析与本地化资源
+- XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX 编解码、路线库、健康报告与诊断导出、备份恢复、Shortcuts/URL 解析、本地化资源与场景回放
 - iOS 27 Liquid Glass 主界面功能层：搜索、状态、地图工具按钮、Context Deck、摇杆与 Stop & Restore 使用原生 `glassEffect`、`GlassEffectContainer` 和 `glassProminent`；系统 Reduce Transparency / Increase Contrast 自动生效
 - UI/UX 结构改造：首次使用引导；Device 的 Setup / Health / Diagnostics 分页；顶部 Tools 菜单收纳 Saved Places、GPX 和 Settings；就绪/错误/恢复中 Context Deck 状态
 - 手动路线与路线库：在顶部 Tools → Draw Route 点选地图添加点位，支持撤销、清空、命名和模式选择；Saved Routes 可保存当前 Apple Maps / GPX 路线预览、加载已保存路线，路线库数据跨启动持久化
@@ -35,6 +35,7 @@ GeoPilot 是一个独立的 iOS 27+ 实验项目：SwiftUI 界面负责地图与
 - 备份与恢复：Settings → Backup & Restore 导出/导入 JSON，覆盖收藏、历史、路线库、单位、坐标修正、Follow 设置和外观；不包含配对密钥、配对 XML、隧道配置或诊断日志。单位和位置偏好也会跨启动持久化
 - Shortcuts / App Intents：Open Device Setup、Open Saved Routes、Set GeoPilot Location（经纬度/名称）和 Stop GeoPilot Simulation；同时提供 `geopilot://device`、`routes`、`stop`、`location` URL scheme 供 Shortcuts/自动化使用。Set Location 只打开并选中地点，不会静默开始模拟；Stop 只打开确认框
 - 本地化：界面跟随系统语言，支持 English / 简体中文；`Localizable.xcstrings` 覆盖引导、主界面、设备/健康/诊断、设置、备份恢复、路线库、App Intents 标题和主要错误文案，并补充中文 `InfoPlist.strings` 权限说明。诊断日志、底层 NetworkExtension/协议错误仍保留英文
+- 场景文件与回放：Tools → Run Scenario 导入 JSON 场景，支持固定位置、等待、路线、Stop & Restore 步骤；可取消回放，并生成可导出的 JSON 运行报告。具体格式与限制见 [场景文档](docs/scenarios.md)
 
 本轮计划的应用层功能已完成。真机专属验证（Developer Mode 配对、隧道、DVT 会话、后台保活、Shortcuts 真机行为等）仍需按[真机验收记录](docs/device-acceptance.md)逐项完成。
 
@@ -120,6 +121,8 @@ geopilot://location?lat=37.7955&lon=-122.3937&name=Ferry%20Building
 - [应用场景、方向分类与改编机会](docs/use-cases.md)：技术/行业场景、地图类 App 近期趋势、产品形态与可改编方向。
 - [Apple Watch 地区配对与健康功能分析](docs/apple-watch-region-features.md)：GeoPilot 能否用于 Apple Watch 地区配对或解锁地区受限健康功能的可行性结论。
 - [UI/UX 设计源文件](design/geopilot-ui-ux/README.md)：OpenDesign 生成的交互原型、状态画廊与 iOS 27 Liquid Glass 材质示例；入口为 [index.html](design/geopilot-ui-ux/index.html)。
+- [场景文件与回放](docs/scenarios.md)：JSON 场景格式、校验限制、回放语义、报告字段与当前限制。
+- [示例场景](docs/examples/ferry-building-walk.json)：可直接导入的 Ferry Building 场景。
 - [真机验收记录](docs/device-acceptance.md)：必须在真实 iPhone 上完成的配对、隧道、位置模拟和恢复验收项及记录表格。
 - [Rust + iOS 方向备忘](docs/rust-ios-ideas.md)
 
@@ -134,12 +137,16 @@ geopilot://location?lat=37.7955&lon=-122.3937&name=Ferry%20Building
 | `GeoPilot/Views/RouteLibraryView.swift` | 当前路线保存、路线库加载与删除 |
 | `GeoPilot/Intents/GeoPilotIntents.swift` | App Intents 与 App Shortcuts 定义 |
 | `GeoPilot/Intents/GeoPilotIntentBridge.swift` | 待处理 intent 队列与 `geopilot://` URL 解析 |
+| `GeoPilot/Models/LocationScenario.swift` | 场景 JSON 模型、校验和 codec |
+| `GeoPilot/Models/ScenarioRunReport.swift` | 运行报告模型与报告导出 |
+| `GeoPilot/Core/ScenarioExecutor.swift` · `ScenarioDriver.swift` · `LocationEngineScenarioDriver.swift` | 场景步骤执行、状态机与 LocationEngine 适配 |
+| `GeoPilot/Views/ScenarioView.swift` | 场景导入、回放控制和报告界面 |
 | `GeoPilot/Localizable.xcstrings` | English / 简体中文 String Catalog（含 App Intents 与主要错误文案） |
 | `GeoPilot/en.lproj/InfoPlist.strings` · `GeoPilot/zh-Hans.lproj/InfoPlist.strings` | 权限说明与类型描述本地化 |
 | `GeoPilot/Assets.xcassets/` | App Icon（浅色/深色/着色）与首次引导使用的 AppMark |
 | `scripts/generate_app_icon.py` | App Icon 生成脚本（需要 Pillow） |
 | `GeoPilot/Views/ConnectionHealthView.swift` | 连接健康检查与诊断导出界面 |
-| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、路线库、健康与诊断、备份、Shortcuts/URL、本地化 |
+| `GeoPilotTests/` | XCTest 单元测试：坐标转换、路线推进、模拟状态机、GPX、路线库、健康与诊断、备份、Shortcuts/URL、本地化与场景 |
 | `design/geopilot-ui-ux/` | OpenDesign 生成的 UI/UX 交互原型与设计源文件（HTML/CSS/JS） |
 | `GeoPilotTunnel/` | `NEPacketTunnelProvider`：本地 `10.7.0.0/24` 回环隧道 |
 | `rust/geopilot_core/` | Rust 核心：C ABI、Remote Pairing、DVT `LocationSimulation` 会话 |
@@ -175,6 +182,7 @@ NETunnelProviderManager ──► GeoPilotTunnel (10.7.0.1/24 回环)
 - 连接建立会合并并发请求，摇杆、路线和恢复流程不会同时创建多个 DVT 会话。
 - 后台保活依赖系统定位权限和 `UIBackgroundModes: location`。如果用户强制结束 App、重启设备，或系统限制后台定位，无法保证会话持续；重新打开 App 后会根据当前状态尝试恢复。
 - 连接健康检查基于当前运行时状态，不会主动重建会话；诊断导出包含设备信息、健康项和诊断日志（日志可能包含坐标与设备名），但明确排除配对密钥与配对 XML。
+- 场景回放开始时会先停止现有模拟并清理路线预览；成功结束但没有 `stop` 步骤时会保留最后的模拟位置。取消场景会尝试恢复真实位置；步骤失败时会保留当前模拟状态并在报告中记录，场景页底部始终提供安全停止入口。
 - GPX 文件导入后只会进入当前路线预览，不会自动入库；可通过 Saved Routes 手动保存到路线库。导入时会拒绝覆盖正在进行的路线模拟。
 - 自动化测试目前覆盖纯逻辑与本地化资源（坐标转换、路线推进、模拟状态机、GPX 编解码、路线库、健康/诊断报告、备份恢复、Shortcuts/URL 与本地化）；连接与真机流程仍需按 [真机验收记录](docs/device-acceptance.md) 人工验证。
 - 项目当前只针对 iPhone（非 iPad）和 iOS 27+。

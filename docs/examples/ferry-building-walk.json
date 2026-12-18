@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "name": "Ferry Building Walk",
+  "steps": [
+    {
+      "type": "setLocation",
+      "name": "Ferry Building",
+      "latitude": 37.7955,
+      "longitude": -122.3937
+    },
+    {
+      "type": "wait",
+      "seconds": 2
+    },
+    {
+      "type": "route",
+      "name": "Embarcadero",
+      "mode": "walking",
+      "speedMPS": 3.5,
+      "points": [
+        { "latitude": 37.7955, "longitude": -122.3937 },
+        { "latitude": 37.7958, "longitude": -122.3940 }
+      ]
+    },
+    {
+      "type": "stop"
+    }
+  ]
+}
